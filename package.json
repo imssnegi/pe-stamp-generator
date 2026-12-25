@@ -1,0 +1,13 @@
+{
+  "name": "pe-stamp-generator",
+  "version": "1.0.0",
+  "description": "Digital Professional Engineer (PE) Stamp Generator matched to U.S. state licensing board seal designs",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
