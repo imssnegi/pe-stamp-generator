@@ -126,14 +126,41 @@ test("sample, missing emblem and incomplete fields block all downloads and copy"
   const {el,state} = app;
   const buttons = [el.downloadPngBtn,el.downloadJpgBtn,el.downloadSvgBtn,el.downloadPdfBtn,el.copyPngBtn];
   assert.ok(buttons.every(btn => btn.disabled));
-  // All six emblem states ship with official built-in artwork and export cleanly.
+  // All six emblem states ship with official built-in artwork and export cleanly,
+  // while exposing optional custom emblem override and reset back to built-in art.
   for (const code of ["CT", "LA", "MD", "NY", "TN", "WA"]) {
     fill(app, code);
     assert.equal(app.exportIssue(), "", code);
     assert.ok(buttons.every(btn => !btn.disabled), code);
-    assert.doesNotMatch(app.generateSvgString(), />EMBLEM</, code);
+    assert.ok(!el.emblemWrap.classList.contains("hidden"), code + " shows optional emblem override");
+    assert.ok(el.emblemResetBtn.classList.contains("hidden"), code + " hides reset before override");
+    const builtInSvg = app.generateSvgString();
+    assert.doesNotMatch(builtInSvg, />EMBLEM</, code);
+    state.emblem = app.emblemRuns([0,0,0,255, 255,255,255,255], 2, 1);
+    app.renderPreview();
+    assert.ok(!el.emblemResetBtn.classList.contains("hidden"), code + " shows reset when overridden");
+    assert.notEqual(app.generateSvgString(), builtInSvg, code + " uses custom emblem override");
+    el.emblemResetBtn.fire("click");
+    assert.equal(state.emblem, null, code + " resets emblem");
+    assert.ok(el.emblemResetBtn.classList.contains("hidden"), code + " hides reset after restore");
+    assert.equal(app.generateSvgString(), builtInSvg, code + " restores built-in emblem");
   }
   assert.ok(app.sizes("WA").includes(1.75) && app.sizes("WA").length > 1);
+  // Washington Structural Engineer (SE) toggle
+  fill(app, "WA");
+  el.waStructural.checked = true;
+  el.waStructural.fire("change");
+  const waSeSvg = app.generateSvgString();
+  const waSeText = [...waSeSvg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  assert.match(waSeText, /STRUCTURAL ENGINEER/);
+  assert.match(el.boardBadge.textContent, /\(SE\)/);
+  if (process.env.SEAL_TEST_DIR) {
+    const c = createCanvas(1,1);
+    const dims = app.getExportDimensions();
+    app.drawStampToCanvas(c, {...dims, transparentBg:true});
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, "WA_SE.png"), c.toBuffer("image/png"));
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, "WA_SE.svg"), waSeSvg);
+  }
   fill(app,"OR");
   el.registration.fire("input","");
   assert.match(app.exportIssue(), /registration date/);
@@ -143,8 +170,34 @@ test("sample, missing emblem and incomplete fields block all downloads and copy"
   const orText = [...orSvg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
   assert.match(orText, /APR\. 9, 2018/);
   assert.match(orSvg, />EXPIRES: 10\/31\/2030<\/text>/);
+  // Oregon Exhibit 1B (STRUCTURAL top crest) and RENEWS: label
+  el.orExpLabel.fire("change", "RENEWS");
+  el.orStructural.checked = true;
+  el.orStructural.fire("change");
+  const or1bDims = app.getExportDimensions();
+  assert.equal(or1bDims.inchesW, 2);
+  assert.equal(or1bDims.logicalHeight, 1211);
+  const or1bSvg = app.generateSvgString();
+  const or1bText = [...or1bSvg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  assert.match(or1bText, /STRUCTURAL/);
+  assert.match(or1bSvg, />RENEWS: 10\/31\/2030<\/text>/);
+  assert.match(el.boardBadge.textContent, /Ex\. 1B/);
+  const or1bCanvas = createCanvas(1,1);
+  app.drawStampToCanvas(or1bCanvas, {...or1bDims, transparentBg:true});
+  const [or1bW, or1bH] = visibleBounds(or1bCanvas);
+  // Split-arch flat ends narrow horizontal span slightly (~1192 px for a 1200 px 2" circle).
+  assert.ok(or1bW >= or1bDims.width - 12 && or1bW <= or1bDims.width, "OR 1B width " + or1bW);
+  assert.ok(or1bH > or1bDims.width + 180 && or1bH <= or1bDims.height, "OR 1B height " + or1bH);
+  if (process.env.SEAL_TEST_DIR) {
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, "OR_1B.png"), or1bCanvas.toBuffer("image/png"));
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, "OR_1B.svg"), or1bSvg);
+  }
   el.stateSelect.fire("change","NV");
   for (const k of ["licenseNumber","discipline","registration","expDate","city","region"]) assert.equal(state[k],"");
+  assert.equal(state.orStructural, false);
+  assert.equal(state.orExpLabel, "EXPIRES");
+  assert.equal(state.waStructural, false);
+  assert.ok(el.emblemWrap.classList.contains("hidden"));
   assert.equal(state.name,"SAMPLE ENGINEER");
   assert.ok(buttons.every(btn => btn.disabled));
   el.licenseNumber.fire("input","01234");
@@ -171,10 +224,20 @@ test("license formatting and conditional disciplines", () => {
   fill(app,"CT");
   state.licenseNumber = "PEN.000123";
   assert.match(app.generateSvgString(), />123</);
+  fill(app,"IN");
+  assert.equal(app.getSpec().sideMark, "dot");
+  assert.match(app.generateSvgString(), />No\. 84219</);
   fill(app,"MI");
+  assert.equal(app.getSpec().outerBorder, "rope");
   assert.match(app.generateSvgString(), />0000012345</);
   state.licenseNumber = "12345";
   assert.ok(app.exportIssue());
+  fill(app,"MT");
+  assert.equal(app.getSpec().innerBottom, "LICENSED");
+  fill(app,"OH");
+  assert.equal(app.getSpec().sideMark, "none");
+  fill(app,"PA");
+  assert.match(app.generateSvgString(), />NO\. 84219</);
   fill(app,"AK");
   assert.match(app.generateSvgString(), />No. CE-84219</);
   state.discipline = "STRUCTURAL";

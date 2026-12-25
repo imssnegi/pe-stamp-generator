@@ -737,12 +737,33 @@
             class="field-input"
           />
         </div>
+        <div id="orOptionsWrap" class="field hidden">
+          <label for="orExpLabel" class="field-label">Oregon seal options</label>
+          <select id="orExpLabel" class="field-input" style="cursor:pointer">
+            <option value="EXPIRES" selected>Date label: EXPIRES:</option>
+            <option value="RENEWS">Date label: RENEWS:</option>
+          </select>
+          <label class="inline-check" style="margin-top:8px">
+            <input id="orStructural" type="checkbox" />
+            Structural Engineer (Exhibit 1B crest)
+          </label>
+        </div>
+        <div id="waOptionsWrap" class="field hidden">
+          <span class="field-label">Washington credential</span>
+          <label class="inline-check" style="margin-top:6px">
+            <input id="waStructural" type="checkbox" />
+            Structural Engineer (SE)
+          </label>
+        </div>
       </div>
 
       <div id="emblemWrap" class="field hidden">
-        <label for="emblemInput" id="emblemLabel" class="field-label">Center artwork</label>
+        <div class="label-row">
+          <label for="emblemInput" id="emblemLabel" class="field-label">Custom center artwork (optional)</label>
+          <button id="emblemResetBtn" type="button" class="btn-secondary hidden" style="padding:3px 9px;font-size:11px">Use built-in emblem</button>
+        </div>
         <input type="file" id="emblemInput" accept="image/png" class="field-input" />
-        <span class="hint">Choose a tightly cropped black-on-white or transparent PNG of the authorized emblem only. Check the monochrome rendering against the board example. The file stays on this device.</span>
+        <span class="hint">Built-in official artwork is included by default. Optionally upload a tightly cropped black-on-white or transparent PNG to override it. The file stays on this device.</span>
       </div>
       <!-- State-specific guidance and scope of review -->
       <div class="state-note-box">
@@ -939,10 +960,10 @@
         },
         IN: {
           name: "Indiana", rule: "864 IAC 1.1-7-2", dia: "1.75",
-          layout: "standard", outerBorder: "milled", innerRing: "solid", innerRatio: 0.65, sideMark: "diamond",
+          layout: "standard", outerBorder: "milled", innerRing: "solid", innerRatio: 0.65, sideMark: "dot",
           outerTop: "{NAME}", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "REGISTERED", innerBottom: "INDIANA",
-          centerLines: ["No.", "{NUMBER}", "—", "STATE OF"],
-          note: "Indiana (864 IAC 1.1-7-2): 1-5/8\" to 1-7/8\" milled outer edge, solid inner circle, side ornaments, Name top, PROFESSIONAL ENGINEER bottom, REGISTERED / No. / [number] / STATE OF / INDIANA inside."
+          centerLines: ["No. {NUMBER}", "—", "STATE OF"],
+          note: "Indiana (864 IAC 1.1-7-2): 1-5/8\" to 1-7/8\" radial-tick border, solid inner circle, circular side dots, Name top, PROFESSIONAL ENGINEER bottom, REGISTERED / No. [number] / — / STATE OF / INDIANA inside."
         },
         IA: {
           name: "Iowa", rule: "Iowa Admin. Code 481—1050.1", dia: "1.75",
@@ -994,10 +1015,10 @@
         },
         MI: {
           name: "Michigan", rule: "Mich. Admin. Code R 339.16032", dia: "1.625",
-          layout: "standard", outerBorder: "hatched_rope", innerRing: "dotted", innerRatio: 0.65, sideMark: "star",
+          layout: "standard", outerBorder: "rope", innerRing: "dotted", innerRatio: 0.65, sideMark: "star_high",
           outerTop: "STATE OF MICHIGAN", outerBottom: "LICENSED PROFESSIONAL ENGINEER",
           centerLines: ["{NAME}", "License No.", "{NUMBER}"],
-          note: "Michigan (R 339.16032 Fig. 32): Rope outer ring, dotted inner circle, side stars, STATE OF MICHIGAN top, LICENSED PROFESSIONAL ENGINEER bottom, Name, License No., and full 10-digit number."
+          note: "Michigan (R 339.16032 Fig. 32): Twisted rope outer ring, dotted inner circle, raised side stars, STATE OF MICHIGAN top, LICENSED PROFESSIONAL ENGINEER bottom, Name, License No., and full 10-digit number."
         },
         MN: {
           name: "Minnesota", rule: "Minn. R. 1800.4200 & 1800.4300", dia: "2.0",
@@ -1021,14 +1042,14 @@
         MT: {
           name: "Montana", rule: "ARM 24.183.511", dia: "2.0",
           layout: "standard", outerBorder: "double_dotted", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
-          outerTop: "MONTANA", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "LICENSED",
+          outerTop: "• MONTANA •", outerBottom: "PROFESSIONAL ENGINEER", innerBottom: "LICENSED",
           centerLines: ["{NAME}", "No. {NUMBER}"],
-          note: "Enter the full registration number, including the applicable suffix. Check the legibility of any reduced digital reproduction."
+          note: "Montana (ARM 24.183.511): Double dotted rings, • MONTANA • top, PROFESSIONAL ENGINEER bottom, Name and full registration number (including PE suffix) centered above LICENSED."
         },
         NE: {
           name: "Nebraska", rule: "110 NAC Ch. 6", dia: "1.75",
           layout: "nebraska", usesDiscipline: true,
-          note: "Select the licensed discipline. The 1.75 in diameter is a preset. Keep the seal legible at its final size."
+          note: "Nebraska (110 NAC Ch. 6): Twisted rope outer border, hollow beaded inner circle, PROFESSIONAL [DISCIPLINE] ENGINEER top, STATE OF NEBRASKA bottom, top/bottom stars, Name, and E-[number]."
         },
         NV: {
           name: "Nevada", rule: "NAC 625.610 (NVBPELS)", dia: "1.7",
@@ -1075,10 +1096,10 @@
         },
         OH: {
           name: "Ohio", rule: "Ohio Admin. Code 4733-23-01", dia: "1.75",
-          layout: "standard", outerBorder: "milled", innerRing: "solid", innerRatio: 0.65, sideMark: "star",
+          layout: "standard", outerBorder: "milled", innerRing: "solid", innerRatio: 0.65, sideMark: "none",
           outerTop: "STATE OF OHIO", outerBottom: "PROFESSIONAL ENGINEER", innerBottom: "REGISTERED",
           centerLines: ["{NAME}", "E-{NUMBER}"],
-          note: "Ohio (4733-23-01): 1-3/4\" stamp (1-5/8\" embosser), milled border, STATE OF OHIO top, PROFESSIONAL ENGINEER bottom, Name and E-[serial number] centered, REGISTERED on inner bottom arc."
+          note: "Ohio (4733-23-01): 1-3/4\" stamp (1-5/8\" embosser), radial-tick border, solid inner circle (no side stars), STATE OF OHIO top, PROFESSIONAL ENGINEER bottom, Name and E-[serial number] centered, REGISTERED on inner bottom arc."
         },
         OK: {
           name: "Oklahoma", rule: "OAC 245:15-17-1 App. A", dia: "1.75",
@@ -1090,12 +1111,12 @@
         OR: {
           name: "Oregon", rule: "OAR 820-025-0005 Ex. 1A", dia: "2.0",
           layout: "oregon", usesExp: true,
-          note: "Oregon (OAR 820-025-0005, Exhibit 1A): Minimum 2\" open split-arch seal with flat horizontal ends. Enter the original registration date (curved inside lower arch). Expiration date appears below the lower-left edge after EXPIRES: or may be handwritten in permanent ink."
+          note: "Oregon (OAR 820-025-0005, Exhibit 1A / 1B): Minimum 2\" open split-arch seal with flat horizontal ends. Enable Structural Engineer (Exhibit 1B) to add the arched STRUCTURAL top crest. Choose EXPIRES: or RENEWS: below the lower-left edge."
         },
         PA: {
           name: "Pennsylvania", rule: "49 Pa. Code § 37.58 Design A", dia: "1.75",
           layout: "pennsylvania",
-          note: "Pennsylvania (49 Pa. Code § 37.58 Design A): 1-3/4\" rope border, COMMONWEALTH OF top, PENNSYLVANIA bottom, keystone emblem broken by horizontal Name bar, REGISTERED / PROFESSIONAL above, ENGINEER and registration number below."
+          note: "Pennsylvania (49 Pa. Code § 37.58 Design A): 1-3/4\" hatched rope border, double inner circle, COMMONWEALTH OF top, PENNSYLVANIA bottom, stepped keystone broken by double-lined horizontal Name banner, REGISTERED / PROFESSIONAL above, ENGINEER and NO. [number] below."
         },
         RI: {
           name: "Rhode Island", rule: "430-RICR-00-00-1 § 1.3.1", dia: "2.0",
@@ -1152,7 +1173,7 @@
         WA: {
           name: "Washington", rule: "WAC 196-23-010 (BRPELS)", dia: "1.75",
           layout: "washington",
-          note: "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, built-in George Washington portrait, bare certificate number, and REGISTERED (Structural Engineers use STRUCTURAL ENGINEER instead). Any fully legible size is permitted."
+          note: "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, built-in George Washington portrait, bare certificate number, and REGISTERED (enable Structural Engineer for STRUCTURAL ENGINEER). Any fully legible size is permitted."
         },
         WV: {
           name: "West Virginia", rule: "W. Va. Code R. § 7-1-7", dia: "1.75",
@@ -1197,21 +1218,21 @@
         GA: { label: "180-12-.01", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://rules.sos.ga.gov/gac/180-12%2C180-12%2C180-12%2C180-12" },
         HI: { label: "HAR 16-115-8", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://cca.hawaii.gov/wp-content/uploads/2026/11/har_115-c1.pdf#page=10" },
         ID: { label: "Idaho Code 54-1215", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch12/sect54-1215/" },
-        IL: { label: "68 Ill. Admin. 1380.295", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.ilga.gov/commission/jcar/admincode/068/068013800002950R.html" },
-        IN: { label: "864 IAC 1.1-7-2 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/indiana/864-IAC-1.1-7-2" },
+        IL: { label: "68 Ill. Admin. 1380.295", scope: "Illus. A layout verified", reviewed: "Dec 25, 2026", url: "https://www.ilga.gov/commission/jcar/admincode/068/068013800002950R.html", art: "https://ilga.gov/commission/jcar/admincode/068/06801380ZZ9997AR_files/image001.png" },
+        IN: { label: "864 IAC 1.1-7-2", scope: "864 IAC 1.1-7-2 figure", reviewed: "Dec 25, 2026", url: "https://www.law.cornell.edu/regulations/indiana/864-IAC-1.1-7-2", art: "https://d363m0o6saf7np.cloudfront.net/uploads/images/864220189RFA1.jpg" },
         IA: { label: "481 IAC 1050.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.legis.iowa.gov/docs/iac/chapter/09-02-2026.481.1050.pdf#page=1" },
-        KS: { label: "K.A.R. 66-6-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://sos.ks.gov/publications/KAR/2021/2021_KAR_Supplement_Book_2.pdf#page=279" },
+        KS: { label: "K.A.R. 66-6-1", scope: "Board sample & dimensions", reviewed: "Dec 25, 2026", url: "https://www.ksbtp.ks.gov/statutes-rules/seal-and-signature-information", art: "https://www.ksbtp.ks.gov/home/showpublishedimage/384/638398708808470000" },
         KY: { label: "Board examples", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://kyboels.ky.gov/Already-Licensed/Pages/Approved-Stamps-and-Seals.aspx" },
         LA: { label: "LAC 46:LXI.2701", scope: "LAPELS layout & pelican", reviewed: "Dec 25, 2026", url: "https://www.lapels.com/docs/Laws_and_Rules/Board_Rules_Ch_27.pdf#page=2" },
-        ME: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.maine.gov/professionalengineers/licensing/approved-seal" },
+        ME: { label: "Board seal guide", scope: "Board sample & dimensions", reviewed: "Dec 25, 2026", url: "https://www.maine.gov/professionalengineers/licensing/approved-seal", art: "https://www.maine.gov/professionalengineers/sites/maine.gov.professionalengineers/files/inline-images/seal%20%28002%29.jpg" },
         MD: { label: "Board seal rules", scope: "DLLR layout & Great Seal", reviewed: "Dec 25, 2026", url: "https://labor.maryland.gov/license/pe/peseal.shtml", art: "https://labor.maryland.gov/images/peseal.png" },
         MA: { label: "250 CMR 5.03 (rule copy)", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/massachusetts/250-CMR-5-03" },
-        MI: { label: "LARA FAQ, p. 6", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bpl/Engineers/Licensing-Information/Professional-Engineer-Licensing-Guide-and-FAQ.pdf#page=6" },
+        MI: { label: "R 339.16032 Fig. 32", scope: "LARA Fig. 32 layout", reviewed: "Dec 25, 2026", url: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bpl/Engineers/Licensing-Information/Professional-Engineer-Licensing-Guide-and-FAQ.pdf#page=6", art: "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20339.16001%20to%20R%20339.16044.pdf#page=7" },
         MN: { label: "Board examples", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://mn.gov/aelslagid/assets/stampinfo2025_tcm1231-728953.pdf#page=1" },
         MS: { label: "Board rule 6.2.2", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.pepls.ms.gov/sites/pepls/files/PEPLS%202020/Rules%20%26%20Regulation/Final%20Rules%20as%20approved%2011-21-2025.pdf#page=25" },
         MO: { label: "20 CSR 2030-3.060", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.sos.mo.gov/cmsimages/adrules/csr/current/20csr/20c2030-3.pdf#page=2" },
-        MT: { label: "ARM 24.183.511", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://boards.bsd.dli.mt.gov/_docs/pel/CH-183-PELS-as-of-09-30-2022.pdf#page=21" },
-        NE: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://ea.nebraska.gov/index.php/licensee-seals-and-technical-submissions" },
+        MT: { label: "ARM 24.183.511", scope: "Board brochure layout", reviewed: "Dec 25, 2026", url: "https://boards.bsd.dli.mt.gov/_docs/pel/CH-183-PELS-as-of-09-30-2022.pdf#page=21", art: "https://boards.bsd.dli.mt.gov/_docs/arc/seal.pdf#page=2" },
+        NE: { label: "Board seal guide", scope: "Board sample verified", reviewed: "Dec 25, 2026", url: "https://ea.nebraska.gov/index.php/licensee-seals-and-technical-submissions", art: "https://ea.nebraska.gov/sites/default/files/img/Engineer_Blank_Sample.png" },
         NV: { label: "NAC 625.610", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.leg.state.nv.us/nac/NAC-625.html#NAC625Sec610", art: "https://www.leg.state.nv.us/nac/NAC-625_files/image001.png" },
         NH: { label: "Eng 308.02 (rule copy)", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Eng-308.02" },
         NJ: { label: "N.J.A.C. 13:40-8.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.njconsumeraffairs.gov/Statutes/Signing-and-Sealing-Title-Block-Requirements-for-Professional-Engineers-and-Professional-Land-Surveyors.pdf#page=1" },
@@ -1219,10 +1240,10 @@
         NY: { label: "8 NYCRR 68.13", scope: "NYSED layout & Coat of Arms", reviewed: "Dec 25, 2026", url: "https://www.op.nysed.gov/professional-practice/important-information-concerning-seals-new-licenses-engineering", art: "https://www.op.nysed.gov/sites/op/files/images/designseal-pels.gif" },
         NC: { label: "21 NCAC 56 .1102", scope: "NCBELS brochure layout", reviewed: "Dec 25, 2026", url: "https://www.ncbels.org/wp-content/uploads/2023/03/21-NCAC-56-Board-Rules.pdf#page=21", art: "https://www.ncbels.org/wp-content/uploads/2023/03/Seal-Brochure-Final.pdf#page=6" },
         ND: { label: "28-02.1-08-02", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf" },
-        OH: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://peps.ohio.gov/about/seals" },
+        OH: { label: "Board seal guide", scope: "Board sample & dimensions", reviewed: "Dec 25, 2026", url: "https://peps.ohio.gov/about/seals" },
         OK: { label: "245:15-17-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://oklahoma.gov/pes/resources/regulatory-documents/administrative-rules/chapter-15/subchapter-17/subchapters-245-15-17-1.html" },
-        OR: { label: "OAR 820-025-0005", scope: "Exhibit 1A layout & dimensions", reviewed: "Dec 25, 2026", url: "https://www.oregon.gov/osbeels/maintaining/pages/seals-and-signatures.aspx", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
-        PA: { label: "49 Pa. Code 37.58", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/s37.58.html" },
+        OR: { label: "OAR 820-025-0005", scope: "Exhibit 1A & 1B layout", reviewed: "Dec 25, 2026", url: "https://www.oregon.gov/osbeels/maintaining/pages/seals-and-signatures.aspx", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
+        PA: { label: "49 Pa. Code 37.58", scope: "Design A figure verified", reviewed: "Dec 25, 2026", url: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/s37.58.html", art: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/2381_29.gif" },
         RI: { label: "SBO Bulletin 2024-1", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dbr.ri.gov/media/29681/download#page=1" },
         SC: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.llr.sc.gov/eng/PDF_Files/FormSeal%20Info.pdf#page=2" },
         SD: { label: "SDCL 36-18A-44", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://sdlegislature.gov/api/Statutes/36-18A.html?all=true" },
@@ -1231,7 +1252,7 @@
         UT: { label: "R156-22-601 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R156-22-601" },
         VT: { label: "OPR rules 2.6", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/engineering/engineering_administrative_rules.pdf#page=5" },
         VA: { label: "18VAC10-20-760 F", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://law.lis.virginia.gov/admincode/title18/agency10/chapter20/section760/" },
-        WA: { label: "WAC 196-23-010", scope: "BRPELS seal layout", reviewed: "Dec 25, 2026", url: "https://apps.leg.wa.gov/WAC/default.aspx?cite=196-23-010", art: "https://brpels.wa.gov/licensing/professional-stamps-and-seals" },
+        WA: { label: "WAC 196-23-010", scope: "BRPELS PE & SE layouts", reviewed: "Dec 25, 2026", url: "https://apps.leg.wa.gov/WAC/default.aspx?cite=196-23-010", art: "https://brpels.wa.gov/licensing/professional-stamps-and-seals" },
         WV: { label: "7 CSR 1, section 7", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.wvpebd.org/Portals/WVPEBD/docs/FINAL%202022%20SB334%20Changes%20to%20Professional%20Engineers%20Rule%207%20CSR%201%20Series.pdf#page=11" },
         WI: { label: "DSPS seal guide", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dsps.wi.gov/a-z-professions-list/engineer-professionalengineer-in-training/" },
         WY: { label: "Chapter 5, section 1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=19629&handler=GetRuleVersionHTML" }
@@ -1284,6 +1305,9 @@
         registration: "",
         emblem: null,
         expDate: "",
+        orStructural: false,
+        orExpLabel: "EXPIRES",
+        waStructural: false,
         color: "#111111",
         finish: "digital",
         showSigLine: false,
@@ -1306,6 +1330,11 @@
         cityInput: document.getElementById("cityInput"),
         expWrap: document.getElementById("expWrap"),
         expDate: document.getElementById("expDate"),
+        orOptionsWrap: document.getElementById("orOptionsWrap"),
+        orExpLabel: document.getElementById("orExpLabel"),
+        orStructural: document.getElementById("orStructural"),
+        waOptionsWrap: document.getElementById("waOptionsWrap"),
+        waStructural: document.getElementById("waStructural"),
         showSigLine: document.getElementById("showSigLine"),
         showDimensions: document.getElementById("showDimensions"),
         diameterSelect: document.getElementById("diameterSelect"),
@@ -1329,6 +1358,7 @@
         emblemWrap: document.getElementById("emblemWrap"),
         emblemLabel: document.getElementById("emblemLabel"),
         emblemInput: document.getElementById("emblemInput"),
+        emblemResetBtn: document.getElementById("emblemResetBtn"),
         exportStatus: document.getElementById("exportStatus"),
         downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         downloadJpgBtn: document.getElementById("downloadJpgBtn"),
@@ -1364,6 +1394,14 @@
           "METALLURGICAL", "NUCLEAR", "PETROLEUM", "STRUCTURAL", "TRAFFIC"]
       };
       const EMBLEMS = {};
+      const OPTIONAL_EMBLEMS = {
+        CT: "Connecticut coat of arms",
+        LA: "Louisiana pelican emblem",
+        MD: "Great Seal of Maryland",
+        NY: "New York State Coat of Arms",
+        TN: "Tennessee state emblem",
+        WA: "George Washington portrait"
+      };
 
       function addOption(select, value, label) {
         const option = document.createElement("option");
@@ -1507,9 +1545,10 @@
       function getExportDimensions() {
         const spec = getSpec();
         const block = spec.layout === "minnesota";
+        const oregonTopExtra = spec.layout === "oregon" && state.orStructural ? 96 : 0;
         const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const inchesW = block ? 3 : state.diameter;
-        const logicalHeight = block ? 560 : 1000 + oregonExtra + (state.showSigLine ? 180 : 0);
+        const logicalHeight = block ? 560 : 1000 + oregonTopExtra + oregonExtra + (state.showSigLine ? 180 : 0);
         const inchesH = inchesW * logicalHeight / 1000;
         // Round fractional pixels up so minimum-size seals never lose a pixel.
         const width = Math.ceil(inchesW * state.dpi);
@@ -1527,7 +1566,7 @@
         florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1,
         arizona: 462 + 3, virginia: 448 + 16 + 1.75,
         washington: 468 * Math.cos(0.16 * 2 * Math.PI / 52), louisiana: 464,
-        new_mexico: 460 + 3.5, nebraska: 464 + 2.1, new_jersey: 456 + 8.2,
+        new_mexico: 460 + 3.5, nebraska: 478.46, new_jersey: 456 + 8.2,
         rhode_island: 452 + 4.5
       };
       function rimRadius(spec) {
@@ -2203,7 +2242,7 @@
       }
 
       // ================================================================
-      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Exhibit 1A Split-Arch)
+      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Exhibit 1A / 1B Split-Arch)
       // ================================================================
       function drawOregonSeal(ctx, cx, cy, ink) {
         ctx.save();
@@ -2218,6 +2257,24 @@
         const gapY = 60;
         const aOut = Math.asin(gapY / R_out);
         const aIn = Math.asin(gapY / R_in);
+
+        // Exhibit 1B Structural Engineer concentric arched crest atop upper arch
+        if (state.orStructural) {
+          const R_crest = 548;
+          const aL = (-131 * Math.PI) / 180;
+          const aR = (-49 * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.moveTo(cx + R_out * Math.cos(aL), cy + R_out * Math.sin(aL));
+          ctx.lineTo(cx + R_crest * Math.cos(aL), cy + R_crest * Math.sin(aL));
+          ctx.arc(cx, cy, R_crest, aL, aR);
+          ctx.lineTo(cx + R_out * Math.cos(aR), cy + R_out * Math.sin(aR));
+          ctx.stroke();
+
+          drawArcText(ctx, "STRUCTURAL", cx, cy, (R_out + R_crest) / 2, {
+            isBottom: false, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 70,
+            trackingRatio: 0.06, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.96
+          });
+        }
 
         // Upper open arch with flat horizontal end caps at y = cy - gapY
         ctx.beginPath();
@@ -2331,13 +2388,18 @@
       // 5. PENNSYLVANIA (Official 49 Pa. Code § 37.58 Design A — Keystone)
       // ================================================================
       function drawPennsylvaniaSeal(ctx, cx, cy, ink, transparentBg) {
-        drawHatchedRopeRing(ctx, cx, cy, 464, 428, 72, ink);
+        drawHatchedRopeRing(ctx, cx, cy, 464, 428, 76, ink);
 
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
-        ctx.lineWidth = 4.5;
+        // Double thin concentric inner circles per Design A
+        ctx.lineWidth = 4.2;
         ctx.beginPath();
         ctx.arc(cx, cy, 314, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 3.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 294, 0, Math.PI * 2);
         ctx.stroke();
 
         drawArcText(ctx, "COMMONWEALTH OF", cx, cy, 371, {
@@ -2349,46 +2411,55 @@
           trackingRatio: 0.07, fontWeight: "700", condenseX: 0.82
         });
 
-        // Keystone outline inside inner circle
+        // Stepped keystone silhouette matching 49 Pa. Code § 37.58 Design A
+        const barTop = 440, barBot = 560;
         ctx.save();
-        ctx.strokeStyle = ink;
-        ctx.lineWidth = 6;
-        ctx.lineJoin = "miter";
-        ctx.beginPath();
-        ctx.moveTo(cx - 190, 266);
-        ctx.lineTo(cx + 190, 266);
-        ctx.lineTo(cx + 225, 360);
-        ctx.lineTo(cx + 185, 392);
-        ctx.lineTo(cx + 130, 742);
-        ctx.lineTo(cx - 130, 742);
-        ctx.lineTo(cx - 185, 392);
-        ctx.lineTo(cx - 225, 360);
-        ctx.closePath();
-        ctx.stroke();
-
-        // Horizontal open Name bar breaking keystone & inner ring
-        const barTop = 446, barBot = 554;
         if (!transparentBg) {
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(108, barTop, 784, barBot - barTop);
-        } else {
-          ctx.clearRect(108, barTop, 784, barBot - barTop);
         }
         ctx.strokeStyle = ink;
-        ctx.lineWidth = 4.5;
+        ctx.lineWidth = 5.5;
+        ctx.lineJoin = "miter";
         ctx.beginPath();
-        ctx.moveTo(116, barTop);
-        ctx.lineTo(884, barTop);
-        ctx.moveTo(116, barBot);
-        ctx.lineTo(884, barBot);
+        ctx.moveTo(cx - 148, 250);
+        ctx.lineTo(cx + 148, 250);
+        ctx.lineTo(cx + 148, 318);
+        ctx.lineTo(cx + 228, 318);
+        ctx.lineTo(cx + 132, 748);
+        ctx.lineTo(cx - 132, 748);
+        ctx.lineTo(cx - 228, 318);
+        ctx.lineTo(cx - 148, 318);
+        ctx.closePath();
+        if (!transparentBg) ctx.fill();
         ctx.stroke();
+
+        // Horizontal open Name banner breaking keystone & double inner ring
+        if (!transparentBg) {
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(110, barTop, 780, barBot - barTop);
+        } else {
+          ctx.clearRect(110, barTop, 780, barBot - barTop);
+        }
+        // Double horizontal lines extending to inner edge of hatched rope (r = 428)
+        const ropeInnerR = 428;
+        ctx.strokeStyle = ink;
+        ctx.lineCap = "butt";
+        for (const [y, lw] of [[barTop, 4.5], [barTop + 10, 3.0], [barBot - 10, 3.0], [barBot, 4.5]]) {
+          const dx = Math.sqrt(ropeInnerR * ropeInnerR - (y - cy) * (y - cy));
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          ctx.moveTo(cx - dx, y);
+          ctx.lineTo(cx + dx, y);
+          ctx.stroke();
+        }
         ctx.restore();
 
-        drawCenteredText(ctx, "REGISTERED", cx, 336, 330, 42, 22, "700", ink, 0.82);
-        drawCenteredText(ctx, "PROFESSIONAL", cx, 392, 340, 40, 22, "700", ink, 0.80);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 720, 62, 24, "700", ink, 0.86);
-        drawCenteredText(ctx, "ENGINEER", cx, 616, 260, 42, 22, "700", ink, 0.82);
-        drawCenteredText(ctx, fmt(state.licenseNumber) || "00000", cx, 682, 230, 46, 22, "700", ink, 0.86);
+        drawCenteredText(ctx, "REGISTERED", cx, 290, 266, 36, 20, "700", ink, 0.80);
+        drawCenteredText(ctx, "PROFESSIONAL", cx, 382, 376, 46, 22, "700", ink, 0.80);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 740, 62, 24, "700", ink, 0.86);
+        drawCenteredText(ctx, "ENGINEER", cx, 618, 292, 42, 22, "700", ink, 0.82);
+        const paNum = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        drawCenteredText(ctx, `NO. ${paNum}`, cx, 694, 246, 42, 20, "700", ink, 0.84);
       }
 
       // ================================================================
@@ -2654,12 +2725,18 @@
 
         // Bare certificate number in heavy sans-serif directly beneath the bust
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        drawCenteredText(ctx, num, cx, 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
+        drawCenteredText(ctx, num, cx, state.waStructural ? 688 : 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
 
-        // Inner circle bottom arc: REGISTERED in Roman serif
-        drawArcText(ctx, "REGISTERED", cx, cy, 286, {
-          isBottom: true, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 104,
-          trackingRatio: 0.05, fontStack: FONT_SERIF, fontWeight: "600", condenseX: 0.96
+        // Inner circle bottom arc: REGISTERED (PE) or STRUCTURAL ENGINEER (SE) in Roman serif
+        drawArcText(ctx, state.waStructural ? "STRUCTURAL ENGINEER" : "REGISTERED", cx, cy, 286, {
+          isBottom: true,
+          maxFontSize: state.waStructural ? 42 : 52,
+          minFontSize: 22,
+          maxSpanDeg: state.waStructural ? 174 : 104,
+          trackingRatio: state.waStructural ? 0.03 : 0.05,
+          fontStack: FONT_SERIF,
+          fontWeight: state.waStructural ? "700" : "600",
+          condenseX: state.waStructural ? 0.90 : 0.96
         });
         ctx.restore();
       }
@@ -2736,7 +2813,7 @@
       // 13. NEBRASKA (Official 110 NAC Ch. 6 — Discipline in Top Arc + 2 Center Stars)
       // ================================================================
       function drawNebraskaSeal(ctx, cx, cy, ink) {
-        drawHatchedRopeRing(ctx, cx, cy, 464, 428, 72, ink);
+        drawRopeBorder(ctx, cx, cy, 456, 64, ink);
         drawHollowBeadedCircle(ctx, cx, cy, 310, 82, 8.8, ink);
 
         const disc = fmt(state.discipline) || "DISCIPLINE";
@@ -3021,6 +3098,12 @@
           } else if (spec.sideMark === "asterisk") {
             drawAsterisk6(ctx, cx - textR, cy, 18, 4.2);
             drawAsterisk6(ctx, cx + textR, cy, 18, 4.2);
+          } else if (spec.sideMark === "dot") {
+            [-1, 1].forEach((dir) => {
+              ctx.beginPath();
+              ctx.arc(cx + dir * textR, cy, 10, 0, Math.PI * 2);
+              ctx.fill();
+            });
           } else if (spec.sideMark === "diamond") {
             [-1, 1].forEach((dir) => {
               const sx = cx + dir * textR;
@@ -3164,9 +3247,10 @@
         }
 
         const rulerMargin = showRuler ? 0.11 : 0;
+        const oregonTopExtra = spec.layout === "oregon" && state.orStructural ? 96 : 0;
         const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const sigExtra = state.showSigLine ? 180 : 0;
-        const extraH = oregonExtra + sigExtra;
+        const extraH = oregonTopExtra + oregonExtra + sigExtra;
         const logicalW = 1000 * (1 + rulerMargin * 2);
         const logicalH = (1000 + extraH) * (1 + rulerMargin * 2);
         const scale = showRuler ? Math.min(width / logicalW, height / logicalH) : width / logicalW;
@@ -3183,7 +3267,7 @@
 
         // Fit the visible outside edge, not the original padded design box.
         ctx.save();
-        ctx.translate(cx, cy);
+        ctx.translate(cx, cy + oregonTopExtra);
         const fit = 500 / rimRadius(spec);
         ctx.scale(fit, fit);
         ctx.translate(-cx, -cy);
@@ -3208,7 +3292,7 @@
 
         ctx.restore();
 
-        // Oregon Exhibit 1A: EXPIRES: sits outside below the lower-left of the 2" seal
+        // Oregon Exhibit 1A / 1B: EXPIRES: or RENEWS: sits outside below the lower-left of the 2" seal
         if (spec.layout === "oregon") {
           ctx.save();
           ctx.fillStyle = ink;
@@ -3216,13 +3300,14 @@
           ctx.font = `400 50px ${FONT_SANS_REG}`;
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
-          const expY = 1090;
+          const expY = 1090 + oregonTopExtra;
+          const expPrefix = state.orExpLabel === "RENEWS" ? "RENEWS:" : "EXPIRES:";
           const expVal = dateText(state.expDate);
           if (expVal) {
-            ctx.fillText(`EXPIRES: ${expVal}`, 12, expY);
+            ctx.fillText(`${expPrefix} ${expVal}`, 12, expY);
           } else {
-            ctx.fillText("EXPIRES:", 12, expY);
-            const lw = ctx.measureText("EXPIRES:").width;
+            ctx.fillText(expPrefix, 12, expY);
+            const lw = ctx.measureText(expPrefix).width;
             ctx.lineWidth = 3.5;
             ctx.lineCap = "butt";
             ctx.beginPath();
@@ -3235,7 +3320,7 @@
 
         // Optional Signature & Date Line Below Seal
         if (state.showSigLine) {
-          const sigY = 1095 + oregonExtra;
+          const sigY = 1095 + oregonTopExtra + oregonExtra;
           ctx.strokeStyle = ink;
           ctx.fillStyle = ink;
           ctx.lineWidth = 3.2;
@@ -3265,7 +3350,7 @@
             const ang = rand() * Math.PI * 2;
             const rad = Math.sqrt(rand()) * 476;
             const px = cx + rad * Math.cos(ang);
-            const py = cy + rad * Math.sin(ang);
+            const py = cy + oregonTopExtra + rad * Math.sin(ang);
             const sz = 1.2 + rand() * 3.0;
             ctx.fillRect(px, py, sz, sz * (0.6 + rand() * 0.8));
           }
@@ -3358,6 +3443,13 @@
           ctx.fillText("SAMPLE", 0, canvas.width * 0.05);
           ctx.restore();
         }
+        const badgeRule = state.stateCode === "OR" && state.orStructural
+          ? "OAR 820-025-0005 Ex. 1B"
+          : state.stateCode === "WA" && state.waStructural
+          ? "WAC 196-23-010 (SE)"
+          : spec.rule;
+        el.boardBadge.textContent = state.stateCode + " · " + badgeRule;
+        el.emblemResetBtn.classList.toggle("hidden", !state.emblem);
         el.specReadout.textContent = `${exp.label} @ ${state.dpi} DPI · ${exp.width} × ${exp.height} px`;
         el.previewMeta.textContent = isRect
           ? `${spec.name} (${state.stateCode}) · 3.0" × 1.68" block`
@@ -3430,9 +3522,17 @@
         // jurisdiction's license, dates, discipline, location or artwork.
         for (const key of ["licenseNumber", "discipline", "city", "region", "registration", "expDate"]) state[key] = "";
         for (const key of ["licenseNumber", "disciplineCustom", "cityInput", "region", "registration", "expDate", "emblemInput"]) el[key].value = "";
+        state.orStructural = false;
+        state.orExpLabel = "EXPIRES";
+        state.waStructural = false;
+        el.orStructural.checked = false;
+        el.orExpLabel.value = "EXPIRES";
+        el.waStructural.checked = false;
         state.emblem = null;
-        el.emblemWrap.classList.toggle("hidden", !EMBLEMS[code]);
-        el.emblemLabel.textContent = EMBLEMS[code] || "";
+        const emblemName = EMBLEMS[code] || OPTIONAL_EMBLEMS[code];
+        el.emblemWrap.classList.toggle("hidden", !emblemName);
+        el.emblemLabel.textContent = EMBLEMS[code] || (emblemName ? `Custom ${emblemName} (optional)` : "");
+        el.emblemResetBtn.classList.add("hidden");
         state.diameter = Number(spec.dia);
         el.diameterSelect.innerHTML = "";
         const block = code === "MN";
@@ -3452,6 +3552,8 @@
         el.regionWrap.classList.toggle("hidden", !spec.usesCity);
         el.registrationWrap.classList.toggle("hidden", code !== "OR");
         el.expWrap.classList.toggle("hidden", !spec.usesExp);
+        el.orOptionsWrap.classList.toggle("hidden", code !== "OR");
+        el.waOptionsWrap.classList.toggle("hidden", code !== "WA");
         el.boardBadge.textContent = code + " · " + spec.rule;
         el.stateNote.textContent = spec.note;
         const link = BOARD_LINKS[code];
@@ -3527,6 +3629,21 @@
         renderPreview();
       });
 
+      el.orExpLabel.addEventListener("change", (e) => {
+        state.orExpLabel = e.target.value === "RENEWS" ? "RENEWS" : "EXPIRES";
+        renderPreview();
+      });
+
+      el.orStructural.addEventListener("change", (e) => {
+        state.orStructural = e.target.checked;
+        renderPreview();
+      });
+
+      el.waStructural.addEventListener("change", (e) => {
+        state.waStructural = e.target.checked;
+        renderPreview();
+      });
+
       el.emblemInput.addEventListener("change", async () => {
         const file = el.emblemInput.files[0];
         state.emblem = null;
@@ -3540,6 +3657,13 @@
         } catch {
           if (el.emblemInput.files[0] === file) showToast("Choose a nonblank PNG under 5 MB.");
         }
+      });
+
+      el.emblemResetBtn.addEventListener("click", () => {
+        state.emblem = null;
+        el.emblemInput.value = "";
+        renderPreview();
+        showToast("Restored built-in emblem");
       });
 
       el.expDate.addEventListener("input", (e) => {
