@@ -6,7 +6,7 @@
 
 1. Select the licensing board. The form keeps your name and display preferences when you change boards and clears the previous license details and emblem.
 2. Enter the name, number and other information shown on the license. Incomplete previews carry a sample watermark. Check the summary and the drawing against the linked reference.
-3. For Connecticut, Louisiana, Maryland, New York and Tennessee, supply the authorized center emblem. Choose a tightly cropped black-on-white or transparent PNG under 5 MB. The browser converts the image to a single ink color at up to 512 pixels per side. Inspect fine detail, placement and legibility. The tool cannot authenticate uploaded artwork.
+3. Connecticut, Louisiana, Maryland, New York, Tennessee and Washington include built-in monochrome state emblems from their board examples. Always inspect fine detail, placement and legibility against the linked board reference.
 4. Check the outside dimension after placing the file in its final drawing or PDF. Print at actual size and measure again. A preset can be a customary size or one option within a range.
 5. Follow the board's requirements for responsible charge, signing, dating, expiration, certification statements and digital authentication. Only the named licensee may use their seal. The tool cannot verify licenses, sign documents or certify compliance.
 
@@ -25,7 +25,7 @@ Raster options are 300, 600 and 1200 DPI. The renderer rounds fractional pixel c
 
 Use Node.js 22 or newer. Run `npm start` and open [localhost:8080](http://localhost:8080). The server uses the PORT environment variable and provides a health check at `/healthz`. No runtime packages are required.
 
-Run `npm install` for the development-only Canvas implementation, then `npm test`. The tests run the page script with a small DOM stub, render every jurisdiction using Canvas 2D and check dimensions, export content, state transitions and conditional fields. To inspect generated files, set SEAL_TEST_DIR to an existing scratch directory before running the tests. The five emblem tests use synthetic pixels solely to exercise placement. Tests do not establish board approval.
+Run `npm install` for the development-only Canvas implementation, then `npm test`. The tests run the page script with a small DOM stub, render every jurisdiction using Canvas 2D and check dimensions, export content, state transitions and conditional fields. To inspect generated files, set SEAL_TEST_DIR to an existing scratch directory before running the tests. Tests do not establish board approval.
 
 The state specifications, sources, form logic and drawing routines live in [public/index.html](public/index.html). When revising a layout, check the outside stroke extent in RIM, inner circle measurements, size presets, license fields, reference links and scope of the review. Keep the source review date specific to each jurisdiction. The SVG drawing adapter, print density encoders and single-page PDF writer live in [public/seal-export.js](public/seal-export.js).
 

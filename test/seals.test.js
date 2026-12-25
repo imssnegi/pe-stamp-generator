@@ -126,17 +126,13 @@ test("sample, missing emblem and incomplete fields block all downloads and copy"
   const {el,state} = app;
   const buttons = [el.downloadPngBtn,el.downloadJpgBtn,el.downloadSvgBtn,el.downloadPdfBtn,el.copyPngBtn];
   assert.ok(buttons.every(btn => btn.disabled));
-  for (const code of Object.keys(app.EMBLEMS)) {
+  // All six emblem states ship with official built-in artwork and export cleanly.
+  for (const code of ["CT", "LA", "MD", "NY", "TN", "WA"]) {
     fill(app, code);
-    state.emblem = null;
-    app.renderPreview();
-    assert.ok(buttons.every(btn => btn.disabled));
-    assert.match(app.exportIssue(), /authorized/);
+    assert.equal(app.exportIssue(), "", code);
+    assert.ok(buttons.every(btn => !btn.disabled), code);
+    assert.doesNotMatch(app.generateSvgString(), />EMBLEM</, code);
   }
-  // Washington uses the built-in WAC 196-23-010 portrait and exports without upload.
-  fill(app, "WA");
-  assert.equal(app.exportIssue(), "");
-  assert.ok(buttons.every(btn => !btn.disabled));
   assert.ok(app.sizes("WA").includes(1.75) && app.sizes("WA").length > 1);
   fill(app,"OR");
   el.registration.fire("input","");

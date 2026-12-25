@@ -886,7 +886,7 @@
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "star",
           outerTop: "STATE OF CONNECTICUT", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}", innerBottom: "LICENSED",
           centerLines: ["{NUMBER}"],
-          note: "Enter the serial number without PEN or leading zeros. Compare the coat of arms with the DCP example."
+          note: "Connecticut (§ 20-300-10): 1-1/2\" radial-tick border, dotted inner circle, side stars, built-in Connecticut coat of arms, and serial number without PEN or leading zeros."
         },
         DE: {
           name: "Delaware", rule: "24 Del. C. § 2829", dia: "1.75",
@@ -968,7 +968,7 @@
         LA: {
           name: "Louisiana", rule: "LAC 46:LXI.2701", dia: "1.625",
           layout: "louisiana",
-          note: "Louisiana (LAC 46:LXI.2701): 1-5/8\" or 2\" milled rim (no inner circle), STATE OF LOUISIANA top flanked by stars, pelican emblem, Name, License No. [number], and PROFESSIONAL ENGINEER bottom."
+          note: "Louisiana (LAC 46:LXI.2701): 1-5/8\" or 2\" radial-tick rim (no inner circle), STATE OF LOUISIANA top flanked by hollow stars, built-in pelican emblem, Name, License No. [number], and PROFESSIONAL ENGINEER bottom."
         },
         ME: {
           name: "Maine", rule: "02-322 C.M.R. ch. 2 § 9", dia: "1.75",
@@ -982,7 +982,7 @@
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
           outerTop: "STATE OF MARYLAND", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}",
           centerLines: ["{NUMBER}"],
-          note: "Compare the Great Seal of Maryland with the official design. Check the separate title block and certification requirements."
+          note: "Maryland (COMAR 09.23.01.03): 1-5/8\" to 2\" radial-tick border, dotted inner circle, built-in Great Seal of Maryland, Name on inner top arc, bare number below. Check separate title block and certification rules."
         },
         MA: {
           name: "Massachusetts", rule: "250 CMR 5.03", dia: "1.5",
@@ -1054,17 +1054,17 @@
         },
         NY: {
           name: "New York", rule: "8 NYCRR § 68.13", dia: "1.75",
-          layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star",
+          layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star_high",
           outerTop: "STATE OF NEW YORK", outerBottom: "LICENSED PROFESSIONAL ENGINEER", innerTop: "{NAME}",
           centerLines: ["{NUMBER}"],
-          note: "For applications from July 1, 1984, compare the New York Great Seal between name and number with the prescribed design."
+          note: "New York (8 NYCRR § 68.13): Approximately 1-3/4\" double solid outer ring, solid inner circle, raised side stars, built-in NYSED Coat of Arms, Name above, bare license number below (no other letters or numbers)."
         },
         NC: {
           name: "North Carolina", rule: "21 NCAC 56 .1102", dia: "1.625",
-          layout: "standard", outerBorder: "milled", innerRing: "dashed", innerRatio: 0.65, sideMark: "none",
+          layout: "standard", outerBorder: "milled", innerRing: "nc_double", innerRatio: 0.65, sideMark: "none",
           outerTop: "NORTH CAROLINA", outerBottom: "{NAME}", innerTop: "PROFESSIONAL", innerBottom: "ENGINEER",
           centerLines: ["SEAL", "{NUMBER}"],
-          note: "North Carolina (21 NCAC 56 .1102): 1-1/2\" to 1-3/4\" milled tick rim, dashed inner circle, NORTH CAROLINA top, Name bottom, PROFESSIONAL inner top, SEAL over bare number centered, ENGINEER inner bottom."
+          note: "North Carolina (21 NCAC 56 .1102 & NCBELS Seal Brochure): 1-1/2\" to 1-3/4\" radial-tick rim, double solid middle circle, innermost solid circle enclosing SEAL and bare license number."
         },
         ND: {
           name: "North Dakota", rule: "N.D. Admin. Code 28-02.1-08-02", dia: "1.75",
@@ -1119,9 +1119,10 @@
         TN: {
           name: "Tennessee", rule: "T.C.A. § 62-2-306(b) · Rule 0120-02-.08", dia: "1.75", sizeNote: "No fixed board diameter (1-3/4\" convention)",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
+          fontStack: "serif",
           outerTop: "{NAME}", outerBottom: "STATE OF TENNESSEE", innerTop: "REGISTERED ENGINEER",
           centerLines: ["No. {NUMBER}"],
-          note: "The 1.75 in diameter is a preset. Compare your center emblem and wording with the authorized design. The TDOT plan is an example."
+          note: "Tennessee (Rule 0120-02-.08): Radial-tick border, dotted inner ring, serif lettering, built-in Agriculture & Commerce emblem, and No. [number] below."
         },
         TX: {
           name: "Texas", rule: "22 TAC § 137.31 (TBPELS)", dia: "1.75",
@@ -1189,7 +1190,7 @@
         AR: { label: "17 CAR 285-602", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://labor.arkansas.gov/wp-content/uploads/2026-Board-rules-and-laws-handbook.pdf#page=30" },
         CA: { label: "16 CCR 411", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://bpelsg.ca.gov/laws/boardrules.pdf#page=11" },
         CO: { label: "4 CCR 730-1.5 (rule copy)", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://regulations.justia.com/states/colorado/700/730/rule-4-ccr-730-1/section-4-ccr-730-1-5/" },
-        CT: { label: "DCP sample, p. 3", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://portal.ct.gov/das/-/media/dcp/occpro/pels-documents/seal-information-2022.pdf#page=3" },
+        CT: { label: "DCP sample, p. 3", scope: "DCP layout & emblem", reviewed: "Dec 25, 2026", url: "https://portal.ct.gov/das/-/media/dcp/occpro/pels-documents/seal-information-2022.pdf#page=3" },
         DE: { label: "24 Del. C. 2829", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://delcode.delaware.gov/title24/c028/" },
         DC: { label: "17 DCMR 1516.4", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://dcregisterarchives.dc.gov/sites/default/files/dc/sites/OS/release_content/attachments/13171/06%20Final%20Rulemaking.pdf#page=18" },
         FL: { label: "61G15-23.002", scope: "Dimensions and layout", reviewed: "Dec 24, 2026", url: "https://fbpe.org/wp-content/uploads/2025/12/Chapter-61G15-as-of-11-26-2025.pdf#page=65", art: "https://fbpe.org/wp-content/uploads/2020/04/PE-seal-example-300x300.png" },
@@ -1201,9 +1202,9 @@
         IA: { label: "481 IAC 1050.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.legis.iowa.gov/docs/iac/chapter/09-02-2026.481.1050.pdf#page=1" },
         KS: { label: "K.A.R. 66-6-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://sos.ks.gov/publications/KAR/2021/2021_KAR_Supplement_Book_2.pdf#page=279" },
         KY: { label: "Board examples", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://kyboels.ky.gov/Already-Licensed/Pages/Approved-Stamps-and-Seals.aspx" },
-        LA: { label: "LAC 46:LXI.2701", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.lapels.com/docs/Laws_and_Rules/Board_Rules_Ch_27.pdf#page=1" },
+        LA: { label: "LAC 46:LXI.2701", scope: "LAPELS layout & pelican", reviewed: "Dec 25, 2026", url: "https://www.lapels.com/docs/Laws_and_Rules/Board_Rules_Ch_27.pdf#page=2" },
         ME: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.maine.gov/professionalengineers/licensing/approved-seal" },
-        MD: { label: "Board seal rules", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://labor.maryland.gov/license/pe/peseal.shtml" },
+        MD: { label: "Board seal rules", scope: "DLLR layout & Great Seal", reviewed: "Dec 25, 2026", url: "https://labor.maryland.gov/license/pe/peseal.shtml", art: "https://labor.maryland.gov/images/peseal.png" },
         MA: { label: "250 CMR 5.03 (rule copy)", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/massachusetts/250-CMR-5-03" },
         MI: { label: "LARA FAQ, p. 6", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bpl/Engineers/Licensing-Information/Professional-Engineer-Licensing-Guide-and-FAQ.pdf#page=6" },
         MN: { label: "Board examples", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://mn.gov/aelslagid/assets/stampinfo2025_tcm1231-728953.pdf#page=1" },
@@ -1215,8 +1216,8 @@
         NH: { label: "Eng 308.02 (rule copy)", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Eng-308.02" },
         NJ: { label: "N.J.A.C. 13:40-8.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.njconsumeraffairs.gov/Statutes/Signing-and-Sealing-Title-Block-Requirements-for-Professional-Engineers-and-Professional-Land-Surveyors.pdf#page=1" },
         NM: { label: "16.39.3.12 NMAC", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.sblpes.state.nm.us/wp-content/uploads/2023/03/16.39-complete-book-2022.pdf#page=17" },
-        NY: { label: "8 NYCRR 68.13", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://www.op.nysed.gov/title8/regulations-commissioner-education/part-68" },
-        NC: { label: "21 NCAC 56 .1102", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.ncbels.org/wp-content/uploads/2023/03/21-NCAC-56-Board-Rules.pdf#page=21" },
+        NY: { label: "8 NYCRR 68.13", scope: "NYSED layout & Coat of Arms", reviewed: "Dec 25, 2026", url: "https://www.op.nysed.gov/professional-practice/important-information-concerning-seals-new-licenses-engineering", art: "https://www.op.nysed.gov/sites/op/files/images/designseal-pels.gif" },
+        NC: { label: "21 NCAC 56 .1102", scope: "NCBELS brochure layout", reviewed: "Dec 25, 2026", url: "https://www.ncbels.org/wp-content/uploads/2023/03/21-NCAC-56-Board-Rules.pdf#page=21", art: "https://www.ncbels.org/wp-content/uploads/2023/03/Seal-Brochure-Final.pdf#page=6" },
         ND: { label: "28-02.1-08-02", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf" },
         OH: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://peps.ohio.gov/about/seals" },
         OK: { label: "245:15-17-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://oklahoma.gov/pes/resources/regulatory-documents/administrative-rules/chapter-15/subchapter-17/subchapters-245-15-17-1.html" },
@@ -1225,7 +1226,7 @@
         RI: { label: "SBO Bulletin 2024-1", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dbr.ri.gov/media/29681/download#page=1" },
         SC: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.llr.sc.gov/eng/PDF_Files/FormSeal%20Info.pdf#page=2" },
         SD: { label: "SDCL 36-18A-44", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://sdlegislature.gov/api/Statutes/36-18A.html?all=true" },
-        TN: { label: "T.C.A. § 62-2-306 (statute copy)", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://law.justia.com/codes/tennessee/title-62/chapter-2/part-3/section-62-2-306/", art: "https://comptroller.extglb.tn.gov/content/dam/tn/tdot/project-management/Example%20Pavement%20Plans.pdf#page=1" },
+        TN: { label: "Rule 0120-02-.08", scope: "Rule & TDOT emblem", reviewed: "Dec 25, 2026", url: "https://publications.tnsosfiles.com/rules/0120/0120-02.20260603.pdf#page=5", art: "https://www.tn.gov/content/dam/tn/tdot/project-management/Example%20Pavement%20Plans.pdf#page=1" },
         TX: { label: "TBPELS vendor instructions", scope: "Size and layout", reviewed: "Dec 24, 2026", url: "https://pels.texas.gov/downloads/SealVendor.pdf", art: "https://pels.texas.gov/downloads/engseal.jpg" },
         UT: { label: "R156-22-601 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R156-22-601" },
         VT: { label: "OPR rules 2.6", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/engineering/engineering_administrative_rules.pdf#page=5" },
@@ -1362,10 +1363,7 @@
           "FIRE PROTECTION", "GEOTECHNICAL", "INDUSTRIAL", "MANUFACTURING", "MECHANICAL",
           "METALLURGICAL", "NUCLEAR", "PETROLEUM", "STRUCTURAL", "TRAFFIC"]
       };
-      const EMBLEMS = {
-        CT: "Connecticut coat of arms", LA: "Louisiana pelican", MD: "Great Seal of Maryland",
-        NY: "Great Seal of New York", TN: "Tennessee state emblem"
-      };
+      const EMBLEMS = {};
 
       function addOption(select, value, label) {
         const option = document.createElement("option");
@@ -1523,12 +1521,12 @@
       // Outside extents in the original 1000-unit design, including half the
       // stroke. Gear teeth have a quarter-pitch offset from the cardinal axes.
       const RIM = {
-        milled: 464 + 2.1, hatched_rope: 464 + 2.1, solid_double: 460 + 4.75,
+        milled: 464, hatched_rope: 464 + 2.1, solid_double: 460 + 4.75,
         rope: 478.46, gear: 466 * Math.cos(Math.PI / 96) + 2.5, double_dotted: 456 + 8,
         nevada: 466 + 2.1, texas: 469 + 9.5, alaska: 478.46, oregon: 460 + 3.25,
         florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1,
         arizona: 462 + 3, virginia: 448 + 16 + 1.75,
-        washington: 468 * Math.cos(0.16 * 2 * Math.PI / 52), louisiana: 464 + 2.1,
+        washington: 468 * Math.cos(0.16 * 2 * Math.PI / 52), louisiana: 464,
         new_mexico: 460 + 3.5, nebraska: 464 + 2.1, new_jersey: 456 + 8.2,
         rhode_island: 452 + 4.5
       };
@@ -1697,19 +1695,15 @@
       function drawMilledRim(ctx, cx, cy, outerR, innerR, teethCount, ink) {
         ctx.save();
         ctx.strokeStyle = ink;
-        ctx.lineWidth = 4.2;
-        ctx.lineJoin = "round";
+        ctx.lineWidth = 7.5;
+        ctx.lineCap = "butt";
         ctx.beginPath();
-        const total = teethCount * 2;
-        for (let i = 0; i <= total; i++) {
-          const a = (i / total) * Math.PI * 2;
-          const r = i % 2 === 0 ? outerR : innerR;
-          const px = cx + r * Math.cos(a);
-          const py = cy + r * Math.sin(a);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+        for (let i = 0; i < teethCount; i++) {
+          const a = (i / teethCount) * Math.PI * 2;
+          const cos = Math.cos(a), sin = Math.sin(a);
+          ctx.moveTo(cx + innerR * cos, cy + innerR * sin);
+          ctx.lineTo(cx + outerR * cos, cy + outerR * sin);
         }
-        ctx.closePath();
         ctx.stroke();
         ctx.restore();
       }
@@ -1867,27 +1861,27 @@
         }
       }
 
-      function drawEmblem(ctx, cx, cy, ink) {
-        if (!state.emblem) {
-          drawCenteredText(ctx, "EMBLEM", cx, cy, 175, 32, 16, "600", ink);
-          return;
+      const BUILT_IN_EMBLEMS = {
+        CT: { w: 168, h: 131, b64: "AAAAAAAABAAfA8PB8AAAAAAAAAAAAAAAAAAAHwB+A8OA/AH4AAAAAAAAAAAAAAAAP8H//4Hh/wP8AAAAAAAAAAAAAAAAf8Hn/8P//4f+AAAAAAAAAAAAAAAA/+Hn////x4f/AAAAAAAAAAAAAAAB+eD/w////48/gAAAAAAAAAAAAAAD+PB/Af+B/w8/gAAAAAAAAAAAAAAH/PA/w++B/A9/wAAAAAAAAAAAAAAP/vA//+/D+A//4AAAAAAAAAAAAAA//+D8/////gf/8AAAAAAAAAAAAAB//+D4f///PgP8+AAAAAAAAAAAAAH8f8D8f8f8HwP8fgAAAAAAAAAAAAP4f8B//4P//gf4P4AAAAAAAAAAAA/gf+Af/4P//A94D+AAAAAAAAAAAH/AP/wP/wH/+D9wB/wAAAAAAAAAAf8AH//v/gH////gAf4AAAAAAAAAB/8AD////AD////AAP+AAAAAAAAAD/+AB///+AB///+AAf/AAAAAAAAAH//AA///8AAf//8AD//gAAAAAAAAH//wAP//gAAH//wAH//gAAAAAAAAH/34AB//AAAB/+AAP//gAAAAAAAAH//8AAADgAADwAAAf//wAAAAAAAAH//+AAADwAADgAAA///gAAAAAAAAHj//AAAP4AAH4AAB///gAAAAAAAAD///gYAP4AAP4AOD///gAAAAAAAAB/n/g+HP8AAf5w/D/H/AAAAAAAAAA+D/x/H/4AAP/x/H/B+AAAAAAAAAAIB/z/n/4AAH/z/n+AAAAAAAAAAAAAB7z/3/wAAD/7/v+AAAAAAAAAAAAAA75///gAAD///P8AAAAAAAAAAAAAA/4d//gAAD//cP8AAAAAAAAAAAAAAf4P//gAAB//8P8AAAAAAAAAAAAAAf4P//gAAB//8P8AAAAAAAAAAAAAAf4P//AAAB//4P4AAAAAAAAAAAAAAf4P//AAAB//4f4AAAAAAAAAAAAAAf4P/PAAAA9/4f4AAAAAAAAAAAAAAf4P/OAAAA5/4f4AAAAAAAAAAAAAAf4P/AAAAAB/4f4AAAAAAAAAAAAAAf4H/AAAAAB/wf8AAAAAAAAAAAAAAf4AfhgAADD8AP8AAAAAAAAAAAAAAfwAH7wAAH/4AP8AAAAAAAAAAAAAI/wAH/4AAP/wAP+fAAAAAAAAAAAA//wAH/8AAf/wAH//gAAAAAAAAAAD//gAD/8AAf/wAH//gAAAAAAAAAAP//gAD/+AAf/wAH3/wAAAAAAAAAAf//AAH/8AAf/wAD//8AAAAAAAAAA/H/Afn/wAAH/78D/5+AAAAAAAAAA+B+A///gAAD//+D/A+AAAAAAAAAAfg+A///gAAD///B+H8AAAAAAAAAAPw+A///vAAB//+B+P8AAAAAAAAAAPx/A////gAB//+B/H8AAAAAAAAAAfh/A9///wA5//+B/D+AAAAAAAAAA8B/Af///zD///8B/AeAAAAAAAAAA4B+AP/f//H/9/4A/APAAAAAAAAAB4B8AA/Of/H/5/AAfAPAAAAAAAAAA8H+AA/AP///B+AA/4fAAAAAAAAAA/+/AA/AH//8B/AB//+AAAAAAAAAAf+/AA/AH//4B/AB//8AAAAAAAAAAP//AD/gH//wD/gD//4AAAAAAAAAAP//AH/+H//w//wD//wAAAAAAAAAAP//AH/+H//w//wB//wAAAAAAAAAAP8MAD/8H//gf/gA4/wAAAAAAAAAAP8AAAAAD7/gAAAAAfwAAAAAAAAAAP8AAAAABj/gAAAAAfwAAAAAAAAAAP8AAAAAAD/gAAAAAfwAAAAAAAAAAP8AAAAAAH/gAAAAAfwAAAAAAAAAAP8AAAAAGHwAAAAAAfwAAAAAAAAAAP8AAAAAP/gAAAAAAfwAAAAAAAAAAP8AAAAAf/AAAAAAA/wAAAAAAAAAAP8AAAAA//AAAAAAA/wAAAAAAAAAAP+AAAAB//AAAAAAB/wAAAAAAAAAAP+AAAAB//AAAAAAB7wAAAAAAAAAAP+AAAAA//AAAAAAB7gAAAAAAAAAAH/AAAAAf/P4AAAAD7gAAAAAAAAAAH/gAAAAP//8AAAAH/AAAAAAAAAAAH/gAAAAH//8AAAAPvAAAAAAAAAAAD/wAAAAH//8AAAAP+AAAAAAAAAAAD/4AAAAH//8AAAAfeAAAAAAAAAAAB/+EAAAH//4AAD7+8AAAAAAAAAAAA///AAAH//wAAH/98AAAAAAAAAAAAf//wAAD//gAH//54AAAAAAAAAAAAf///wADz8AAf//3wAAAAAA8AAAAAPv//4AAD8AA/gfngAAAAAAf/AAAAH7wH8AAD8AA/wP/AAAAAAAf/4AAAD7wH8AAH8AA/wH/PAAAAAAP//+AAA//H8AA//AA/j///wAAAAAH////8AP/D+AB//gD/D///4AAAAAD4f///4D/D/AB//gH+B//B8AH//4H8A////g+B/gA/+AP4A/8B8B/////8AAB//4cCfgAAAAP5gf4D8H/////8AAAAf84PdwAAAAP54f9vP//AH+/AAAAAB84f/4AAAAf/8f//P/AAB88AAAAH+8////AAAB///////4AADw/AAAAf/8f///wAAH///85//gAAD4fwAAB//4fn//8AAP//j4x/wAAAB4P+AAD8D4AAf//AA//8AA//wAAAB+H/wAD8AwAAP//wD//wAA//wAAAD/B/////BwAAD//8P//AAD/z4AAf//AP///P/wAAB//+f/8AAP/z4AB///AB//+H///+AP8f/vwAD//x8A//gAAAH/+H////wD/v//AAf/85+D/wAAAAAAeH////4Afj/8AB/z8b/v4AAAAAAAeP7///4AH5/wAP//8LP/gAAAAAAAePwgf/8AB8fgA/4/+PH+AAAAAAAAef54f/4AAeeAD///+eAAAAAAAAAAP//4//4AAP8AP/f//+AAAAAAAAAAP//5//4AAH4A/n/+H4AAAAAAAAAAH//7/hwAADwB+P+c/gAAAAAAAAAAD////hwAABgD4f2f+AAAAAAAAAAAA//PP/wAAAAHwfyf4AAAAAAAAAAAAf//H/4AAAAP2f//gAAAAAAAAAAAAD/+H///wAAP///8AAAAAAAAAAAAAA/+P////8Ae///wAAAAAAAAAAAAAAD+O+f///wc//+AAAAAAAAAAAAAAAAeM/d////8ff4AAAAAAAAAAAAAAAAPY/Yk///8efwAAAAAAAAAAAAAAAAPw+9/////+/wAAAAAAAAAAAAAAAAP4////8////wAAAAAAAAAAAAAAAAH8P//9uwP//wAAAAAAAAAAAAAAAAD////9uyB//wAAAAAAAAAAAAAAAAA//Bv9n+AAPgAAAAAAAAAAAAAAAAAf//8wH+E4HgAAAAAAAAAAAAAAAAAH///9HOM4HAAAAAAAAAAAAAAAAAAAP///+Oc4PAAAAAAAAAAAAAAAAAAAA////+YwPAAAAAAAAAAAAAAAAAAAAAP//+QweAAAAAAAAAAAAAAAAAAAAAAB//wgcAAAAAAAAAAAAAAAAAAAAAAAD/wA8AAAAAAAAAAAAAAAAAAAAAAAAP/D4AAAAAAAAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAA" },
+        LA: { w: 144, h: 122, b64: "AAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAP/+AAAAAAAAAAAAAAAAAAAAAP//wAAAAAAAAAAAAAAAAAAAAP//4AAAAAAAAAAAAAAAAAAAAfgH8AAAAAAAAAAAAAAAAAAAAfAB+AAAAPwAAAAAAAAAAB/4AfAA/AAAA/4AAAAAAAAAAD/8AfAAfAAAB/+AAAAAAAAAAP//AeAAHgAAH/+AAAAAAAAAB///geAAHwAAf5/AAAAAAAAAD+APweBwHwAA///AAAAAAAAAH8AH4cD/jwAB///gAAAAAAAAH4AD/4D/jwAD///wAAAAAAAAPgAB/4D/zwAH///wAAAAAAAAfA4A/4D//wAP///4AAAAAAAA+D+Af4D//wAP/w/8AAAAAAAA8H/Af4D//wAfHgP+AAAAAAAB8P/Af4D//wAeHgH/AAAAAAADwf/AfwB/HwAeHgD/gAAAAAAHg/Pg/wA+DwAfHgD/wAAAAAAPg+Hg/wA+DwAPHgB/4AAAAAAPB8Hh/4AeB4APjgA/8AAAAAAfD4Dh74AeB4AHjgA/+AAAAAA/H4Dx54AfA4AHjgAf/AAAAAB+PgB554AfA8AHjgAG/gAAAAB8fgB544Afg8AHjgAAPwAAAAD4fAB/44Afg8AHjgAAH4AAAAHw+AB/44Afw8AHngAAD8AAAAfg8AB/48Af88AHngAAB/AAAA/AAAB/48Af8+AH3gAAA/wAAB/AAAA/8eAf++AH3gAAA/wAAB/AAAA/8eAc/+AH/g4AA/wAAB/gAAAf+eAc/+AH/A4YA/wAAB/wAAAf/eAcf+AP/B98A/wAAA/wAEAP//AcP/AP/B/+A/gAAAfwH/AP//AeP/AP+D//f/AAAAPgP/AH//AeH/gf+D////AAAAPg//gD//geH/gf8H////AAAAPB//wD//weH/g/8P////gAAAeD//4B//weD/g/4f////gAAA+P//4B//wfD/g/4////3wAAA+f//+A5/wPD/h/x////zwAAB/////AA/wHh/j/z/j//zwAAD/////gAfwHg/3/3/Af/hwAAD9/+D/wAPwDw////+AA/h4AADx/4A/wAPwDwf///8AAPB4AAHx/gAf4AHwB4f/w/4AAGB4AAHg8AAP4AHwA8//Af4AAAA8AAHgQAAD8AD4A//+AfwAAAA+AAPAAAAB/AD4Af/8A/gAAAAeAAPAAAAB/wD4Af/4B/gAAAAeAAeAAAAA/4B4AP/4D/AAAAAPAAeAAAAAf4D4AP/4P/AAAAAPAA+AAAAAf8D4AH/4f+AAAAAHgA+AAAAAP+DwAD/8f+AAAAAHgA8AAAAAH/DwAB/8f8AAAAAHwA8AAAAAB/DwAA/8f4AAAAAHwB+AAAAAAfBwAA/8fwAAAAAPwB/A8AAAAfAAAAf8PgAAAAAfwD/g8AAAAGAOAAP8CAAAAA4f4D/w8AAAAAAPAIH8AAAAAB8/4D/x84AAAAAfgeP4AAAA54+f8D/j48AAAAAfw/v4AAAB/8ef+H/Dx8AAAAA/5//wAAAD/8ef+H/Hx8AAAAA////gAAAH/8eP+H+Hj4AAAAB////AAACH/8PP+H+Hjw4AAAB////AAAHv/+PH+P8Hnx+AAAD////AAAH//+HH+P8HHz/AAAD////gAAP///Dj+P+PHj/wAAH/3//gAD////Dz+f+OHj/4AAH/n//gAH////Dz+f+cPn/4AAP/n//gAf/9//j7+f+cPn/8AAP/n/vwD/99//j78f+8fv/+AAP/v/PwH//9//x/4f+8fP//AAP/P+PwP/////5/wf/8////8Af/P+PwP///////wf/8////+Af/f+H4f////7//wf/+/////B/+f8H4////////wH///////j8e/8H9////////gA/////////8/8H/////////AA/////////4f8H////////8AAf////////wf8H/////5//4AAf////////wf8H///+AAf/wAAf//////w/wP8P///8AAP/gAAP//////gfwH+f///8AAHwAAAA/////4AfwH//////AAAAAAAAeD///4B/wH//////wAAAAAAAAAH//4P/wH//////4AAAAAAAAAD//8f/5///////+AAAAAAAAAD//////////////AAAAAAAAAH//f///////////gAAAAAAAAHj4P4H/////////wAAAAAAAAPj8PwH///8/////wAAAAAAAAPh+fgH/8/8P////4AAAAAAAAPx//gH/4f8H////4AAAAAAAAPw//gH/wf8D////4AAAAAAAAH4P//v/wP8B//+HwAAAAAAAAH4H////4P+B//4HgAAAAAAAAD4D///////P/8APgAAAAAAAAD4A8f///////wAPAAAAAAAAAB8AAP//////+AAfAAAAAAAAAA+AAH//////8AA+AAAAAAAAAA/gAH8H/Af/4AB+AAAAAAAAAA/wAHwB4AAH4AD8AAAAAAAAAAf8Af4AAAAH8D/8AAAAAAAAAAP/A/8AAAAP/H/8AAAAAAAAAAP///+AAMA////4AAAAAAAAAAH///+AA/B////4AAAAAAAAAAH//w/AB/n////4AAAAAAAAAAD/+AfgH//////4AAAAAAAAAAD/4AP////////4AAAAAAAAAAB/4AH//35////4AAAAAAAAAAB/4AD/+Bw/8//4AAAAAAAAAAA/8AAAABwf///wAAAAAAAAAAA/+AAAADwP//4AAAAAAAAAAAAf/gAAADwP//gAAAAAAAAAAAAB//AAAH8P/+AAAAAAAAAAAAAAP/gAAP///4AAAAAAAAAAAAAAD//H/////wAAAAAAAAAAAAAAAP//////+AAAAAAAAAAAAAAAAA/////+AAAAAAAAAAAAAAAAAAP////gAAAAAAAAA" },
+        MD: { w: 192, h: 191, b64: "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" },
+        TN: { w: 180, h: 180, b64: "AAAAAAAAAAAAAPwAf4AAAAAAAAAAAAAAAAAAAAAAAAH/+D/+AAAAAAAAAAAAAAAAAAAAAAAAf//n//wAAAAAAAAAAAAAAAAAAAAAAB//////8AAAAAAAAAAAAAAAAAAAAAAD////8P/AAAAAAAAAAAAAAAAAAAAAAH/AH/gB/gAAfAAAAAAAAAAAAAAAAAAH4AP+AAf4AA/gAAAAAAAAAAAAAAAAAPwP+Af4HwAA/wAAAAAAAAAAAAAAAAAfwf8Af+AAAA/4AAAAAAAAAAAAAAAAAfg/8AP/AAAA/4AAAAAAAAAAAAAAAAAcD/8AD/wAAA/8AAAAAAAAAAABwAAAAAP4cB4H8AAA/4AAAAAAAAAAAD8AAAAA/h4D/B+AAA/4AAAAAAAAAAAP+AAAAB/D4H/g/AAP/44AAAAAAAAAAP/gAAAD+H6H/4fgAP//8AAAAAAAAAAH/gAAAH8P3Hx8fgAP//8AAAAAAAAAAD/wAAAH4fHPA+PgAP//8AAAAAAAAAAAB4AAAHw8OPAfHAAH//4AAAAAAAAADwB4AAADh4cPAPwAAD//wAAAAAAAAAf4B8AAAAD44PAH4AAB//gYAAAAAAAB//H+AAAAHx4PAD4Afg//B/AAAAAAAD///+AAAAHjwPAB8B/8P+H/wAAAAAAB////AAAAHvAPAB8H///8P/wAAAAAABgP8fgAAAAPAPHD8P///4//gAAAAAAAAD8HgAAAAOPPPH4P//+D//gAAAAAAAAB8HwAAAAPfvPvAP//+P//gAAAAAAAAB8H4AAAAH/kP+AH//+f+PgAAAAAAAAA4P4AAAAD/gP8AB//+f4f4AAAAAAAAAf/8AAAAB+AP4AAH///g/4AAAAAAAAAf/+AAAAA4AfwAAD//+A/4AAAAAAAAAf48AAAAA///wAAD//4D/wAAAAAAAAAPgcAAAAA///wAAB/jgH/gAAAAAAAAAPwcAAAAA///wAAA+AAf+AAAAAAAAAAP/////gAf//gAAAIAA/4AAAAAAAAAAf/////4AAAAcA4AABz/wAAAAAAA88gf/////+DAAA8A4B4D//4AOAAAAA89gAAH////nEAA8A4D/D//8AeAAAAA8/wAAAH///vu+c8A4D/n//+A+AAAAA8/wAAAAD//v//c8A4B/////A+AAAAA8/4AAAAAAAP9/+cA4A/////h+AAAAA8/4HAAAAAAf9/+eAwA/////x+AAAAA8//PAADAAAf9zuPB4Ef/8A/5+AAAAA9//HAADgAAf/zn/B4OAPwAP5+AAAAA5+/HgAHwAAf/zn/D4eAPwAB58AAAAA58fHwAP4AAf/zn/D4eAPwYA98AAAAA58HH///8AAB8Dn/BweAPw8Y98AAAAAB4AD///4AAAwDgAAA+APwc898AAAAAA4AB///4AAAAAAAAAcAHwI4N4AAAAAAAAA///wAAAAAAAAAAAHwAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAB9AAAAA+AAAAAAAAAAAAAAAAAAAAGAHDg3gMDhhwIGAbuOBg/gOMAAAAAAHAOBgxwMDAhwIGABgGBAxwMAAAAAAAPAMAAxwMGAhwIEABgGBAwwMAAAAAAALgcAAxwMGABwIEABgGBAxwMIAAAAAAZgcAAxgMOABwIEABgGBAxgMIAAAAAAZwcHw/AMOABwIEABgGBA/AP4AAAAAAZwcBg+AMOABwIEABgGBA/AMIAAAAAA/wcBgzAMOABwIEABgGBAzAMIAAAAAAg4MBgxgMGAAwIEABgGBAxgMCAAAAABgYOBgxwMHAAwYGCBgGBAwwMCAAAAABgcHDBw4cDjAYwP+DgDmBwYP8AAAAAAAAB8AAAAA8APAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAOAAAAAAAAAAAAAAAAAAAAAAAAAHgAD/AAAAAAAAAAAAAAAAAAAAAAAAAHgA//AAAAAAAAAAAAAAAAAAAAAAAAAHgH//AAAAAAAAAAAAAAAAAAAAAAAAAHh//8AAAAAAAAAAAAAAAAAAAAAAAAAHv//wAAAAAAAAAAAAAAAAAAAAAAAAAH//5wAAAAAAAAAAAAAAAAAAAAAAAAAf//BgAAAAAAAAAAAAAAAAAAAAAAAAP//wDgAAAAAAAAAAAAAAAAAAAAAAAD//+ADAAAAAAAAAAAAAAAAAAAAAAAAf//wAHAAAAAAAAAAAAAAAAAAAAAAAD///wAGAAAAAAAAAAAAAAAAAAAAAAAH//HwAOAAAAAAAAAAAAAAAAAAAAAAAH/wH4AOAAAAAAAAAAAAAAAAAAAAAAAB+AH4AcAAAAAAAAAAAAAAAAAAAAAAAAQAH4AcAAAAAAAAAAAAAAAAAAAAAAAAAAH8A4AAAAAAAAAAAAAAAAAAAAAAAAAAH8A4AAAAAAAAAAAAAAAAAAAAAAAAAAH8B4AAAAAAAAAAAAAAAAAAAAAAAAAAH8BwAAAAAAAAAAAAAAAAAAAAAAAAAAHuBwAAAAAAAAAAAAAAAAAAAAAAAAAAHuDgAAAAAAAAAAAAAAAAAAAAAAAAAAHuDgAAAAAAAAAAAAAAAABwAAAAAAAAHnDgAAAAAAAAAAAAAAAAB/AAAAAAAAHnHAAAAAAAAAAAAAAAAAB/AAAAAAAAPnHAAAAAAAAAAAAAAAAADjAAAAAAAAPjHAAAAAAAAAAAAAAAAADjAAAAAAAAPjnAAAAAAAAAAAAAAAAADDAABwAAAAPjnAAAAAAAAAAAAAAAAADDAAD//gAAPhnAAAAAAAAAAAAAAAAADDAAD//wAAPh3AAAAAAAAAAAAAAAAADDAADBhwAAPhzgAD/gAAAAAAAAAAAADDAADBhwAAPhzgAD/wAAAAAAAAAAAADDAADBhwAAPgxwADhwAAAAAAAAAAAADDAADBhwAAPg44ADBwAAAAAAAAAAAADDAADBhwAAPg44ADBwAAAAAAAAAAAADDAADBhwAAPgYcADBwAAAAAAAIAAAAHDAAHBhwAAPgYeADBwAAAAAAA///4AHDAAHDg///PwcOADBwAAAAGAA///////AAHDgf////+OADBwAAAB/AA//////////DgAAD/////jBwAAAP+AA////////////AAAAAP///BwAAB/+AA5/////////////8AAAAB/BwAAP/+AA/////////////////wAADBwAB//8AAP///////////////////jhwAP//wAAD/////////////////////wD///AAAA+f///////////////////x///8AAAAP////////////////////////wAAAAD///////////////////////+AAAAAA///////////////////////4AAAAAAff/////////////////////gAAAAAAH////////////////////++AAAAAAAB/////////////////////4AAAAAAAAf////////////////////gAAAAAAAAH///////////////////8AAAAAAAAAD///////////////////wAAAAAAAAAA///////////////////wAAAAAAAAAAP//////////////////gAAAAAAAAAAD///////////B//////gAAAAAAAAAAB////w//////AAP///////+Af////////////////////////////A/////////////////////////////4/////////////////////////////8AAAAB///////////////////////gAAAAAB/////4AAAAeAAAAAAAAAAAAAAAAAAAAAAAAAOAAcAAAAAAAAAAAAAAAAAAAAAAAAAA/AB+AAMAACAAAAAAAAAAAAAAAAAAA/7//3AD/AAPgAHAA8AAAAAAHAAOAAf/h//D///wB/wAPgB/AAAAAAfwA/AA/wAH4B/+B//44A9wDnwAAAAP9//7wHw4AOcAHwA//AeB48PB8AAAAPwf/h//AfB8OAP4B74AP/gf+AcAAAAAAAAAf8AP/4H/8efg8AD/AH4AAAAAAAAAAAAAAB/gD/4P/AeAAAAAAAAAAAAAAAAAAAcABwAeAD4AGAAAAAAAAAAAAAAAAAAD/AH8AB8AAPAAAAAAAAAAAAAAAAAAA/3//+AP/gA/gAPAB8AAAAAAAAAAAAA+B/8H//D4H5gA/gD/AAAAAAAAAAAAAAAAAD/4A//hwBxgHHwAAAAAAAAAAAAAAAAAAAAP+A//h/+B4AAAAAAAAAAAAAAAAAEAAGAAf/A/8AQAAAAAAAAA+AAAAHwAfAAfwAH4AHwAAAAAAAAAAD7AAAP////wB/8AH4AAAAAAAAAAAAAHggAAP8f/x//weAOcAAAAAAAAAAAAAHAYAAAAAAAf+AH/8MABAAAAAAAAAAAOAYAAAAAAAAAAD/4AADgAAAAAAAAAAOAYAAAAAAAAAAAAAAAAAAAAAAAAAAAMAQAAAAAAAAAAAAAABgAAAAAAAAAAAMAB/AAAAAAAAAAAAADwAAAAAAAAAAAMADgwAAAAAAAAAAAABwwAAAAAAAAAAGADgQAAAAAAAAAAABg4wAAAAAAAAAADAHAYAAAAAAAAAAA5g8AAAAAAAAAAAA4HAYOAAAAAAAAAAgAcCAAAAAAAAAAAAGAYOAAAAAAAAADAAMCAAAAAAAAAAAAGA4OAAAAAAAAADAAMGAAAAAAAAAAAAGA4OAcAAAAAD+DAAGMAAAAAAAAAAAAGAwPA4MAAA8HHDAAHwAAAAAAAAAAAADBwLBwOA8f8DDDAADAAAAAAAAAAAAABHgbCweB4MCDDDgAAAAAAAAAAAAAAAA/ATEweB4EADGBgAAAAAAAAAAAAAAAAAARJwfD4EAB8BwAAAAAAAAAAAAAAAAAARZgbG4GIBuA9gAAAAAAAAAAAAAAAABxxgbkwH4BnAfAAAAAAAAA" },
+        NY: { w: 192, h: 185, b64: "AAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAACAAAAAAAAAAAAAAAAAADvAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAA+fAAABwAAAH++AAAAAAAAAAAAAAAAAAAeePgAHwAAP3/8AAAAAAAAAAAAAAAAAAAP8P/AP3AHvjDwAAAAAAAAAAAAAAAAAAAH/wfgfnAPknfgAAAAAAAAAAAAAAAAAAAD7/w8cHAIf/PAAAAAAAAAAAAAAAAAAAABx/4eAHAT/+MAAAAAAAAAAAAAAAAAAAAAz/+GBDA3//4AAAAAAAAAAAAAAAAAAAAAf//nBDA3//wAAAAAAAAAAAAAAAAAAAAAP//zBDA//7wAAAAAAAAAAAAAAAAAAAAAHP/zBHB///wAAAAAAAAAAAAAAAAAAAAAH//zBHvP//AAAAAAAAAAAAAAAAAAAAAAD/v7+f8//+AAAAAAAAAAAAAAAAAAAAAAA/v8+f///4AAAAAAAAAAAAAAAAAAAAAAAf/+Af///4AAAAAAAAAAAAAAAAAAAAAAAP//w///98AAAAAAAAAAAAAAAAAAAAAAAH///////+AAAAAAAAAAAAAAAAAAAAAAAB/P/////mAAAAAAAAAAAAAAAAAAAAAAAA///////GAAAAAAAAAAAAAAAAAAAAAAAA///ef/+GAAAAAAAAAAAAAAAAAAAAAAAAP/+ef/+2AAAAAAAAAAAAAAAAAAAAAAAAH/+c//82AAAAAAAAAAAAAAAAAAAAAAAAAf+cf/w2AAAAAAAAAAAAAAAAAAAAAAAAAH++//A2AAAAAAAAAAAAAAAAAAAAAAAAAD/+f8A2AAAAAAAAAAAAAAAAAAAAAAAAAB///4A2AAAAAAAAAAAAAAAAAAAAAAAAAAB//AA2AAAAAAAAAAAAAAAAAAAAAAAAAAB//AA2AAAAAAAAAAAAAAAAAAAAAAAAAAB+/AA2AAAAAAAAAAAAAAOAAAAAAAAAAAAH4AA2AAAAAAAAAAAAAA+AAAAAAAAAAAB//AA2AAAAAAAAAAAAAA+AAAAAAAAAAAD//gA2AAAAAAAAAAAAAA+AAAAAAAAAAAewO4A2AAAAAAAAAAAAAB+AAA4AAAAAAAewP8A2AAAAAPwAAAAAAB/AAB+AAAAAAA+wP+A2AAAAAf4AAAAAAB/gAH/AAAAAAB/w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" }
+      };
+      const builtInEmblemCache = {};
+      function getBuiltInEmblem(code) {
+        if (!BUILT_IN_EMBLEMS[code]) return null;
+        if (!builtInEmblemCache[code]) {
+          const { w, h, b64 } = BUILT_IN_EMBLEMS[code];
+          builtInEmblemCache[code] = decodeBitmapRuns(w, h, b64);
         }
-        const {runs, width, height} = state.emblem;
-        const scale = Math.min(260 / width, 174 / height);
-        ctx.save();
-        ctx.translate(cx - width * scale / 2, cy - height * scale / 2);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = ink;
-        ctx.beginPath();
-        for (const [start, y, end] of runs) {
-          ctx.moveTo(start, y);
-          ctx.lineTo(end, y);
-          ctx.lineTo(end, y + 1);
-          ctx.lineTo(start, y + 1);
-          ctx.closePath();
-        }
-        ctx.fill();
-        ctx.restore();
+        return builtInEmblemCache[code];
+      }
+
+      function drawEmblem(ctx, cx, cy, ink, maxW = 260, maxH = 174) {
+        const artwork = state.emblem || getBuiltInEmblem(state.stateCode);
+        if (!artwork) return;
+        drawMonochromeRuns(ctx, artwork, cx, cy, maxW, maxH, ink);
       }
 
       function drawAnchor(ctx, cx, cy, ink) {
@@ -2671,35 +2665,37 @@
       }
 
       // ================================================================
-      // 11. LOUISIANA (Official LAC 46:LXI.2701 — No inner ring + Pelican)
+      // 11. LOUISIANA (Official LAC 46:LXI.2701 — Radial Ticks + Pelican)
       // ================================================================
       function drawLouisianaSeal(ctx, cx, cy, ink) {
-        drawMilledRim(ctx, cx, cy, 464, 442, 108, ink);
+        drawMilledRim(ctx, cx, cy, 464, 434, 116, ink);
+        ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
-        ctx.lineWidth = 4.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 434, 0, Math.PI * 2);
-        ctx.stroke();
 
-        drawArcText(ctx, "STATE OF LOUISIANA", cx, cy, 376, {
-          isBottom: false, maxFontSize: 54, minFontSize: 26, maxSpanDeg: 134,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.80
+        drawArcText(ctx, "STATE OF LOUISIANA", cx, cy, 378, {
+          isBottom: false, maxFontSize: 58, minFontSize: 26, maxSpanDeg: 86,
+          trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 378, {
-          isBottom: true, maxFontSize: 54, minFontSize: 26, maxSpanDeg: 148,
+        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 382, {
+          isBottom: true, maxFontSize: 58, minFontSize: 26, maxSpanDeg: 112,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
 
-        drawStarPath(ctx, cx - 376, cy, 20, 8);
-        ctx.fill();
-        drawStarPath(ctx, cx + 376, cy, 20, 8);
-        ctx.fill();
+        // Two hollow 5-pointed stars flanking STATE OF LOUISIANA (~10:20 and ~1:40)
+        ctx.lineWidth = 4.5;
+        ctx.lineJoin = "miter";
+        [-140, -40].forEach((deg) => {
+          const rad = (deg * Math.PI) / 180;
+          drawStarPath(ctx, cx + 378 * Math.cos(rad), cy + 378 * Math.sin(rad), 24, 9.5, rad);
+          ctx.stroke();
+        });
 
-        drawEmblem(ctx, cx, 350, ink);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 496, 600, 62, 26, "700", ink, 0.84);
+        drawEmblem(ctx, cx, 326, ink, 224, 190);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG);
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        drawCenteredText(ctx, `License No. ${num}`, cx, 586, 520, 48, 24, "700", ink, 0.86);
+        drawCenteredText(ctx, `License No. ${num}`, cx, 570, 540, 50, 24, "400", ink, 0.90, FONT_SANS_REG);
+        ctx.restore();
       }
 
       // ================================================================
@@ -2918,16 +2914,13 @@
       // ================================================================
       function drawStandardBoardSeal(ctx, cx, cy, ink, spec) {
         const R_in = innerRadius(spec);
+        const fontStack = spec.fontStack === "serif" ? FONT_SERIF : FONT_SANS;
+        const arcWeight = spec.fontStack === "serif" ? "600" : "700";
 
         // Outer border
         let bandOuterR = 434;
         if (spec.outerBorder === "milled") {
-          drawMilledRim(ctx, cx, cy, 464, 442, 108, ink);
-          ctx.strokeStyle = ink;
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 434, 0, Math.PI * 2);
-          ctx.stroke();
+          drawMilledRim(ctx, cx, cy, 464, 436, 108, ink);
           bandOuterR = 432;
         } else if (spec.outerBorder === "hatched_rope") {
           drawHatchedRopeRing(ctx, cx, cy, 464, 428, 72, ink);
@@ -2972,6 +2965,19 @@
           ctx.restore();
         } else if (spec.innerRing === "rope") {
           drawRopeBorder(ctx, cx, cy, R_in, 44, ink, 14, 0.72);
+        } else if (spec.innerRing === "nc_double") {
+          // Official NCBELS Seal Brochure p. 6: double concentric solid middle circle + single innermost circle
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R_in, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = 3.8;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R_in - 16, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, R_in * 0.54, 0, Math.PI * 2);
+          ctx.stroke();
         } else if (spec.innerRing === "solid") {
           ctx.lineWidth = 5.2;
           ctx.beginPath();
@@ -2987,20 +2993,21 @@
         ctx.fillStyle = ink;
         const topSpan = drawArcText(ctx, topText, cx, cy, textR, {
           isBottom: false, maxFontSize: 52, minFontSize: 22, maxSpanDeg: 150,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.80
+          trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.80
         });
         const bottomSpan = drawArcText(ctx, bottomText, cx, cy, textR, {
-          isBottom: true, maxFontSize: 52, minFontSize: 22, maxSpanDeg: 146,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.82
+          isBottom: true, maxFontSize: 52, minFontSize: 22, maxSpanDeg: spec.sideMark === "star_high" ? 174 : 146,
+          trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.82
         });
 
         // Side separator marks per board rule
         const maxSideAngle = Math.max(topSpan, bottomSpan) / 2;
-        if (spec.sideMark && spec.sideMark !== "none" && maxSideAngle < 1.42) {
-          if (spec.sideMark === "star") {
-            drawStarPath(ctx, cx - textR, cy, 19, 7.6);
+        if (spec.sideMark && spec.sideMark !== "none" && (spec.sideMark === "star_high" || maxSideAngle < 1.42)) {
+          if (spec.sideMark === "star" || spec.sideMark === "star_high") {
+            const angOff = spec.sideMark === "star_high" ? 0.24 : 0;
+            drawStarPath(ctx, cx - textR * Math.cos(angOff), cy - textR * Math.sin(angOff), 19, 7.6);
             ctx.fill();
-            drawStarPath(ctx, cx + textR, cy, 19, 7.6);
+            drawStarPath(ctx, cx + textR * Math.cos(angOff), cy - textR * Math.sin(angOff), 19, 7.6);
             ctx.fill();
           } else if (spec.sideMark === "hollow_star" || spec.sideMark === "hollow_star_low") {
             const angOff = spec.sideMark === "hollow_star_low" ? 0.16 : 0;
@@ -3029,29 +3036,34 @@
         }
 
         // Inner top & bottom arcs
-        const innerArcR = R_in - 46;
+        const innerArcR = spec.innerRing === "nc_double" ? (R_in - 16 + R_in * 0.54) / 2 : R_in - 46;
         if (spec.innerTop) {
           const itText = resolveTemplate(spec.innerTop, spec);
           drawArcText(ctx, itText, cx, cy, innerArcR, {
             isBottom: false, maxFontSize: 40, minFontSize: 20, maxSpanDeg: 132,
-            trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
+            trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.84
           });
         }
         if (spec.innerBottom) {
           const ibText = resolveTemplate(spec.innerBottom, spec);
           drawArcText(ctx, ibText, cx, cy, innerArcR, {
             isBottom: true, maxFontSize: 40, minFontSize: 20, maxSpanDeg: 118,
-            trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
+            trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.84
           });
         }
 
-        // Center content (with optional formal crest emblem)
-        if (EMBLEMS[state.stateCode]) {
-          drawEmblem(ctx, cx, cy - 44, ink);
+        // Center content (with built-in or uploaded formal crest emblem)
+        const code = state.stateCode;
+        if (EMBLEMS[code] || BUILT_IN_EMBLEMS[code]) {
+          const layout = code === "CT" ? { y: cy - 12, w: 300, h: 235, numY: cy + 158 }
+            : code === "MD" ? { y: cy + 10, w: 308, h: 308, numY: cy + 216 }
+            : code === "NY" ? { y: cy + 8, w: 300, h: 288, numY: cy + 218 }
+            : code === "TN" ? { y: cy + 24, w: 300, h: 300, numY: cy + 228 }
+            : { y: cy - 28, w: 270, h: 210, numY: spec.innerBottom ? cy + 88 : cy + 132 };
+          drawEmblem(ctx, cx, layout.y, ink, layout.w, layout.h);
           const numLine = (spec.centerLines || []).map((l) => resolveTemplate(l, spec)).filter(Boolean)[0] || "";
           if (numLine) {
-            const numY = spec.innerBottom ? cy + 88 : cy + 114;
-            drawCenteredText(ctx, numLine, cx, numY, chordWidth(R_in - 26, numY - cy), 48, 22, "700", ink, 0.88);
+            drawCenteredText(ctx, numLine, cx, layout.numY, chordWidth(R_in - 22, layout.numY - cy), 46, 22, arcWeight, ink, spec.fontStack === "serif" ? 0.94 : 0.88, fontStack);
           }
           return;
         }
