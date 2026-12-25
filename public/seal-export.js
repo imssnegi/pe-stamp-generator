@@ -30,11 +30,11 @@ const SealExport = (() => {
     closePath() { this.path += "Z"; }
     quadraticCurveTo(...p) { this.path += "Q" + p.map(n).join(" "); }
     bezierCurveTo(...p) { this.path += "C" + p.map(n).join(" "); }
-    arc(x, y, r, start, end) {
+    arc(x, y, r, start, end, ccw = false) {
       const at = angle => point(x + r * Math.cos(angle), y + r * Math.sin(angle));
-      this.path += (this.path ? "L" : "M") + at(start);
+      this.path += (this.path && !this.path.endsWith("Z") ? "L" : "M") + at(start);
       // A complete circle needs two arcs, as its start and end coincide.
-      const half = "A" + point(r, r) + " 0 0 1 ";
+      const half = "A" + point(r, r) + " 0 0 " + (ccw ? "0 " : "1 ");
       this.path += half + at((start + end) / 2) + half + at(end);
     }
     attrs(stroke) {

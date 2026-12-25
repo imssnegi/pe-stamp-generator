@@ -91,9 +91,22 @@ test("all jurisdictions render at their visible preset size with vector SVG geom
     app.drawStampToCanvas(canvas, {width,height,transparentBg:true});
     const [w,h] = visibleBounds(canvas);
     assert.ok(w > 0 && h > 0, code);
-    if (code !== "MN") {
+    if (code === "OR") {
+      // Oregon's 2" split-arch circle spans y = 0..width; EXPIRES: sits below it.
+      const rgba = canvas.getContext("2d").getImageData(0, 0, width, width).data;
+      let top = width, bottom = -1;
+      for (let y = 0; y < width; y++) {
+        for (let x = 0; x < width; x++) {
+          if (rgba[4 * (y * width + x) + 3]) {
+            top = Math.min(top, y); bottom = Math.max(bottom, y);
+          }
+        }
+      }
+      assert.ok(Math.abs((bottom - top + 1) - width) <= 1, "OR seal height " + (bottom - top + 1));
+      assert.ok(h > width, "OR external EXPIRES line extends below seal");
+    } else if (code !== "MN") {
       assert.ok(Math.abs(h - width) <= 1, code + " height " + h);
-      if (code !== "OR") assert.ok(Math.abs(w - width) <= 1, code + " width " + w);
+      assert.ok(Math.abs(w - width) <= 1, code + " width " + w);
     }
     const svg = app.generateSvgString();
     assert.ok(svg.includes('width="' + inchesW + 'in"'), code);
@@ -120,12 +133,20 @@ test("sample, missing emblem and incomplete fields block all downloads and copy"
     assert.ok(buttons.every(btn => btn.disabled));
     assert.match(app.exportIssue(), /authorized/);
   }
+  // Washington uses the built-in WAC 196-23-010 portrait and exports without upload.
+  fill(app, "WA");
+  assert.equal(app.exportIssue(), "");
+  assert.ok(buttons.every(btn => !btn.disabled));
+  assert.ok(app.sizes("WA").includes(1.75) && app.sizes("WA").length > 1);
   fill(app,"OR");
   el.registration.fire("input","");
   assert.match(app.exportIssue(), /registration date/);
   el.registration.fire("input","2018-04-09");
   el.expDate.fire("input","2030-10-31");
-  assert.match(app.generateSvgString(), /04\/09\/2018[\s\S]+EXPIRES 10\/31\/2030/);
+  const orSvg = app.generateSvgString();
+  const orText = [...orSvg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  assert.match(orText, /APR\. 9, 2018/);
+  assert.match(orSvg, />EXPIRES: 10\/31\/2030<\/text>/);
   el.stateSelect.fire("change","NV");
   for (const k of ["licenseNumber","discipline","registration","expDate","city","region"]) assert.equal(state[k],"");
   assert.equal(state.name,"SAMPLE ENGINEER");

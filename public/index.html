@@ -1088,9 +1088,9 @@
           note: "The 1.75 in outer circle pairs with a 1.125 in inner circle. The 1.5625 in option pairs with a 1.0625 in inner circle."
         },
         OR: {
-          name: "Oregon", rule: "OAR 820-025-0005 Ex. 1-A", dia: "2.0",
+          name: "Oregon", rule: "OAR 820-025-0005 Ex. 1A", dia: "2.0",
           layout: "oregon", usesExp: true,
-          note: "Enter the original registration date in the lower arch. Supply the expiration date separately or complete the expiration line before use."
+          note: "Oregon (OAR 820-025-0005, Exhibit 1A): Minimum 2\" open split-arch seal with flat horizontal ends. Enter the original registration date (curved inside lower arch). Expiration date appears below the lower-left edge after EXPIRES: or may be handwritten in permanent ink."
         },
         PA: {
           name: "Pennsylvania", rule: "49 Pa. Code § 37.58 Design A", dia: "1.75",
@@ -1149,9 +1149,9 @@
           note: "Virginia (18VAC10-20-760 F): Exact 2\" diameter diamond-chain outer border (no inner circle, no side stars), COMMONWEALTH OF VIRGINIA upper arc, Name and Lic. No. [number] centered, PROFESSIONAL ENGINEER lower arc."
         },
         WA: {
-          name: "Washington", rule: "WAC 196-23-010", dia: "1.75",
+          name: "Washington", rule: "WAC 196-23-010 (BRPELS)", dia: "1.75",
           layout: "washington",
-          note: "Use the prescribed Washington portrait and compare the final pattern with the WAC illustration."
+          note: "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, built-in George Washington portrait, bare certificate number, and REGISTERED (Structural Engineers use STRUCTURAL ENGINEER instead). Any fully legible size is permitted."
         },
         WV: {
           name: "West Virginia", rule: "W. Va. Code R. § 7-1-7", dia: "1.75",
@@ -1220,7 +1220,7 @@
         ND: { label: "28-02.1-08-02", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf" },
         OH: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://peps.ohio.gov/about/seals" },
         OK: { label: "245:15-17-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://oklahoma.gov/pes/resources/regulatory-documents/administrative-rules/chapter-15/subchapter-17/subchapters-245-15-17-1.html" },
-        OR: { label: "OAR 820-025-0005", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1456#page=52", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
+        OR: { label: "OAR 820-025-0005", scope: "Exhibit 1A layout & dimensions", reviewed: "Dec 25, 2026", url: "https://www.oregon.gov/osbeels/maintaining/pages/seals-and-signatures.aspx", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
         PA: { label: "49 Pa. Code 37.58", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/s37.58.html" },
         RI: { label: "SBO Bulletin 2024-1", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dbr.ri.gov/media/29681/download#page=1" },
         SC: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.llr.sc.gov/eng/PDF_Files/FormSeal%20Info.pdf#page=2" },
@@ -1230,7 +1230,7 @@
         UT: { label: "R156-22-601 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R156-22-601" },
         VT: { label: "OPR rules 2.6", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/engineering/engineering_administrative_rules.pdf#page=5" },
         VA: { label: "18VAC10-20-760 F", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://law.lis.virginia.gov/admincode/title18/agency10/chapter20/section760/" },
-        WA: { label: "WAC 196-23-010", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://app.leg.wa.gov/wac/default.aspx?cite=196-23-010&pdf=true" },
+        WA: { label: "WAC 196-23-010", scope: "BRPELS seal layout", reviewed: "Dec 25, 2026", url: "https://apps.leg.wa.gov/WAC/default.aspx?cite=196-23-010", art: "https://brpels.wa.gov/licensing/professional-stamps-and-seals" },
         WV: { label: "7 CSR 1, section 7", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.wvpebd.org/Portals/WVPEBD/docs/FINAL%202022%20SB334%20Changes%20to%20Professional%20Engineers%20Rule%207%20CSR%201%20Series.pdf#page=11" },
         WI: { label: "DSPS seal guide", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dsps.wi.gov/a-z-professions-list/engineer-professionalengineer-in-training/" },
         WY: { label: "Chapter 5, section 1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=19629&handler=GetRuleVersionHTML" }
@@ -1265,8 +1265,11 @@
         STRUCTURAL: "S."
       };
 
-      const FONT_SANS = '"Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
-      const FONT_MONO = '"Courier New", Courier, ui-monospace, monospace';
+      const FONT_SANS = '"Arial Narrow", "Helvetica Neue", Arial, Helvetica, "Liberation Sans", "DejaVu Sans", sans-serif';
+      const FONT_SANS_REG = 'Arial, "Helvetica Neue", Helvetica, "Liberation Sans", "DejaVu Sans", sans-serif';
+      const FONT_SANS_HEAVY = '"Arial Black", "Helvetica Neue", Arial, "Liberation Sans", "DejaVu Sans", sans-serif';
+      const FONT_SERIF = 'Georgia, "Times New Roman", Times, "Liberation Serif", "DejaVu Serif", serif';
+      const FONT_MONO = '"Courier New", Courier, "Liberation Mono", ui-monospace, monospace';
 
       
       const state = {
@@ -1361,7 +1364,7 @@
       };
       const EMBLEMS = {
         CT: "Connecticut coat of arms", LA: "Louisiana pelican", MD: "Great Seal of Maryland",
-        NY: "Great Seal of New York", TN: "Tennessee state emblem", WA: "Washington portrait"
+        NY: "Great Seal of New York", TN: "Tennessee state emblem"
       };
 
       function addOption(select, value, label) {
@@ -1390,7 +1393,7 @@
       const RANGES = {
         AL: [1.625, 2], AR: [1.25, 2], CA: [1.5, 2], FL: [1.875, 2],
         IN: [1.625, 1.875], KY: [1.375, 1.625], MD: [1.625, 2], MS: [1.625, 2],
-        NC: [1.5, 1.75], SC: [1.5, 2], SD: [1, 2], TX: [1.5, 2], UT: [1.5, 2], WI: [1.625, 2]
+        NC: [1.5, 1.75], SC: [1.5, 2], SD: [1, 2], TX: [1.5, 2], UT: [1.5, 2], WA: [1.5, 2], WI: [1.625, 2]
       };
       const SIZES = { LA: [1.625, 2], MT: [1.625, 2], OH: [1.625, 1.75], OK: [1.5625, 1.75] };
       function sizes(code) {
@@ -1414,6 +1417,14 @@
 
       function dateText(value) {
         return value ? value.slice(5, 7) + "/" + value.slice(8, 10) + "/" + value.slice(0, 4) : "";
+      }
+
+      const OR_MONTHS = ["JAN.", "FEB.", "MAR.", "APR.", "MAY", "JUNE", "JULY", "AUG.", "SEPT.", "OCT.", "NOV.", "DEC."];
+      function oregonDateText(value) {
+        if (!value) return "";
+        const [y, m, d] = value.split("-").map(Number);
+        if (!y || !m || !d || !OR_MONTHS[m - 1]) return dateText(value);
+        return `${OR_MONTHS[m - 1]} ${d}, ${y}`;
       }
 
       function exportIssue() {
@@ -1496,9 +1507,11 @@
       }
 
       function getExportDimensions() {
-        const block = getSpec().layout === "minnesota";
+        const spec = getSpec();
+        const block = spec.layout === "minnesota";
+        const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const inchesW = block ? 3 : state.diameter;
-        const logicalHeight = block ? 560 : state.showSigLine ? 1180 : 1000;
+        const logicalHeight = block ? 560 : 1000 + oregonExtra + (state.showSigLine ? 180 : 0);
         const inchesH = inchesW * logicalHeight / 1000;
         // Round fractional pixels up so minimum-size seals never lose a pixel.
         const width = Math.ceil(inchesW * state.dpi);
@@ -1512,10 +1525,10 @@
       const RIM = {
         milled: 464 + 2.1, hatched_rope: 464 + 2.1, solid_double: 460 + 4.75,
         rope: 478.46, gear: 466 * Math.cos(Math.PI / 96) + 2.5, double_dotted: 456 + 8,
-        nevada: 466 + 2.1, texas: 469 + 9.5, alaska: 478.46, oregon: 458 + 3,
+        nevada: 466 + 2.1, texas: 469 + 9.5, alaska: 478.46, oregon: 460 + 3.25,
         florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1,
         arizona: 462 + 3, virginia: 448 + 16 + 1.75,
-        washington: 468 * Math.cos(Math.PI / 96) + 2.5, louisiana: 464 + 2.1,
+        washington: 468 * Math.cos(0.16 * 2 * Math.PI / 52), louisiana: 464 + 2.1,
         new_mexico: 460 + 3.5, nebraska: 464 + 2.1, new_jersey: 456 + 8.2,
         rhode_island: 452 + 4.5
       };
@@ -1733,6 +1746,89 @@
         ctx.restore();
       }
 
+      // Solid filled gear-tooth outer ring (Washington WAC 196-23-010)
+      function drawSolidGearRim(ctx, cx, cy, tipR, rootR, innerR, teethCount, ink) {
+        ctx.save();
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        const step = (Math.PI * 2) / teethCount;
+        // Center a flat tooth top on each cardinal axis (0, pi/2, pi, 3pi/2)
+        const offset = -step * 0.5;
+        for (let i = 0; i < teethCount; i++) {
+          const base = offset + i * step;
+          const a0 = base + step * 0.24;
+          const a1 = base + step * 0.34;
+          const a2 = base + step * 0.66;
+          const a3 = base + step * 0.76;
+          const pts = [
+            [cx + rootR * Math.cos(a0), cy + rootR * Math.sin(a0)],
+            [cx + tipR * Math.cos(a1), cy + tipR * Math.sin(a1)],
+            [cx + tipR * Math.cos(a2), cy + tipR * Math.sin(a2)],
+            [cx + rootR * Math.cos(a3), cy + rootR * Math.sin(a3)]
+          ];
+          if (i === 0) ctx.moveTo(pts[0][0], pts[0][1]);
+          else ctx.lineTo(pts[0][0], pts[0][1]);
+          ctx.lineTo(pts[1][0], pts[1][1]);
+          ctx.lineTo(pts[2][0], pts[2][1]);
+          ctx.lineTo(pts[3][0], pts[3][1]);
+        }
+        ctx.closePath();
+        // Counterclockwise inner circular hole cuts out the interior cleanly in both Canvas and SVG
+        ctx.moveTo(cx + innerR, cy);
+        ctx.arc(cx, cy, innerR, Math.PI * 2, 0, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function decodeBitmapRuns(width, height, b64) {
+        const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        const lut = new Uint8Array(128);
+        for (let i = 0; i < 64; i++) lut[alpha.charCodeAt(i)] = i;
+        const bytes = new Uint8Array(Math.ceil(width * height / 8));
+        let out = 0;
+        for (let i = 0; i < b64.length; i += 4) {
+          const v = (lut[b64.charCodeAt(i)] << 18) | (lut[b64.charCodeAt(i + 1)] << 12) |
+            (lut[b64.charCodeAt(i + 2)] << 6) | lut[b64.charCodeAt(i + 3)];
+          if (out < bytes.length) bytes[out++] = (v >> 16) & 255;
+          if (out < bytes.length) bytes[out++] = (v >> 8) & 255;
+          if (out < bytes.length) bytes[out++] = v & 255;
+        }
+        const runs = [];
+        for (let y = 0; y < height; y++) {
+          let start = -1;
+          for (let x = 0; x <= width; x++) {
+            const idx = y * width + x;
+            const dark = x < width && ((bytes[idx >> 3] >> (7 - (idx & 7))) & 1) === 1;
+            if (dark && start < 0) start = x;
+            if (!dark && start >= 0) {
+              runs.push([start, y, x]);
+              start = -1;
+            }
+          }
+        }
+        return { runs, width, height };
+      }
+
+      function drawMonochromeRuns(ctx, runsObj, cx, cy, maxW, maxH, ink) {
+        const { runs, width, height } = runsObj;
+        const scale = Math.min(maxW / width, maxH / height);
+        ctx.save();
+        ctx.translate(cx - width * scale / 2, cy - height * scale / 2);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        for (const [start, y, end] of runs) {
+          ctx.moveTo(start, y);
+          ctx.lineTo(end, y);
+          ctx.lineTo(end, y + 1);
+          ctx.lineTo(start, y + 1);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
       // Extract monochrome runs as one filled path. No uploaded markup or
       // external image reference can become part of a downloaded SVG.
       function emblemRuns(data, width, height) {
@@ -1933,12 +2029,12 @@
         return size;
       }
 
-      function drawCenteredText(ctx, text, x, y, maxW, maxFs, minFs, weight, ink, condenseX = 1.0) {
-        const fs = fitFontSize(ctx, text, maxW, maxFs, minFs, weight, FONT_SANS, condenseX);
+      function drawCenteredText(ctx, text, x, y, maxW, maxFs, minFs, weight, ink, condenseX = 1.0, fontStack = FONT_SANS) {
+        const fs = fitFontSize(ctx, text, maxW, maxFs, minFs, weight, fontStack, condenseX);
         ctx.save();
         ctx.translate(x, y + fs * 0.35);
         ctx.fillStyle = ink;
-        ctx.font = `${weight} ${fs}px ${FONT_SANS}`;
+        ctx.font = `${weight} ${fs}px ${fontStack}`;
         const fit = Math.min(condenseX, maxW / (ctx.measureText(text).width || 1));
         ctx.scale(fit, 1);
         ctx.textAlign = "center";
@@ -2113,66 +2209,72 @@
       }
 
       // ================================================================
-      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Exhibit 1-A Split-Arch)
+      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Exhibit 1A Split-Arch)
       // ================================================================
       function drawOregonSeal(ctx, cx, cy, ink) {
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
-        const R_out = 458;
-        const R_in = 368;
-        const gapDeg = 22;
-        const gapRad = (gapDeg * Math.PI) / 180;
+        ctx.lineWidth = 6.5;
+        ctx.lineJoin = "miter";
+        ctx.lineCap = "butt";
 
-        // Upper open double-line crescent arch
-        ctx.lineWidth = 6;
+        const R_out = 460;
+        const R_in = 315;
+        const gapY = 60;
+        const aOut = Math.asin(gapY / R_out);
+        const aIn = Math.asin(gapY / R_in);
+
+        // Upper open arch with flat horizontal end caps at y = cy - gapY
         ctx.beginPath();
-        ctx.arc(cx, cy, R_out, -Math.PI + gapRad, -gapRad);
+        ctx.arc(cx, cy, R_out, -Math.PI + aOut, -aOut);
+        ctx.lineTo(cx + R_in * Math.cos(aIn), cy - gapY);
+        ctx.arc(cx, cy, R_in, -aIn, -Math.PI + aIn, true);
+        ctx.closePath();
         ctx.stroke();
+
+        // Lower open arch with flat horizontal end caps at y = cy + gapY
         ctx.beginPath();
-        ctx.arc(cx, cy, R_in, -Math.PI + gapRad, -gapRad);
+        ctx.arc(cx, cy, R_out, aOut, Math.PI - aOut);
+        ctx.lineTo(cx - R_in * Math.cos(aIn), cy + gapY);
+        ctx.arc(cx, cy, R_in, Math.PI - aIn, aIn, true);
+        ctx.closePath();
         ctx.stroke();
-        // End caps for upper arch
-        [-Math.PI + gapRad, -gapRad].forEach((a) => {
-          ctx.beginPath();
-          ctx.moveTo(cx + R_in * Math.cos(a), cy + R_in * Math.sin(a));
-          ctx.lineTo(cx + R_out * Math.cos(a), cy + R_out * Math.sin(a));
-          ctx.stroke();
+
+        const bandR = (R_out + R_in) / 2;
+
+        // Upper outer arch: REGISTERED PROFESSIONAL (regular sans-serif)
+        drawArcText(ctx, "REGISTERED PROFESSIONAL", cx, cy, bandR, {
+          isBottom: false, maxFontSize: 66, minFontSize: 28, maxSpanDeg: 158,
+          trackingRatio: 0.04, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.96
         });
 
-        // Lower open double-line crescent arch
-        ctx.beginPath();
-        ctx.arc(cx, cy, R_out, gapRad, Math.PI - gapRad);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(cx, cy, R_in, gapRad, Math.PI - gapRad);
-        ctx.stroke();
-        [gapRad, Math.PI - gapRad].forEach((a) => {
-          ctx.beginPath();
-          ctx.moveTo(cx + R_in * Math.cos(a), cy + R_in * Math.sin(a));
-          ctx.lineTo(cx + R_out * Math.cos(a), cy + R_out * Math.sin(a));
-          ctx.stroke();
+        // Upper inner arc: ENGINEER (curved clockwise, letter-spaced)
+        drawArcText(ctx, "ENGINEER", cx, cy, 258, {
+          isBottom: false, maxFontSize: 60, minFontSize: 26, maxSpanDeg: 118,
+          trackingRatio: 0.28, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.98
         });
 
-        // Text in upper arch band & interior
-        drawArcText(ctx, "REGISTERED PROFESSIONAL", cx, cy, (R_out + R_in) / 2, {
-          isBottom: false, maxFontSize: 50, minFontSize: 26, maxSpanDeg: 126,
-          trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
-        });
-        drawCenteredText(ctx, "E N G I N E E R", cx, 290, 440, 44, 24, "700", ink, 0.86);
-        drawCenteredText(ctx, fmt(state.licenseNumber) || "00000", cx, 420, 520, 68, 28, "700", ink, 0.90);
+        // Upper center horizontal: Certificate Number (letters acceptable per Exhibit 1A)
+        drawCenteredText(ctx, fmt(state.licenseNumber) || "00000", cx, 408, 420, 56, 26, "400", ink, 0.98, FONT_SANS_REG);
 
-        // Text in lower arch interior & band
-        drawCenteredText(ctx, "OREGON", cx, 566, 480, 52, 26, "700", ink, 0.90);
-        drawCenteredText(ctx, dateText(state.registration) || "REGISTRATION DATE", cx, 648, 440, 38, 20, "700", ink);
-        const expires = "EXPIRES " + (dateText(state.expDate) || "__________");
-        drawCenteredText(ctx, expires, cx, 726, 410, 32, 20, "700", ink);
+        // Lower center horizontal: OREGON
+        drawCenteredText(ctx, "OREGON", cx, 596, 420, 58, 26, "400", ink, 0.98, FONT_SANS_REG);
 
-        const rawName = fmt(state.name) || "ENGINEER NAME";
-        drawArcText(ctx, rawName, cx, cy, (R_out + R_in) / 2, {
-          isBottom: true, maxFontSize: 52, minFontSize: 26, maxSpanDeg: 126,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
+        // Lower inner arc: Original Registration Date (curved counterclockwise, Exhibit 1A style)
+        const regText = oregonDateText(state.registration) || "REGISTRATION DATE";
+        drawArcText(ctx, regText, cx, cy, 262, {
+          isBottom: true, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 124,
+          trackingRatio: 0.06, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.98
         });
+
+        // Lower outer arch: REGISTRANT NAME
+        const rawName = fmt(state.name) || "REGISTRANT NAME";
+        drawArcText(ctx, rawName, cx, cy, bandR, {
+          isBottom: true, maxFontSize: 64, minFontSize: 26, maxSpanDeg: 152,
+          trackingRatio: 0.05, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.96
+        });
+
         ctx.restore();
       }
 
@@ -2513,38 +2615,59 @@
       }
 
       // ================================================================
-      // 10. WASHINGTON (Official WAC 196-23-010 — Gear Rim + Medallion)
+      // 10. WASHINGTON (Official WAC 196-23-010 — Solid Gear Rim + Portrait)
       // ================================================================
+      const WA_PORTRAIT_W = 192;
+      const WA_PORTRAIT_H = 218;
+      const WA_PORTRAIT_B64 = "AAAAAAAAAAAAB/gfwAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAP/8//+AAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAHwAAAAAAAAAAAAAAAAAAAAAAAH/wAAAAHwAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAHwAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAPwAAAAAAA/8AAAAAAAAAAAAAAAAAAAAAPwAAAAAAA/8AAAAAAAAAAAAAAAAAAAAHwAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAHwAAAAAAAAB/wAAAAAAAAAAAAAAAAAAAHwAAAAAAAAB/4AAAAAAAAAAAAAAAAAAA8AAAAAAAAAB+cAAAAAAAAAAAAAAAAAAA8AAAAAAAAAB+cAAAAAAAAAAAAAAAAAADwAAAAAAAAAAMfgAAAAAAAAAAAAAAAAAHAAAAAAACAAAAf8AAAAAAAAAAAAAAAAAHAAAAAAAAAAAAf8AAAAAAAAAAAAAAAAA4AAAAAAAAAAAB//4AAAAAAAAAAAAAAAA4AAAAAAAAAAAB//8AAAAAAAAAAAAAAAA4AAAAAAAAAAAB//8AAAAAAAAAAAAAAAAwAAAAAAAAAAAAA//4AAAAAAAAAAAAAADwAAAAAAAAAAAAAf/4AAAAAAAAAAAAAADAAAAAAAAAAAAAAf/4AAAAAAAAAAAAAAHAAAAAAAAAAAAOD///AAAAAAAAAAAAAAHAAAAAAAAAAAAOD///AAAAAAAAAAAAAAcAAAAAAAAAAAAMD///AAAAAAAAAAAAAA4AAAAAAAAAAAAAD///AAAAAAAAAAAAAA4AAAAAAAAAAAAAH///AAAAAAAAAAAAAD4AAAAAAAAAAAAAf///4AAAAAAAAAAAADgAAAAAAAAAAAAAf/j/4AAAAAAAAAAAADgAAAAAAAAAAAAAf/j/8AAAAAAAAAAAAPAAAAAAAAAAAAAAP/H//AAAAAAAAAAAAeAAAAAAAAAAAwAAA/H//AAAAAAAAAAAAcAAAAAAAAAAAAAAAfH//AAAAAAAAAAAAcAAAAAAAAAAAAPwAADH/wAAAAAAAAAAA4AAAAAAAAAAAAPwAAAH/wAAAAAAAAAAD4AAAAAAAAAAAAHgAACD/4AAAAAAAAAADgAAAAAAAAAAB4AAcA/A/+AAAAAAAAAADgAAAAAAAAAAB4AAcB/A/+AAAAAAAAAALgAAAAAAAAAAH5wAADAA/+AAAAAAAAAAcAAAAAAAAAAAH78BgfAA//AAAAAAAAAAcAAAAAAAAAAAH7+BAfAA//AAAAAAAAAAcYAAAAAAAAAAH//AP4AZ//wAAAAAAAAAccAAAAAAAAAAB//gfwA///wAAAAAAAAAMcAAAAAAAAAAB//gfwA///wAAAAAAAABj8AAAAAAAAAAA//g//////wAAAAAAAABj8AAAAAAAAAAA//h//////wAAAAAAAADj4AAAAAAAAAAA//h/H////wAAAAAAAADj4AAAAAAAAAAH//h4D////wAAAAAAAADjgAAAAAAAAAAH/5zwD////wAAAAAAAADjgAAAAAAAAAAH///gH////wAAAAAAAAABgAAAAAAAAAAH//+Acf/APwAAAAAAAAADgAAAAAAAAAAH//+AcP/APwAAAAAAAAMD4AAAAAAAAAAH//+Af//B/8AAAAAAAAOD4AAAAAAAAAAP//xgf/4P/+AAAAAAAAOD4AAAAAAAAAAP//xgf/4P/8AAAAAAAAP//4AAAAAf/4Af/4D8/8AH/8AAAAAAAAP//4AAAAAf/8A//wP//8AH/4AAAAAAAAP//8AAAAA//8A//4P//8AP/4AAAAAAAAfj//gAAAf///4H/4P//g///8AAAAAAAAPj//4AAAf///4H/8P//g///+AAAAAAAAfj//4AAB////4H/+P//j///4AAAAAAAAfj///AAD////+P/////////wAAAAAAAAfj///AAD/////P/////////wAAAAAAAB/j///gAP///////////////wAAAAAAAB/j/4/wAP//g////////////wAAAAAAAB/j/w/wAP//g////////////wAAAAAAAB+H/gf4AP//gH///////////4AAAAAAAB+P8AH4AP/hAD//////////h+AAAAAAAB+H8AH4AP/hgD//////////x+AAAAAAAP8D///AAP///8f//f////n/x/wAAAAAAP8D///AAf///8P//P////n/4/wAAAAAAP8D///AAP///////f////H/5/wAAAAAAPwD///AAPwAf/9/B/+///D/57+AAAAAAPwD///gAPwAf/9/B/+//mD/57+AAAAAAPxD//+AA/wAf/4+B/+f/vn///+AAAAAA/xgH4AAB/wAD/gAB/+B//////+AAAAAA/xgH4AAB7wAB/gAB/+B4/////+AAAAAB//8D4AAB/wAAPgAA/+D/n/P///gAAAAB+f8AAAAB/wAADgAAf+P/j4PB//wAAAAB/f8AAAAB/wAADAAAf+P/j4HB//wAAAAB7/8AAAAB/8AAAAAB/+f/n9//f/8AAAABz/8AAAAD/+AAAAAB////////P/8AAAABz/8AAAAD/+AAAAAB////////P/8AAAADz/8AAAAH//gAAAAB///8////f/+AAAAHx/8AAAAH//gAAAAB///8//////+AAAAH//8AAAAH//gAAAAB///8////f/+AAAA///4AAAAP//AAAAAB///8////P/8AAAA///4AAAAP/+AAAAAB///8////f/8AAAB///8AAAAP/+AAAAAD/////9////8AAAB///8AAAAH/8AAAAAP/////4////8AAAB///8AAAAH/4AAAAAP/////5////8AAAB///8AAAAB+AAAAAAP//////////8AAAH///8AAAAB+AAAAAAP//////////8AAAD///8AAAAB+AAAAAAP//////////8AAAB///8AAAAAAgAAAAAf//////////4AAAAf//8AAAAABgAAAAA///////////wAAAA///8AAAAABgAAAAA///////////wAAAA////AAAAAAcAAAAB///////////gAAAA////gAAAAAcAAAAB///////////gAAAA////gAAAAAcAAAAD///////////gAAAAf//+AAAAAAcAAAAH//////////+AAAAAP//+AAAAAAcAAAAH//////////+AAAAAH//+AAAAAB8AAAAB//////////8AAAAAB//+AA/AP/+AAAAB//////////wAAAAAA//+AA/A//8AAAAB//////////gAAAAAAP/+AAA///8AAAAB/////////+AAAAAAAP/+AAA///gAAAAB/////////+AAAAAAAP/+AAA///AAAAAB/////////+AAAAAAAD/8AAAH+AAAAAAB/////////8AAAAAAAB/8AAAA4AAAAAAH/////////4AAAAAAAB/8AAAAAAAAAAAH/////////wAAAAAAAAf+AAAAAAAAAAAP////////+AAAAAAAAAP+AAAAAAAAAAA/////////8AAAAAAAAAP+AAAAAAAAAAA/////////AAAAAAAAAAB8AAAAAAAAAAA////////+AAAAAAAAAAA8AAAAAAAAAAA////////8AAAAAAAAAAAcAAAAAAAAAAA////////4AAAAAAAAAAAMAAAEAgAAAAA////////AAAAAAAAAAAALAAAOB8AAAAA////////AAAAAAAAAAAADgAf/f//8AAH///////4AAAAAAAAAAAADgD//////AAH///////4AAAAAAAAAAAADgD/////+AAH///////4AAAAAAAAAAAADgAAQAAAAAAH///////4AAAAAAAAAAAADgAAAAAAAAAH///////4AAAAAAAAAAAADgAAAAAAAAAH///////4AAAAAAAAAAAABAAAAAAAAAAH///////4AAAAAAAAAAAAAAAAAAAAAAAH///////4AAAAAAAAAAAAAYAAAAAAAAAH///////4AAAAAAAAAAAAAYAAAAAAAAA////////4AAAAAAAAAAAAAYAAAAAAAAA////////4AAAAAAAAAAAAAcAAAAAAAAA////////4AAAAAAAAAAAAAcAAAAAAAAAf///////4AAAAAAAAAAAAAcAAAAAAAAAf///////4AAAAAAAAAAAAAHAAAAAAAAA////////4AAAAAAAAAAAAADAAAAAAAAA////////8AAAAAAAAAAAAADAAAAAAAAQ////////8AAAAAAAAAAAAADwAAAAAAA//////////AAAAAAAAAAAAAD4AAAAAAA//////////AAAAAAAAAAAAAA4AAAAAAA//////////AAAAAAAAAAAAAAeAAAAAA///////////AAAAAAAAAAAAAAfAAAAAf///////////gAAAAAAAAAAAAAHAAAAB////////////4AAAAAAAAAAAAAD4AAAD////////////4AAAAAAAAAAAAAD4AAAD////////////4AAAAAAAAAAAAAAfwB+P////////////+AAAAAAAAAAAAAAP/////////////////AAAAAAAAAAAAAAP/v///////////////AAAAAAAAAAAAAAB//////////////////+AAAAAAAAAAAAB///////////////////gAAAAAAAAAAAA///////////////////gAAAAAAAAAAAAf//////////////////wAAAAAAAAAAAAP//////////////////wAAAAAAAAAAAA///////////////////wAAAAAAAAAAAB///////////////////4AAAAAAAAAAAB///////////////////8AAAAAAAAAAAD5//////////////////8AAAAAAAAAAD+AP/////////////////+AAAAAAAAAAD+AP/////////////////+AAAAAAAAAAf/AB/////////////////+AAAAAAAAAD//wA/////////////////+AAAAAAAAAD//wA//////////////////AAAAAAAAAD//4AD/////////////////gAAAAAAAAD//4AB/////////////////gAAAAAAAAD//4AAf////////////////wAAAAAAAAD//4AAP////////////////wAAAAAAAAD//4AAP////////////////wAAAAAAAAD//4AAH////////////////8AAAAAAAAD//4AAB////////+///////+AAAAAAAAD//4AAA////////+f//////+AAAAAAAAD//4AAAf////////////////gAAAAAAAD//+AAAD////////////////wAAAAAAAD//+AAAD////////////////4AAAAAAAD//+AAAB////////////////8AAAAAAAH///AAAAf//4f////////////gAAAAAAH///AAAAf//4P////////////gAAAAAAP///AAAAAHAAP////////////wAAAAAAf///AAAAAAAAP////////////4AAAAAAf///wAAAAAAAP////////////8AAAAAAf///wAAAAAAAP/////////////AAAAAAf///wAAAAAAAP/////////////AAAAAAf///+AAAAAAAP/////////////gAAAAAf////wAAAAAAP/////////////4AAAAAf////wAAAAAAP/////////////4AAAAAf////AAAAAAAP/////////////8AAAAAf///8AAAAAAAP//////////////AAAAAf///+AAAAAAAP//////////////AAAAAf///+AAAAAAA//////////////+AAAAA/////AAAAAAA//////////////8AAAAA////+AAAAAAA//////////////8AAAAD////+AAAAAAH//////////////4AAAAD////4AAAAAAH//////////////4AAAAD////4AAAAAAP//////////////wAAAAf////gMAAAAA///////////////AAAAAf////A8AAAAB///////////////AAAAD/////AAAAAAf//////////////8AAAAP////+AAAAAA///////////////8AAAAP////+AAAAAA///////////////8AAAD/////gBwAAAD///////////////gAAAP/////ABwAAAH///////////////gAAAP/////ABwAAAH///////////////gAAB/////4AABgBAH//////////////8AAAD/////4AGBgDgH//////////////8AAAH/////wAAAADgH//////////////8AAA//////AAAAADgH//////////////gAAB//////AAAAADgH//////////////gAAB//////AAAAADAH//////////////gAAP//////AAAAADAH//////n//////8AAAP/////+AAAAADAH/////+D//////8AAAf/////8AAAAAAAf/////////////wAAA//////4HwAAAAAf/////////////gAAA//////4HwAAAAAf/////////////gAAAP/////gCAAABAAf////////////+AAAAH/////gAAAADgAf////////////wAAAAH/////gAAAADgA/////////////wAAAAA/////gAAAADgA////////////+AAAAAAf////wAAAADgA////////////+AAAAAAP//+/gAAAABgAP///////////8AAAAA";
+      let waPortraitCache = null;
+      function getWaPortrait() {
+        if (!waPortraitCache) {
+          waPortraitCache = decodeBitmapRuns(WA_PORTRAIT_W, WA_PORTRAIT_H, WA_PORTRAIT_B64);
+        }
+        return waPortraitCache;
+      }
+
       function drawWashingtonSeal(ctx, cx, cy, ink) {
-        drawGearRim(ctx, cx, cy, 468, 434, 48, ink);
+        drawSolidGearRim(ctx, cx, cy, 468, 445, 428, 52, ink);
+        ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
         ctx.lineWidth = 4.5;
         ctx.beginPath();
-        ctx.arc(cx, cy, 314, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 330, 0, Math.PI * 2);
         ctx.stroke();
 
-        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 372, {
-          isBottom: false, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 148,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.82
+        // Outer annular band: Licensee Name (top) & PROFESSIONAL ENGINEER (bottom) in Roman serif
+        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 378, {
+          isBottom: false, maxFontSize: 64, minFontSize: 26, maxSpanDeg: 148,
+          trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "600", condenseX: 0.95
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 374, {
-          isBottom: true, maxFontSize: 50, minFontSize: 24, maxSpanDeg: 150,
-          trackingRatio: 0.05, fontWeight: "700", condenseX: 0.78
-        });
-        drawArcText(ctx, "STATE OF WASHINGTON", cx, cy, 266, {
-          isBottom: false, maxFontSize: 38, minFontSize: 20, maxSpanDeg: 138,
-          trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
+        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 382, {
+          isBottom: true, maxFontSize: 60, minFontSize: 26, maxSpanDeg: 174,
+          trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "700", condenseX: 0.95
         });
 
-        drawEmblem(ctx, cx, 460, ink);
+        // Inner circle top arc: STATE OF WASHINGTON in bold Roman serif
+        drawArcText(ctx, "STATE OF WASHINGTON", cx, cy, 282, {
+          isBottom: false, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 196,
+          trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "700", condenseX: 0.94
+        });
 
+        // Free-floating George Washington engraving bust (official WAC 196-23-010 portrait)
+        const portrait = state.emblem || getWaPortrait();
+        drawMonochromeRuns(ctx, portrait, cx + 10, cy - 22, 326, 368, ink);
+
+        // Bare certificate number in heavy sans-serif directly beneath the bust
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        drawCenteredText(ctx, num, cx, 616, 360, 56, 26, "700", ink, 0.88);
-        drawArcText(ctx, "REGISTERED", cx, cy, 266, {
-          isBottom: true, maxFontSize: 42, minFontSize: 22, maxSpanDeg: 90,
-          trackingRatio: 0.07, fontWeight: "700", condenseX: 0.84
+        drawCenteredText(ctx, num, cx, 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
+
+        // Inner circle bottom arc: REGISTERED in Roman serif
+        drawArcText(ctx, "REGISTERED", cx, cy, 286, {
+          isBottom: true, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 104,
+          trackingRatio: 0.05, fontStack: FONT_SERIF, fontWeight: "600", condenseX: 0.96
         });
+        ctx.restore();
       }
 
       // ================================================================
@@ -3029,13 +3152,15 @@
         }
 
         const rulerMargin = showRuler ? 0.11 : 0;
+        const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const sigExtra = state.showSigLine ? 180 : 0;
+        const extraH = oregonExtra + sigExtra;
         const logicalW = 1000 * (1 + rulerMargin * 2);
-        const logicalH = (1000 + sigExtra) * (1 + rulerMargin * 2);
+        const logicalH = (1000 + extraH) * (1 + rulerMargin * 2);
         const scale = showRuler ? Math.min(width / logicalW, height / logicalH) : width / logicalW;
 
         ctx.save();
-        ctx.translate((width - 1000 * scale) / 2, (height - (1000 + sigExtra) * scale) / 2);
+        ctx.translate((width - 1000 * scale) / 2, (height - (1000 + extraH) * scale) / 2);
         ctx.scale(scale, scale);
 
         const cx = 500, cy = 500;
@@ -3071,9 +3196,34 @@
 
         ctx.restore();
 
+        // Oregon Exhibit 1A: EXPIRES: sits outside below the lower-left of the 2" seal
+        if (spec.layout === "oregon") {
+          ctx.save();
+          ctx.fillStyle = ink;
+          ctx.strokeStyle = ink;
+          ctx.font = `400 50px ${FONT_SANS_REG}`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          const expY = 1090;
+          const expVal = dateText(state.expDate);
+          if (expVal) {
+            ctx.fillText(`EXPIRES: ${expVal}`, 12, expY);
+          } else {
+            ctx.fillText("EXPIRES:", 12, expY);
+            const lw = ctx.measureText("EXPIRES:").width;
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = "butt";
+            ctx.beginPath();
+            ctx.moveTo(12 + lw + 12, expY + 2);
+            ctx.lineTo(520, expY + 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         // Optional Signature & Date Line Below Seal
         if (state.showSigLine) {
-          const sigY = 1095;
+          const sigY = 1095 + oregonExtra;
           ctx.strokeStyle = ink;
           ctx.fillStyle = ink;
           ctx.lineWidth = 3.2;
