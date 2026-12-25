@@ -1,0 +1,244 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+const { createCanvas } = require("@napi-rs/canvas");
+
+const read = file => fs.readFileSync(path.join(__dirname, "../public", file), "utf8");
+
+// Only stub UI plumbing. Use a real Canvas 2D implementation for drawing,
+// font metrics, image encoding and pixel measurements.
+function loadApp() {
+  const html = read("index.html");
+  const elements = {};
+  for (const [, id] of html.matchAll(/\bid="(\w+)"/g)) {
+    const listeners = {};
+    const classes = new Set();
+    elements[id] = {
+      value: "", dataset: {}, validity: {}, children: [], files: [],
+      set innerHTML(_) { this.children = []; },
+      classList: {
+        add(key) { classes.add(key); }, remove(key) { classes.delete(key); },
+        toggle(key, on) { if (on) classes.add(key); else classes.delete(key); },
+        contains(key) { return classes.has(key); }
+      },
+      appendChild(option) { this.children.push(option); },
+      setAttribute() {}, focus() {},
+      addEventListener(event, fn) { listeners[event] = fn; },
+      fire(event, value) { this.value = value; return listeners[event]({target:this}); }
+    };
+  }
+  elements.previewCanvas = createCanvas(1,1);
+  const document = {
+    getElementById: id => elements[id],
+    createElement: tag => tag === "canvas" ? createCanvas(1,1) : {},
+    querySelectorAll: () => []
+  };
+  const context = {document, window:{}, Blob, clearTimeout, setTimeout: () => {}};
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const expose = "globalThis.app = {state, el, applyState, STATE_CODES, BOARD_LINKS, EMBLEMS, " +
+    "generateSvgString, getExportDimensions, drawStampToCanvas, exportIssue, renderPreview, " +
+    "sizes, innerRadius, rimRadius, getSpec, emblemRuns, SealExport};";
+  vm.runInNewContext(read("seal-export.js") + "\n" + script.replace(/\}\)\(\);\s*$/, expose + "})();"), context);
+  return context.app;
+}
+
+function fill(app, code) {
+  app.applyState(code);
+  Object.assign(app.state, {
+    name:"SAMPLE ENGINEER", licenseNumber:code === "MI" ? "0000012345" : "84219",
+    discipline:"CIVIL", city:"MEMPHIS", region:"TN", registration:"2017-02-01"
+  });
+  if (app.EMBLEMS[code]) {
+    // Synthetic two-pixel test artwork, never shipped as a state emblem.
+    app.state.emblem = app.emblemRuns([0,0,0,255, 255,255,255,255], 2, 1);
+  }
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "", code);
+}
+
+function visibleBounds(canvas) {
+  const {width, height} = canvas;
+  const rgba = canvas.getContext("2d").getImageData(0,0,width,height).data;
+  let left = width, top = height, right = -1, bottom = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (!rgba[4 * (y * width + x) + 3]) continue;
+      left = Math.min(left,x); right = Math.max(right,x);
+      top = Math.min(top,y); bottom = Math.max(bottom,y);
+    }
+  }
+  return [right - left + 1, bottom - top + 1];
+}
+
+test("all jurisdictions render at their visible preset size with vector SVG geometry", () => {
+  const app = loadApp();
+  assert.equal(app.STATE_CODES.length, 51);
+  const widths = new Map();
+  for (const [inches, states] of [
+    [1.5,"AZ CT GA HI MA NJ NM SC VT"], [1.5625,"NH"], [1.625,"CO ID KS KY LA MI NC"],
+    [1.7,"NV"], [1.875,"FL"], [2,"MT OR RI SD VA"], [3,"MN"]
+  ]) {
+    for (const code of states.split(" ")) widths.set(code, inches);
+  }
+  const canvas = createCanvas(1,1);
+  for (const code of app.STATE_CODES) {
+    fill(app, code);
+    const {width, height, inchesW} = app.getExportDimensions();
+    assert.equal(inchesW, widths.get(code) ?? 1.75, code);
+    assert.equal(width, Math.ceil(inchesW * 600), code);
+    app.drawStampToCanvas(canvas, {width,height,transparentBg:true});
+    const [w,h] = visibleBounds(canvas);
+    assert.ok(w > 0 && h > 0, code);
+    if (code !== "MN") {
+      assert.ok(Math.abs(h - width) <= 1, code + " height " + h);
+      if (code !== "OR") assert.ok(Math.abs(w - width) <= 1, code + " width " + w);
+    }
+    const svg = app.generateSvgString();
+    assert.ok(svg.includes('width="' + inchesW + 'in"'), code);
+    assert.match(svg, /<(path|rect) /);
+    assert.doesNotMatch(svg, /<image|data:image|undefined|NaN|Infinity/);
+    assert.doesNotMatch(app.BOARD_LINKS[code].url, /ncees/);
+    if (process.env.SEAL_TEST_DIR) {
+      const out = ext => path.join(process.env.SEAL_TEST_DIR, code + ext);
+      fs.writeFileSync(out(".svg"), svg);
+      fs.writeFileSync(out(".png"), canvas.toBuffer("image/png"));
+    }
+  }
+});
+
+test("sample, missing emblem and incomplete fields block all downloads and copy", () => {
+  const app = loadApp();
+  const {el,state} = app;
+  const buttons = [el.downloadPngBtn,el.downloadJpgBtn,el.downloadSvgBtn,el.downloadPdfBtn,el.copyPngBtn];
+  assert.ok(buttons.every(btn => btn.disabled));
+  for (const code of Object.keys(app.EMBLEMS)) {
+    fill(app, code);
+    state.emblem = null;
+    app.renderPreview();
+    assert.ok(buttons.every(btn => btn.disabled));
+    assert.match(app.exportIssue(), /authorized/);
+  }
+  fill(app,"OR");
+  el.registration.fire("input","");
+  assert.match(app.exportIssue(), /registration date/);
+  el.registration.fire("input","2018-04-09");
+  el.expDate.fire("input","2030-10-31");
+  assert.match(app.generateSvgString(), /04\/09\/2018[\s\S]+EXPIRES 10\/31\/2030/);
+  el.stateSelect.fire("change","NV");
+  for (const k of ["licenseNumber","discipline","registration","expDate","city","region"]) assert.equal(state[k],"");
+  assert.equal(state.name,"SAMPLE ENGINEER");
+  assert.ok(buttons.every(btn => btn.disabled));
+  el.licenseNumber.fire("input","01234");
+  el.disciplineSelect.fire("change","CIVIL");
+  assert.ok(buttons.every(btn => !btn.disabled));
+  el.resetBtn.fire("click");
+  assert.equal(state.licenseNumber,"");
+  assert.equal(state.name,"");
+});
+
+test("license formatting and conditional disciplines", () => {
+  const app = loadApp();
+  const {el,state} = app;
+  fill(app,"TX");
+  el.licenseNumber.fire("input","P.E. 001234");
+  assert.match(app.generateSvgString(), />001234<\/text>/);
+  el.engineerName.fire("input","ENGINEER, P.E.");
+  assert.ok(app.exportIssue());
+  fill(app,"WI");
+  state.licenseNumber = "01234-006";
+  assert.match(app.generateSvgString(), />01234<[\s\S]+>MEMPHIS<[\s\S]+>TN</);
+  state.region = "";
+  assert.ok(app.exportIssue());
+  fill(app,"CT");
+  state.licenseNumber = "PEN.000123";
+  assert.match(app.generateSvgString(), />123</);
+  fill(app,"MI");
+  assert.match(app.generateSvgString(), />0000012345</);
+  state.licenseNumber = "12345";
+  assert.ok(app.exportIssue());
+  fill(app,"AK");
+  assert.match(app.generateSvgString(), />No. CE-84219</);
+  state.discipline = "STRUCTURAL";
+  assert.match(app.generateSvgString(), />No. 84219</);
+  fill(app,"HI");
+  state.discipline = "CHEMICAL";
+  assert.match(app.generateSvgString(), />No. 84219-Ch\.</);
+  state.discipline = "UNKNOWN";
+  assert.ok(app.exportIssue());
+  fill(app,"RI");
+  el.licenseNumber.fire("input","6365");
+  assert.equal(app.exportIssue(),"");
+  assert.doesNotMatch(app.generateSvgString(), /CIVIL/);
+  el.licenseNumber.fire("input","6366");
+  assert.ok(app.exportIssue());
+  el.disciplineSelect.fire("change","CIVIL");
+  assert.match(app.generateSvgString(), />CIVIL</);
+  state.name = "A & B <TEST>";
+  assert.match(app.generateSvgString(), /A &amp; B &lt;TEST&gt;/);
+});
+
+test("size limits, inner circles, exact fractional inches and signature space", () => {
+  const app = loadApp();
+  fill(app,"FL");
+  assert.ok(app.sizes("FL").every(x => x >= 1.875));
+  app.state.diameter = 1.5;
+  assert.ok(app.exportIssue());
+  for (const [code,outer,inner] of [["GA",1.5,1],["OK",1.75,1.125],["OK",1.5625,1.0625],
+    ["KS",1.625,1.0625],["NH",1.5625,0.9375],["ND",1.75,1.25],["HI",1.5,1.125]]) {
+    fill(app,code);
+    app.state.diameter = outer;
+    const spec = app.getSpec();
+    assert.ok(Math.abs(outer * app.innerRadius(spec) / app.rimRadius(spec) - inner) < 1e-8);
+  }
+  fill(app,"NH");
+  app.state.dpi = 300;
+  app.state.showSigLine = true;
+  assert.match(app.generateSvgString(), /width="1.5625in" height="1.84375in"/);
+  assert.equal(app.getExportDimensions().width,469);
+  const canvas = createCanvas(1,1);
+  app.drawStampToCanvas(canvas, {...app.getExportDimensions(),transparentBg:true});
+  assert.equal(visibleBounds(canvas)[0],469);
+  assert.ok(canvas.height > 469);
+  const before = app.generateSvgString();
+  app.state.showDimensions = true;
+  app.state.dpi = 1200;
+  app.state.finish = "ink";
+  assert.equal(app.generateSvgString(),before);
+  fill(app,"MN");
+  assert.match(app.generateSvgString(), /width="3in" height="1.68in"/);
+});
+
+test("PNG and JPEG print metadata and true-size PDF", async () => {
+  const app = loadApp();
+  fill(app,"FL");
+  for (const dpi of [300,600,1200]) {
+    app.state.dpi = dpi;
+    const dims = app.getExportDimensions();
+    const canvas = createCanvas(1,1);
+    assert.ok(dims.width / dpi >= 1.875);
+    for (const type of ["image/png","image/jpeg"]) {
+      app.drawStampToCanvas(canvas,{...dims, transparentBg:type === "image/png"});
+      const raw = new Blob([canvas.toBuffer(type)],{type});
+      const encoded = await app.SealExport.withDensity(raw, dpi);
+      const bytes = Buffer.from(await encoded.arrayBuffer());
+      const isPng = type === "image/png";
+      if (isPng) {
+        const pos = bytes.indexOf("pHYs");
+        assert.ok(pos > 0);
+        assert.equal(bytes.readUInt32BE(pos + 4), Math.round(dpi / 0.0254));
+        assert.equal(bytes.readUInt32BE(pos + 8), bytes.readUInt32BE(pos + 4));
+        assert.equal(bytes.indexOf("pHYs", pos + 4), -1);
+      } else {
+        assert.equal(bytes[13], 1);
+        assert.equal(bytes.readUInt16BE(14), dpi);
+        assert.equal(bytes.readUInt16BE(16), dpi);
+        const pdf = Buffer.from(await app.SealExport.pdf(raw, dims).arrayBuffer());
+        assert.ok(pdf.includes("/MediaBox [0 0 135 135]"));
+        if (process.env.SEAL_TEST_DIR) fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, dpi + ".pdf"), pdf);
+      }
+      if (process.env.SEAL_TEST_DIR) fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, dpi + (isPng ? ".png" : ".jpg")), bytes);
+    }
+  }
+});

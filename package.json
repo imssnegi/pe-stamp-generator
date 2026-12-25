@@ -1,13 +1,17 @@
 {
   "name": "pe-stamp-generator",
   "version": "1.0.0",
-  "description": "Digital Professional Engineer (PE) Stamp Generator matched to U.S. state licensing board seal designs",
+  "description": "Browser-local PE seal artwork with jurisdiction-specific presets and print-size exports",
   "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
   }
 }
