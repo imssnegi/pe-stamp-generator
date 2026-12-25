@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PE Stamp Generator — State Board Professional Engineer Seals</title>
-  <meta name="description" content="Create and download print-ready JPEG, transparent PNG, and SVG Professional Engineer (PE) digital stamps matched to U.S. state licensing board seal designs." />
+  <title>PE Stamp Generator | Professional Engineer Seal Artwork</title>
+  <meta name="description" content="Create and download PDF, JPEG, transparent PNG, and vector SVG Professional Engineer (PE) digital stamps for review against state licensing board guidance." />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -303,7 +303,7 @@
 
     .secondary-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
 
@@ -440,7 +440,7 @@
       font-size: 12px;
     }
 
-    .verified-pill {
+    .review-scope {
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
@@ -586,6 +586,12 @@
       opacity: 1;
       transform: translateY(0);
     }
+    .download-stack button:disabled { opacity: .54; cursor: not-allowed; }
+    .export-status { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+    .export-status[data-draft="true"] { color: var(--notice-text); }
+    @media (min-width: 640px) {
+      .secondary-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -597,13 +603,13 @@
       </div>
       <div class="header-right">
         <span id="specReadout" class="spec-readout">1.7" @ 600 DPI · 1020 × 1020 px</span>
-        <button id="resetBtn" type="button" class="btn-secondary" style="padding:5px 10px" title="Reset fields to default sample">Reset</button>
+        <button id="resetBtn" type="button" class="btn-secondary" style="padding:5px 10px" title="Clear license details and reset export options">Reset</button>
       </div>
     </header>
 
     <!-- Up-top Compliance Notice -->
     <div role="note" aria-label="Compliance notice" class="compliance-banner">
-      <strong>Licensed Use Only:</strong> PE seals are regulated by state boards and may only be used by the named, actively licensed engineer for work under their responsible charge. Verify artwork, size, and electronic signature rules against your board&apos;s official guidance before sealing final documents.
+      <strong>For licensed engineers only.</strong> Use your own seal for work under your responsible charge. Check the design and size against your board’s current example. These files contain artwork only. Signing, dating and digital authentication are separate steps.
     </div>
 
     <!-- 1. FIRST: Sticky Mobile-Friendly Live Stamp Preview + Instant Download -->
@@ -621,19 +627,21 @@
         </div>
 
         <div class="download-stack">
-          <button id="downloadJpgBtn" type="button" class="btn-primary">
+          <div id="exportStatus" class="export-status" role="status" aria-live="polite"></div>
+          <button disabled id="downloadPngBtn" type="button" class="btn-primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            Download JPEG (.jpg)
+            Transparent PNG
           </button>
 
           <div class="secondary-row">
-            <button id="downloadPngBtn" type="button" class="btn-secondary">PNG</button>
-            <button id="downloadSvgBtn" type="button" class="btn-secondary">SVG</button>
-            <button id="copyPngBtn" type="button" class="btn-secondary">Copy</button>
+            <button disabled id="downloadPdfBtn" type="button" class="btn-secondary" title="Actual-size PDF with white background">PDF</button>
+            <button disabled id="downloadJpgBtn" type="button" class="btn-secondary">JPEG</button>
+            <button disabled id="downloadSvgBtn" type="button" class="btn-secondary">SVG</button>
+            <button disabled id="copyPngBtn" type="button" class="btn-secondary">Copy</button>
           </div>
         </div>
       </div>
@@ -653,7 +661,7 @@
           <input
             id="engineerName"
             type="text"
-            value="JANE A. DOE"
+            value=""
             placeholder="Enter full name as licensed"
             maxlength="48"
             autocomplete="off"
@@ -673,7 +681,7 @@
           <input
             id="licenseNumber"
             type="text"
-            value="84219"
+            value=""
             placeholder="e.g. 84219"
             maxlength="20"
             autocomplete="off"
@@ -699,41 +707,52 @@
 
         <div id="cityWrap" class="field hidden">
           <label for="cityInput" class="field-label">
-            City <span class="hint">(required on WI seal)</span>
+            City on file with the board
           </label>
           <input
             id="cityInput"
             type="text"
-            value="MILWAUKEE"
+            value=""
             placeholder="e.g. MILWAUKEE"
             maxlength="24"
             class="field-input"
           />
         </div>
 
+        <div id="regionWrap" class="field hidden">
+          <label for="region" class="field-label">State on file with the board</label>
+          <input id="region" type="text" maxlength="2" placeholder="e.g. TN" class="field-input" />
+        </div>
+        <div id="registrationWrap" class="field hidden">
+          <label for="registration" class="field-label">Original registration date</label>
+          <input id="registration" type="date" required class="field-input" />
+        </div>
         <div id="expWrap" class="field">
-          <label for="expDate" id="expLabel" class="field-label">
+          <label for="expDate" class="field-label">
             Expiration Date <span class="hint">(leave blank for fill-in line)</span>
           </label>
           <input
             id="expDate"
-            type="text"
-            value=""
-            placeholder="e.g. 12/31/2027 (optional)"
-            maxlength="22"
+            type="date"
             class="field-input"
           />
         </div>
       </div>
 
-      <!-- State Board Rule Note + Official Source Link + Last Verified Date -->
+      <div id="emblemWrap" class="field hidden">
+        <label for="emblemInput" id="emblemLabel" class="field-label">Center artwork</label>
+        <input type="file" id="emblemInput" accept="image/png" class="field-input" />
+        <span class="hint">Choose a tightly cropped black-on-white or transparent PNG of the authorized emblem only. Check the monochrome rendering against the board example. The file stays on this device.</span>
+      </div>
+      <!-- State-specific guidance and scope of review -->
       <div class="state-note-box">
         <div id="stateNote"></div>
         <div class="state-note-meta">
           <a id="boardSourceLink" href="https://www.leg.state.nv.us/nac/nac-625.html#NAC625Sec610" target="_blank" rel="noopener noreferrer">
-            Official board rule reference &#8599;
+            Board reference &#8599;
           </a>
-          <span id="verifiedDate" class="verified-pill">Last verified: December 2026</span>
+          <a id="artLink" class="hidden" target="_blank" rel="noopener noreferrer">Example artwork &#8599;</a>
+          <span id="reviewScope" class="review-scope"></span>
         </div>
       </div>
     </section>
@@ -770,15 +789,8 @@
 
         <div class="grid-2">
           <div class="field">
-            <label for="diameterSelect" class="field-label">Seal Size (Board Default Auto-Selected)</label>
+            <label for="diameterSelect" class="field-label">Seal size preset</label>
             <select id="diameterSelect" class="field-input" style="cursor:pointer">
-              <option value="1.5">1-1/2" (1.50 in / 38.1 mm)</option>
-              <option value="1.5625">1-9/16" (1.5625 in / 39.7 mm)</option>
-              <option value="1.625">1-5/8" (1.625 in / 41.3 mm)</option>
-              <option value="1.7" selected>1.7" (1.70 in / 43.2 mm)</option>
-              <option value="1.75">1-3/4" (1.75 in / 44.5 mm)</option>
-              <option value="1.875">1-7/8" (1.875 in / 47.6 mm)</option>
-              <option value="2.0">2" (2.00 in / 50.8 mm)</option>
             </select>
           </div>
 
@@ -805,13 +817,16 @@
       </div>
     </section>
 
-    <!-- Trust, Privacy & Source Verification Footer -->
+    <!-- Export guidance and privacy -->
     <footer class="site-footer">
       <div>
-        <strong>Privacy:</strong> All stamp rendering and JPEG, PNG, and SVG exports run 100% locally in your browser. No names, license numbers, or generated images are transmitted, logged, or stored on any server.
+        Print the PDF at actual size (100%). Measure the rim again after inserting an image into a drawing. SVG uses crisp vector geometry and live text. Rubber ink applies to raster exports and PDF.
       </div>
       <div>
-        <strong>About &amp; Sources:</strong> Independent engineering utility — not affiliated with NCEES or any state licensing board. Board rule citations and seal layouts were last verified <strong>December 2026</strong>. Always confirm current seal, signature, and digital-certificate rules with your licensing board before sealing documents.
+        Your data and artwork stay in this browser. This independent tool does not verify licenses or provide board approval.
+      </div>
+      <div>
+        Downloads contain artwork only. Follow your board’s rules for signing, dating and digital authentication. Pasting a seal image cannot sign a document.
       </div>
       <div class="footer-links">
         <a href="https://ncees.org/licensing-boards/" target="_blank" rel="noopener noreferrer">NCEES State Licensing Boards Directory &#8599;</a>
@@ -825,6 +840,7 @@
 
   <div id="toast" role="status" aria-live="polite" aria-hidden="true" class="toast"></div>
 
+  <script src="seal-export.js"></script>
   <script>
     (() => {
       const STATE_SPECS = {
@@ -837,26 +853,26 @@
         },
         AK: {
           name: "Alaska", rule: "12 AAC 36.180(b)", dia: "1.75",
-          layout: "alaska", defaultNumber: "CE-84219",
-          note: "Alaska (12 AAC 36.180): Rope outer border, split dotted inner ring with open center signature band, faceted North Star + 49TH, STATE OF ALASKA, REGISTERED PROFESSIONAL ENGINEER, Name, and No. [branch-number]."
+          layout: "alaska", usesDiscipline: true,
+          note: "Enter the numeric portion of your registration and choose your branch. The structural option uses the structural engineer title. Sign across the open band."
         },
         AZ: {
           name: "Arizona", rule: "A.A.C. R4-30-303 App. A", dia: "1.5",
-          layout: "arizona", usesDiscipline: true, defaultDiscipline: "CIVIL",
+          layout: "arizona", usesDiscipline: true,
           note: "Arizona (R4-30-303 Appendix A): 1-1/2\" (±1/16\") three concentric solid circles (inner 1-1/8\"), Registered Professional Engineer ([branch]), ARIZONA, U.S.A., CERTIFICATE NO., number, name, dotted signature curve, and Date Signed."
         },
         AR: {
           name: "Arkansas", rule: "17 CAR § 285-602", dia: "1.75",
           layout: "arkansas",
-          note: "Arkansas (17 CAR § 285-602): 1-1/4\" to 2\" milled/rope seal, STATE OF top, Name bottom, ARKANSAS over state outline, two rows of three stars, LICENSED PROFESSIONAL ENGINEER, and No.[number]."
+          note: "Compare the rim with the board illustration. This template uses a pair of circles."
         },
         CA: {
           name: "California", rule: "16 CCR § 411", dia: "1.75",
           layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "none",
           outerTop: "LICENSED PROFESSIONAL ENGINEER", outerBottom: "STATE OF CALIFORNIA",
           centerLines: ["{NAME}", "{NUMBER}", "{DISCIPLINE}"],
-          usesDiscipline: true, defaultDiscipline: "CIVIL",
-          note: "California (16 CCR § 411): At least 1-1/2\" diameter, two solid concentric circles (no stars), LICENSED PROFESSIONAL ENGINEER top, STATE OF CALIFORNIA bottom, Name, bare certificate number, and branch."
+          usesDiscipline: true,
+          note: "Use the name and branch shown on your California certificate. Select an authority only if the board has granted it."
         },
         CO: {
           name: "Colorado", rule: "4 CCR 730-1 Rule 1.5", dia: "1.625",
@@ -869,22 +885,23 @@
           name: "Connecticut", rule: "Conn. Agencies Regs. § 20-300-10", dia: "1.5",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "star",
           outerTop: "STATE OF CONNECTICUT", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}", innerBottom: "LICENSED",
-          centerLines: ["{NUMBER}"], emblem: "shield_ct",
-          note: "Connecticut (§ 20-300-10): 1-1/2\" circular seal, milled rim, dotted inner circle, side stars, STATE OF CONNECTICUT / PROFESSIONAL ENGINEER, Name above coat-of-arms crest, bare license number, and LICENSED."
+          centerLines: ["{NUMBER}"],
+          note: "Enter the serial number without PEN or leading zeros. Compare the coat of arms with the DCP example."
         },
         DE: {
           name: "Delaware", rule: "24 Del. C. § 2829", dia: "1.75",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "star",
           outerTop: "{NAME}", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "LICENSE", innerBottom: "DELAWARE",
           centerLines: ["—", "No. {NUMBER}", "—"],
-          note: "Delaware (24 Del. C. § 2829): Milled outer border, dotted inner ring, Name top, PROFESSIONAL ENGINEER bottom, LICENSE / No. [number] / DELAWARE inside."
+          note: "New licensees should check the Council’s proof-of-seal requirements and compare the design with their issued example."
         },
         DC: {
           name: "District of Columbia", rule: "17 DCMR § 1516", dia: "1.75",
           layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star",
           outerTop: "DISTRICT OF COLUMBIA", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}", innerBottom: "LICENSED",
-          centerLines: ["—", "No. {NUMBER}", "—"],
-          note: "District of Columbia (17 DCMR § 1516): Circular double-ring seal with DISTRICT OF COLUMBIA top, PROFESSIONAL ENGINEER bottom, Name, No. [number], and LICENSED."
+          usesDiscipline: true, disciplineOptional: true,
+          centerLines: ["No. {NUMBER}", "{DISCIPLINE}"],
+          note: "Supply the discipline if licensed by discipline. Check the board design and size before use."
         },
         FL: {
           name: "Florida", rule: "Fla. Admin. Code R. 61G15-23.002", dia: "1.875",
@@ -903,15 +920,15 @@
           layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.75, sideMark: "star",
           outerTop: "{NAME}", outerBottom: "HAWAII U.S.A.",
           centerLines: ["LICENSED", "PROFESSIONAL", "ENGINEER", "No. {NUMBER}-{BRANCH_ABBR}"],
-          usesDiscipline: true, defaultDiscipline: "CIVIL",
-          note: "Hawaii (HAR § 16-115-8): 1-1/2\" outer / 1-1/8\" inner solid circles, side stars, Name top, HAWAII U.S.A. bottom, LICENSED / PROFESSIONAL / ENGINEER / No. [number]-[branch code] centered."
+          usesDiscipline: true,
+          note: "Use a separate stamp for each licensed branch. Check the authentication statement required below the stamp."
         },
         ID: {
           name: "Idaho", rule: "Idaho Code § 54-1215", dia: "1.625",
           layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.65, sideMark: "none",
           outerTop: "PROFESSIONAL ENGINEER", outerBottom: "{NAME}", innerTop: "LICENSED", innerBottom: "STATE OF IDAHO",
           centerLines: ["{NUMBER}"],
-          note: "Idaho (Idaho Code § 54-1215): Two solid concentric circles, PROFESSIONAL ENGINEER top, Name bottom, LICENSED inner top, bare number centered, STATE OF IDAHO inner bottom."
+          note: "The size is a preset. Confirm the specific design with the board."
         },
         IL: {
           name: "Illinois", rule: "68 Ill. Adm. Code 1380.295", dia: "1.75",
@@ -932,7 +949,7 @@
           layout: "standard", outerBorder: "solid_double", innerRing: "dotted", innerRatio: 0.66, sideMark: "hollow_star_low",
           outerTop: "LICENSED PROFESSIONAL ENGINEER", outerBottom: "IOWA",
           centerLines: ["{NAME}", "{NUMBER}"],
-          note: "Iowa (481—1050.1): Solid outer circle, dotted inner circle, two hollow 5-point stars slightly below horizontal, LICENSED PROFESSIONAL ENGINEER top, IOWA bottom, Name and bare number centered."
+          note: "Check the accompanying certification block and the description of the portions for which you take responsibility."
         },
         KS: {
           name: "Kansas", rule: "K.A.R. 66-6-1", dia: "1.625",
@@ -964,15 +981,15 @@
           name: "Maryland", rule: "COMAR 09.23.01.03", dia: "1.75",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
           outerTop: "STATE OF MARYLAND", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}",
-          centerLines: ["{NUMBER}"], emblem: "shield_md",
-          note: "Maryland (COMAR 09.23.01.03): 1-5/8\" to 2\" milled outer ring, dotted inner circle (no stars), STATE OF MARYLAND / PROFESSIONAL ENGINEER, Name above Great Seal crest, bare license number below."
+          centerLines: ["{NUMBER}"],
+          note: "Compare the Great Seal of Maryland with the official design. Check the separate title block and certification requirements."
         },
         MA: {
           name: "Massachusetts", rule: "250 CMR 5.03", dia: "1.5",
           layout: "standard", outerBorder: "gear", innerRing: "solid", innerRatio: 0.66, sideMark: "none",
           outerTop: "COMMONWEALTH OF MASSACHUSETTS", outerBottom: "PROFESSIONAL ENGINEER",
           centerLines: ["{NAME}", "{DISCIPLINE}", "No. {NUMBER}"],
-          usesDiscipline: true, disciplineOptional: true, defaultDiscipline: "CIVIL",
+          usesDiscipline: true, disciplineOptional: true,
           note: "Massachusetts (250 CMR 5.03): Approximately 1-1/2\" serrated/starburst outer border, COMMONWEALTH OF MASSACHUSETTS top, PROFESSIONAL ENGINEER bottom, Name, optional discipline, and No. [number]."
         },
         MI: {
@@ -985,7 +1002,7 @@
         MN: {
           name: "Minnesota", rule: "Minn. R. 1800.4200 & 1800.4300", dia: "2.0",
           layout: "minnesota", aspect: 0.56,
-          note: "Minnesota (Minn. R. 1800.4200): Minnesota mandates a signed, dated certification statement block (1-1/2\" × 3\" rectangular layout) with printed name, signature line, date, and license number."
+          note: "This 3 × 1.68 in layout is a certification block preset. Spacing and text size can vary. Sign and date the completed certification."
         },
         MS: {
           name: "Mississippi", rule: "Miss. Board Rule 6.2.2", dia: "1.75",
@@ -1006,17 +1023,17 @@
           layout: "standard", outerBorder: "double_dotted", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
           outerTop: "MONTANA", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "LICENSED",
           centerLines: ["{NAME}", "No. {NUMBER}"],
-          note: "Montana (ARM 24.183.511): 1-5/8\" pocket or 2\" desk/rubber seal, double dotted rings, MONTANA top, PROFESSIONAL ENGINEER bottom, LICENSED, Name, and No. [number]."
+          note: "Enter the full registration number, including the applicable suffix. Check the legibility of any reduced digital reproduction."
         },
         NE: {
           name: "Nebraska", rule: "110 NAC Ch. 6", dia: "1.75",
-          layout: "nebraska", usesDiscipline: true, defaultDiscipline: "CIVIL",
-          note: "Nebraska (110 NAC Ch. 6): Rope outer border, beaded inner circle, PROFESSIONAL [DISCIPLINE] ENGINEER top, STATE OF NEBRASKA bottom, top & bottom 5-point stars framing Name and E-[number]. Discipline is mandatory."
+          layout: "nebraska", usesDiscipline: true,
+          note: "Select the licensed discipline. The 1.75 in diameter is a preset. Keep the seal legible at its final size."
         },
         NV: {
           name: "Nevada", rule: "NAC 625.610 (NVBPELS)", dia: "1.7",
-          layout: "nevada", usesDiscipline: true, usesExp: true, defaultDiscipline: "CIVIL",
-          note: "Nevada (NAC 625.610): Approximately 1.7\" diameter, hatched rope outer border between two thin circles, hollow beaded inner ring, no stars, PROFESSIONAL ENGINEER-STATE OF NEVADA along upper/side arc, No. [number] on bottom arc, Name, Exp: line, and discipline."
+          layout: "nevada", usesDiscipline: true, usesExp: true,
+          note: "Target approximately 1.7 in at the outside rim. Include your discipline and add the expiration date when validating if left blank."
         },
         NH: {
           name: "New Hampshire", rule: "N.H. Admin. Code Eng 308.02", dia: "1.5625",
@@ -1028,7 +1045,7 @@
         NJ: {
           name: "New Jersey", rule: "N.J.A.C. 13:40-8.1", dia: "1.5",
           layout: "new_jersey",
-          note: "New Jersey (N.J.A.C. 13:40-8.1): 1-1/2\" double dotted rings, STATE OF NEW JERSEY top, PROFESSIONAL ENGINEER bottom, Name on inner upper arc, No. [number] centered, LICENSED flanked by small stars on inner bottom arc. Digital or impression only."
+          note: "The 1.5 in diameter is a preset. Confirm the design and license number format with the board."
         },
         NM: {
           name: "New Mexico", rule: "NMAC 16.39.3.12", dia: "1.5",
@@ -1039,8 +1056,8 @@
           name: "New York", rule: "8 NYCRR § 68.13", dia: "1.75",
           layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star",
           outerTop: "STATE OF NEW YORK", outerBottom: "LICENSED PROFESSIONAL ENGINEER", innerTop: "{NAME}",
-          centerLines: ["{NUMBER}"], emblem: "shield_ny",
-          note: "New York (8 NYCRR § 68.13): Approximately 1-3/4\" double-line outer circle, solid inner circle, side stars, STATE OF NEW YORK top, LICENSED PROFESSIONAL ENGINEER bottom, Name above Great Seal crest, bare license number below (no prefix)."
+          centerLines: ["{NUMBER}"],
+          note: "For applications from July 1, 1984, compare the New York Great Seal between name and number with the prescribed design."
         },
         NC: {
           name: "North Carolina", rule: "21 NCAC 56 .1102", dia: "1.625",
@@ -1068,12 +1085,12 @@
           layout: "standard", outerBorder: "hatched_rope", innerRing: "dotted", innerRatio: 0.643, sideMark: "none",
           outerTop: "LICENSED PROFESSIONAL ENGINEER", outerBottom: "OKLAHOMA",
           centerLines: ["{NAME}", "{NUMBER}"],
-          note: "Oklahoma (OAC 245:15-17-1): 1-3/4\" (or 1-9/16\") hatched rope outer ring, beaded/dotted inner ring (no stars), LICENSED PROFESSIONAL ENGINEER top, OKLAHOMA bottom, Name and bare number centered."
+          note: "The 1.75 in outer circle pairs with a 1.125 in inner circle. The 1.5625 in option pairs with a 1.0625 in inner circle."
         },
         OR: {
           name: "Oregon", rule: "OAR 820-025-0005 Ex. 1-A", dia: "2.0",
-          layout: "oregon", usesExp: true, expLabel: "Date of Registration / Renewal",
-          note: "Oregon (OAR 820-025-0005 Exhibit 1-A): Minimum 2\" point-to-point split-arch design (two open facing double-line crescents with open sides), REGISTERED PROFESSIONAL / ENGINEER / [number] in upper arch, Name / OREGON / date in lower arch."
+          layout: "oregon", usesExp: true,
+          note: "Enter the original registration date in the lower arch. Supply the expiration date separately or complete the expiration line before use."
         },
         PA: {
           name: "Pennsylvania", rule: "49 Pa. Code § 37.58 Design A", dia: "1.75",
@@ -1082,8 +1099,8 @@
         },
         RI: {
           name: "Rhode Island", rule: "430-RICR-00-00-1 § 1.3.1", dia: "2.0",
-          layout: "rhode_island", usesDiscipline: true, disciplineOptional: true, defaultDiscipline: "CIVIL",
-          note: "Rhode Island (430-RICR-00-00-1): Classic square double-border seal with anchor shield motif, Name at top, No. [number] flanking shield, REGISTERED / PROFESSIONAL ENGINEER, and discipline below."
+          layout: "rhode_island", usesDiscipline: true, disciplineOptional: true,
+          note: "Enter your registration number. Include the assigned discipline for numbers 6366 and above. Earlier registrations omit it."
         },
         SC: {
           name: "South Carolina", rule: "S.C. Code Regs. 49-207", dia: "1.5",
@@ -1100,11 +1117,11 @@
           note: "South Dakota (SDCL § 36-18A-44): 1\" to 2\" outer circle with inner circle 5/8 of outer diameter, milled rim, dotted inner ring, REGISTERED PROFESSIONAL ENGINEER top, REG. NO. inner top, number over Name, SOUTH DAKOTA bottom."
         },
         TN: {
-          name: "Tennessee", rule: "T.C.A. § 62-2-306(b); Rule 0120-02-.08", dia: "1.75", sizeNote: "No fixed board diameter (1-3/4\" convention)",
+          name: "Tennessee", rule: "T.C.A. § 62-2-306(b) · Rule 0120-02-.08", dia: "1.75", sizeNote: "No fixed board diameter (1-3/4\" convention)",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "none",
           outerTop: "{NAME}", outerBottom: "STATE OF TENNESSEE", innerTop: "REGISTERED ENGINEER",
-          centerLines: ["No. {NUMBER}"], emblem: "shield_tn",
-          note: "Tennessee (T.C.A. § 62-2-306(b); Tenn. Comp. R. 0120-02-.08): Milled outer ring, dotted inner ring, Name on top outer arc, REGISTERED ENGINEER on inner top arc, state seal emblem at center, No. [number] below, STATE OF TENNESSEE at bottom. Tennessee publishes no fixed seal diameter; 1-3/4\" is a common convention."
+          centerLines: ["No. {NUMBER}"],
+          note: "The 1.75 in diameter is a preset. Compare your center emblem and wording with the authorized design. The TDOT plan is an example."
         },
         TX: {
           name: "Texas", rule: "22 TAC § 137.31 (TBPELS)", dia: "1.75",
@@ -1123,7 +1140,7 @@
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "star",
           outerTop: "STATE OF VERMONT", outerBottom: "PROFESSIONAL ENGINEER", innerTop: "{NAME}", innerBottom: "LICENSED",
           centerLines: ["NO. {NUMBER}", "{DISCIPLINE}"],
-          usesDiscipline: true, defaultDiscipline: "CIVIL",
+          usesDiscipline: true,
           note: "Vermont (Part 2.6): Approximately 1-1/2\" milled border, dotted inner ring, side stars, STATE OF VERMONT top, Name inner top, NO. [number] over required specialty discipline, LICENSED inner bottom, PROFESSIONAL ENGINEER outer bottom."
         },
         VA: {
@@ -1134,7 +1151,7 @@
         WA: {
           name: "Washington", rule: "WAC 196-23-010", dia: "1.75",
           layout: "washington",
-          note: "Washington (WAC 196-23-010): Gear-tooth outer border, solid inner ring, Name on outer top arc, STATE OF WASHINGTON inner top, center portrait medallion, bare certificate number, REGISTERED, and PROFESSIONAL ENGINEER outer bottom."
+          note: "Use the prescribed Washington portrait and compare the final pattern with the WAC illustration."
         },
         WV: {
           name: "West Virginia", rule: "W. Va. Code R. § 7-1-7", dia: "1.75",
@@ -1147,9 +1164,9 @@
           name: "Wisconsin", rule: "Wis. Admin. Code A-E 2.02", dia: "1.75",
           layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.65, sideMark: "hollow_star",
           outerTop: "WISCONSIN", outerBottom: "PROFESSIONAL ENGINEER",
-          centerLines: ["{NAME}", "{NUMBER}", "{CITY}", "WIS."],
-          usesCity: true, defaultNumber: "E-84219",
-          note: "Wisconsin (A-E 2.02): 1-5/8\" to 2\" milled rim, dotted inner circle, hollow 5-point side stars, WISCONSIN top, PROFESSIONAL ENGINEER bottom, Name, credential number, City, and WIS. centered."
+          centerLines: ["{NAME}", "{NUMBER}", "{CITY}", "{REGION}"],
+          usesCity: true,
+          note: "Enter the digits before the credential number dash and the city and state of the mailing address on file with DSPS."
         },
         WY: {
           name: "Wyoming", rule: "037-5 Wyo. Code R. § 5-1", dia: "1.75",
@@ -1165,30 +1182,58 @@
         STATE_SPECS[a].name.localeCompare(STATE_SPECS[b].name)
       );
       
-      const LAST_VERIFIED = "December 2026";
       const BOARD_LINKS = {
-        TX: { label: "Texas Board (TBPELS) — Seal Vendor Instructions & 22 TAC § 137.31", url: "https://pels.texas.gov/downloads/SealVendor.pdf" },
-        NV: { label: "Nevada Legislature — NAC 625.610 Official Seal Artwork & Rules", url: "https://www.leg.state.nv.us/nac/nac-625.html#NAC625Sec610" },
-        FL: { label: "Florida Board (FBPE) — Signing & Sealing (Rule 61G15-23.002)", url: "https://fbpe.org/legal/signing-and-sealing-engineering-documents/" },
-        TN: { label: "Tennessee Board of Architectural & Engineering Examiners (Rule 0120-02-.08)", url: "https://www.tn.gov/commerce/regboards/ae.html" },
-        CA: { label: "California BPELSG — Board Rules (16 CCR § 411)", url: "https://www.bpelsg.ca.gov/laws/boardrules.pdf" },
-        NY: { label: "NYSED Office of the Professions — Engineering Rules (8 NYCRR § 68.13)", url: "https://www.op.nysed.gov/professions/engineering/laws-rules-regulations" },
-        WA: { label: "Washington BRPELS — Professional Stamps & Seals (WAC 196-23-010)", url: "https://brpels.wa.gov/licensing/professional-stamps-and-seals" },
-        OR: { label: "Oregon OSBEELS — Seals & Signatures (OAR 820-025-0005)", url: "https://www.oregon.gov/osbeels/Pages/Seals-and-Signatures.aspx" },
-        OH: { label: "Ohio Board of Engineers & Surveyors — Seals (OAC 4733-23-01)", url: "https://peps.ohio.gov/about/seals" },
-        MD: { label: "Maryland Board for Professional Engineers — Seal Rules (COMAR 09.23.01.03)", url: "https://labor.maryland.gov/license/pe/peseal.shtml" },
-        ND: { label: "North Dakota Administrative Code — Chapter 28-02.1-08 (Seals)", url: "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf" },
-        VA: { label: "Virginia Administrative Code — 18VAC10-20-760 (Use of Seal)", url: "https://law.lis.virginia.gov/admincode/title18/agency10/chapter20/section760/" },
-        PA: { label: "Pennsylvania Code — 49 Pa. Code § 37.58 (Seal)", url: "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/049/chapter37/s37.58.html" },
-        IL: { label: "Illinois Administrative Code — 68 Ill. Adm. Code 1380.295", url: "https://www.ilga.gov/commission/jcar/admincode/068/068013800B02950R.html" },
-        NC: { label: "North Carolina NCBELS — Seal Information (21 NCAC 56 .1102)", url: "https://www.ncbels.org/licensees/seal-information/" },
-        MN: { label: "Minnesota AELSLAGID — Seals & Certification (Minn. R. 1800.4200)", url: "https://mn.gov/aelslagid/seals.html" },
-        CO: { label: "Colorado Board of Licensure for Architects, Engineers & Land Surveyors", url: "https://dpo.colorado.gov/AES" },
-        AZ: { label: "Arizona Board of Technical Registration — Laws & Rules (R4-30-303)", url: "https://btr.az.gov/laws-rules-standards" },
-        GA: { label: "Georgia State Board of Professional Engineers & Land Surveyors", url: "https://sos.ga.gov/georgia-state-board-registration-professional-engineers-and-land-surveyors" },
-        MI: { label: "Michigan LARA — Professional Engineers (R 339.16032)", url: "https://www.michigan.gov/lara/bureau-list/bpl/occ/prof/engineers" },
-        NJ: { label: "New Jersey Board of Professional Engineers & Land Surveyors", url: "https://www.njconsumeraffairs.gov/pels/" },
-        WI: { label: "Wisconsin Administrative Code — A-E 2.02 (Registration Seals)", url: "https://docs.legis.wisconsin.gov/code/admin_code/a_e/2/02" }
+        AL: { label: "330-X-11-.02", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://admincode.alaleg.gov/administrative-code/330-X-11-.02" },
+        AK: { label: "AELS manual, p. 13", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://www.commerce.alaska.gov/web/Portals/5/pub/AELS_Guidance_Manual.pdf#page=13" },
+        AZ: { label: "Appendix A", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://apps.azsos.gov/public_services/Title_04/4-30.pdf#page=29" },
+        AR: { label: "17 CAR 285-602", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://labor.arkansas.gov/wp-content/uploads/2026-Board-rules-and-laws-handbook.pdf#page=30" },
+        CA: { label: "16 CCR 411", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://bpelsg.ca.gov/laws/boardrules.pdf#page=11" },
+        CO: { label: "4 CCR 730-1.5 (rule copy)", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://regulations.justia.com/states/colorado/700/730/rule-4-ccr-730-1/section-4-ccr-730-1-5/" },
+        CT: { label: "DCP sample, p. 3", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://portal.ct.gov/das/-/media/dcp/occpro/pels-documents/seal-information-2022.pdf#page=3" },
+        DE: { label: "24 Del. C. 2829", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://delcode.delaware.gov/title24/c028/" },
+        DC: { label: "17 DCMR 1516.4", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://dcregisterarchives.dc.gov/sites/default/files/dc/sites/OS/release_content/attachments/13171/06%20Final%20Rulemaking.pdf#page=18" },
+        FL: { label: "61G15-23.002", scope: "Dimensions and layout", reviewed: "Dec 24, 2026", url: "https://fbpe.org/wp-content/uploads/2025/12/Chapter-61G15-as-of-11-26-2025.pdf#page=65", art: "https://fbpe.org/wp-content/uploads/2020/04/PE-seal-example-300x300.png" },
+        GA: { label: "180-12-.01", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://rules.sos.ga.gov/gac/180-12%2C180-12%2C180-12%2C180-12" },
+        HI: { label: "HAR 16-115-8", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://cca.hawaii.gov/wp-content/uploads/2026/11/har_115-c1.pdf#page=10" },
+        ID: { label: "Idaho Code 54-1215", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch12/sect54-1215/" },
+        IL: { label: "68 Ill. Admin. 1380.295", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.ilga.gov/commission/jcar/admincode/068/068013800002950R.html" },
+        IN: { label: "864 IAC 1.1-7-2 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/indiana/864-IAC-1.1-7-2" },
+        IA: { label: "481 IAC 1050.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.legis.iowa.gov/docs/iac/chapter/09-02-2026.481.1050.pdf#page=1" },
+        KS: { label: "K.A.R. 66-6-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://sos.ks.gov/publications/KAR/2021/2021_KAR_Supplement_Book_2.pdf#page=279" },
+        KY: { label: "Board examples", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://kyboels.ky.gov/Already-Licensed/Pages/Approved-Stamps-and-Seals.aspx" },
+        LA: { label: "LAC 46:LXI.2701", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.lapels.com/docs/Laws_and_Rules/Board_Rules_Ch_27.pdf#page=1" },
+        ME: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.maine.gov/professionalengineers/licensing/approved-seal" },
+        MD: { label: "Board seal rules", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://labor.maryland.gov/license/pe/peseal.shtml" },
+        MA: { label: "250 CMR 5.03 (rule copy)", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/massachusetts/250-CMR-5-03" },
+        MI: { label: "LARA FAQ, p. 6", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bpl/Engineers/Licensing-Information/Professional-Engineer-Licensing-Guide-and-FAQ.pdf#page=6" },
+        MN: { label: "Board examples", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://mn.gov/aelslagid/assets/stampinfo2025_tcm1231-728953.pdf#page=1" },
+        MS: { label: "Board rule 6.2.2", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.pepls.ms.gov/sites/pepls/files/PEPLS%202020/Rules%20%26%20Regulation/Final%20Rules%20as%20approved%2011-21-2025.pdf#page=25" },
+        MO: { label: "20 CSR 2030-3.060", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.sos.mo.gov/cmsimages/adrules/csr/current/20csr/20c2030-3.pdf#page=2" },
+        MT: { label: "ARM 24.183.511", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://boards.bsd.dli.mt.gov/_docs/pel/CH-183-PELS-as-of-09-30-2022.pdf#page=21" },
+        NE: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://ea.nebraska.gov/index.php/licensee-seals-and-technical-submissions" },
+        NV: { label: "NAC 625.610", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.leg.state.nv.us/nac/NAC-625.html#NAC625Sec610", art: "https://www.leg.state.nv.us/nac/NAC-625_files/image001.png" },
+        NH: { label: "Eng 308.02 (rule copy)", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Eng-308.02" },
+        NJ: { label: "N.J.A.C. 13:40-8.1", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.njconsumeraffairs.gov/Statutes/Signing-and-Sealing-Title-Block-Requirements-for-Professional-Engineers-and-Professional-Land-Surveyors.pdf#page=1" },
+        NM: { label: "16.39.3.12 NMAC", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.sblpes.state.nm.us/wp-content/uploads/2023/03/16.39-complete-book-2022.pdf#page=17" },
+        NY: { label: "8 NYCRR 68.13", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://www.op.nysed.gov/title8/regulations-commissioner-education/part-68" },
+        NC: { label: "21 NCAC 56 .1102", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.ncbels.org/wp-content/uploads/2023/03/21-NCAC-56-Board-Rules.pdf#page=21" },
+        ND: { label: "28-02.1-08-02", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf" },
+        OH: { label: "Board seal guide", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://peps.ohio.gov/about/seals" },
+        OK: { label: "245:15-17-1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://oklahoma.gov/pes/resources/regulatory-documents/administrative-rules/chapter-15/subchapter-17/subchapters-245-15-17-1.html" },
+        OR: { label: "OAR 820-025-0005", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://secure.sos.state.or.us/oard/viewCompDocument.action?compDocRsn=1456#page=52", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
+        PA: { label: "49 Pa. Code 37.58", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/s37.58.html" },
+        RI: { label: "SBO Bulletin 2024-1", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dbr.ri.gov/media/29681/download#page=1" },
+        SC: { label: "Board seal guide", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://www.llr.sc.gov/eng/PDF_Files/FormSeal%20Info.pdf#page=2" },
+        SD: { label: "SDCL 36-18A-44", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://sdlegislature.gov/api/Statutes/36-18A.html?all=true" },
+        TN: { label: "T.C.A. § 62-2-306 (statute copy)", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://law.justia.com/codes/tennessee/title-62/chapter-2/part-3/section-62-2-306/", art: "https://comptroller.extglb.tn.gov/content/dam/tn/tdot/project-management/Example%20Pavement%20Plans.pdf#page=1" },
+        TX: { label: "TBPELS vendor instructions", scope: "Size and layout", reviewed: "Dec 24, 2026", url: "https://pels.texas.gov/downloads/SealVendor.pdf", art: "https://pels.texas.gov/downloads/engseal.jpg" },
+        UT: { label: "R156-22-601 (rule copy)", scope: "Size range", reviewed: "Dec 24, 2026", url: "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R156-22-601" },
+        VT: { label: "OPR rules 2.6", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/engineering/engineering_administrative_rules.pdf#page=5" },
+        VA: { label: "18VAC10-20-760 F", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://law.lis.virginia.gov/admincode/title18/agency10/chapter20/section760/" },
+        WA: { label: "WAC 196-23-010", scope: "Artwork comparison", reviewed: "Dec 24, 2026", url: "https://app.leg.wa.gov/wac/default.aspx?cite=196-23-010&pdf=true" },
+        WV: { label: "7 CSR 1, section 7", scope: "Template review", reviewed: "Dec 24, 2026", url: "https://www.wvpebd.org/Portals/WVPEBD/docs/FINAL%202022%20SB334%20Changes%20to%20Professional%20Engineers%20Rule%207%20CSR%201%20Series.pdf#page=11" },
+        WI: { label: "DSPS seal guide", scope: "License fields", reviewed: "Dec 24, 2026", url: "https://dsps.wi.gov/a-z-professions-list/engineer-professionalengineer-in-training/" },
+        WY: { label: "Chapter 5, section 1", scope: "Dimensions", reviewed: "Dec 24, 2026", url: "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=19629&handler=GetRuleVersionHTML" }
       };
 
       const STANDARD_DISCIPLINES = [
@@ -1211,8 +1256,8 @@
       ];
 
       const BRANCH_ABBR_MAP = {
-        AGRICULTURAL: "AG.",
-        CHEMICAL: "CH.",
+        AGRICULTURAL: "Ag.",
+        CHEMICAL: "Ch.",
         CIVIL: "C.",
         ELECTRICAL: "E.",
         INDUSTRIAL: "I.",
@@ -1225,12 +1270,15 @@
 
       
       const state = {
-        name: "JANE A. DOE",
+        name: "",
         autoUppercase: true,
         stateCode: "NV",
-        licenseNumber: "84219",
-        discipline: "CIVIL",
-        city: "MILWAUKEE",
+        licenseNumber: "",
+        discipline: "",
+        city: "",
+        region: "",
+        registration: "",
+        emblem: null,
         expDate: "",
         color: "#111111",
         finish: "digital",
@@ -1253,7 +1301,6 @@
         cityWrap: document.getElementById("cityWrap"),
         cityInput: document.getElementById("cityInput"),
         expWrap: document.getElementById("expWrap"),
-        expLabel: document.getElementById("expLabel"),
         expDate: document.getElementById("expDate"),
         showSigLine: document.getElementById("showSigLine"),
         showDimensions: document.getElementById("showDimensions"),
@@ -1269,7 +1316,17 @@
         boardBadge: document.getElementById("boardBadge"),
         stateNote: document.getElementById("stateNote"),
         boardSourceLink: document.getElementById("boardSourceLink"),
-        verifiedDate: document.getElementById("verifiedDate"),
+        regionWrap: document.getElementById("regionWrap"),
+        region: document.getElementById("region"),
+        registrationWrap: document.getElementById("registrationWrap"),
+        registration: document.getElementById("registration"),
+        reviewScope: document.getElementById("reviewScope"),
+        artLink: document.getElementById("artLink"),
+        emblemWrap: document.getElementById("emblemWrap"),
+        emblemLabel: document.getElementById("emblemLabel"),
+        emblemInput: document.getElementById("emblemInput"),
+        exportStatus: document.getElementById("exportStatus"),
+        downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         downloadJpgBtn: document.getElementById("downloadJpgBtn"),
         downloadPngBtn: document.getElementById("downloadPngBtn"),
         downloadSvgBtn: document.getElementById("downloadSvgBtn"),
@@ -1289,41 +1346,103 @@
       });
       el.stateSelect.value = state.stateCode;
 
-      function populateDisciplineOptions(allowEmpty) {
-        const currentVal = state.discipline || "";
-        el.disciplineSelect.innerHTML = "";
-        if (allowEmpty) {
-          const noneOpt = document.createElement("option");
-          noneOpt.value = "";
-          noneOpt.textContent = "None (omit from seal)";
-          el.disciplineSelect.appendChild(noneOpt);
-        }
-        STANDARD_DISCIPLINES.forEach((d) => {
-          const opt = document.createElement("option");
-          opt.value = d;
-          opt.textContent = d;
-          el.disciplineSelect.appendChild(opt);
-        });
-        const customOpt = document.createElement("option");
-        customOpt.value = "__CUSTOM__";
-        customOpt.textContent = "Other / Custom...";
-        el.disciplineSelect.appendChild(customOpt);
+      const ALASKA_BRANCHES = {
+        AGRICULTURAL: "AG", CHEMICAL: "EC", CIVIL: "CE", "CONTROL SYSTEMS": "CS",
+        ELECTRICAL: "EE", ENVIRONMENTAL: "EV", "FIRE PROTECTION": "FP", INDUSTRIAL: "IN",
+        MECHANICAL: "ME", "METALLURGICAL AND MATERIALS": "MM", "MINING AND MINERAL PROCESSING": "EM",
+        "NAVAL ARCHITECTURE AND MARINE": "NM", NUCLEAR: "NU", PETROLEUM: "EP", STRUCTURAL: "SE"
+      };
+      const BRANCHES = {
+        AK: Object.keys(ALASKA_BRANCHES),
+        HI: Object.keys(BRANCH_ABBR_MAP),
+        CA: ["AGRICULTURAL", "CHEMICAL", "CIVIL", "CONTROL SYSTEMS", "ELECTRICAL",
+          "FIRE PROTECTION", "GEOTECHNICAL", "INDUSTRIAL", "MANUFACTURING", "MECHANICAL",
+          "METALLURGICAL", "NUCLEAR", "PETROLEUM", "STRUCTURAL", "TRAFFIC"]
+      };
+      const EMBLEMS = {
+        CT: "Connecticut coat of arms", LA: "Louisiana pelican", MD: "Great Seal of Maryland",
+        NY: "Great Seal of New York", TN: "Tennessee state emblem", WA: "Washington portrait"
+      };
 
-        if (currentVal === "" && allowEmpty) {
-          el.disciplineSelect.value = "";
-          el.disciplineCustom.classList.add("hidden");
-        } else if (STANDARD_DISCIPLINES.includes(currentVal.toUpperCase())) {
-          el.disciplineSelect.value = currentVal.toUpperCase();
-          el.disciplineCustom.classList.add("hidden");
-        } else if (currentVal) {
-          el.disciplineSelect.value = "__CUSTOM__";
-          el.disciplineCustom.value = currentVal;
-          el.disciplineCustom.classList.remove("hidden");
-        } else {
-          el.disciplineSelect.value = "CIVIL";
-          state.discipline = "CIVIL";
-          el.disciplineCustom.classList.add("hidden");
+      function addOption(select, value, label) {
+        const option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = label;
+        select.appendChild(option);
+      }
+
+      function populateDisciplineOptions(optional) {
+        const code = state.stateCode;
+        const values = BRANCHES[code] || STANDARD_DISCIPLINES;
+        el.disciplineSelect.innerHTML = "";
+        addOption(el.disciplineSelect, "", optional ? "Omit from seal" : "Choose licensed discipline");
+        for (const branch of values) {
+          const suffix = code === "AK" ? ALASKA_BRANCHES[branch] : code === "HI" ? BRANCH_ABBR_MAP[branch] : "";
+          addOption(el.disciplineSelect, branch, branch + (suffix ? " (" + suffix + ")" : ""));
         }
+        if (!BRANCHES[code]) addOption(el.disciplineSelect, "__CUSTOM__", "Other / Custom...");
+        el.disciplineSelect.value = "";
+        el.disciplineCustom.classList.add("hidden");
+      }
+
+      // Presets are a subset of available sizes. A preset is not proof of board approval.
+      const PRESETS = [1.5, 1.5625, 1.625, 1.7, 1.75, 1.875, 2];
+      const RANGES = {
+        AL: [1.625, 2], AR: [1.25, 2], CA: [1.5, 2], FL: [1.875, 2],
+        IN: [1.625, 1.875], KY: [1.375, 1.625], MD: [1.625, 2], MS: [1.625, 2],
+        NC: [1.5, 1.75], SC: [1.5, 2], SD: [1, 2], TX: [1.5, 2], UT: [1.5, 2], WI: [1.625, 2]
+      };
+      const SIZES = { LA: [1.625, 2], MT: [1.625, 2], OH: [1.625, 1.75], OK: [1.5625, 1.75] };
+      function sizes(code) {
+        if (RANGES[code]) {
+          const [min, max] = RANGES[code];
+          return [...new Set([min, ...PRESETS.filter(x => x > min && x < max), max])];
+        }
+        return SIZES[code] || [Number(STATE_SPECS[code].dia)];
+      }
+
+      function usesDiscipline() {
+        return state.stateCode === "RI" ? Number(licenseDigits()) >= 6366 : getSpec().usesDiscipline;
+      }
+
+      function licenseDigits() {
+        const input = state.licenseNumber.trim();
+        if (state.stateCode === "CT") return input.replace(/^PEN[.\s-]*/i, "").replace(/^0+(?=\d)/, "");
+        if (state.stateCode === "WI") return input.replace(/-\d+$/, "");
+        return stripNumberPrefixes(input);
+      }
+
+      function dateText(value) {
+        return value ? value.slice(5, 7) + "/" + value.slice(8, 10) + "/" + value.slice(0, 4) : "";
+      }
+
+      function exportIssue() {
+        const code = state.stateCode;
+        const number = licenseDigits();
+        if (!sizes(code).includes(state.diameter) || ![300,600,1200].includes(state.dpi))
+          return "Select an available size and resolution.";
+        if (!/\p{L}/u.test(state.name) || !number || !/\d/.test(number)) return "Enter your licensed name and number.";
+        if (/^(?:DR|COL)\.?\s/i.test(state.name.trim()) || /\b(?:P\.?E\.?|P\.?S\.?E\.?|S\.?E\.?)\s*$/i.test(state.name))
+          return "Remove the professional title from the name field.";
+        if (code === "MI" && !/^\d{10}$/.test(state.licenseNumber.trim())) return "Enter all 10 digits, including leading zeros.";
+        if (["TX","AK","RI","CT","WI","HI"].includes(code) && !/^\d+$/.test(number))
+          return "Enter only the numeric part of the license.";
+        if (code === "AK" && !/^\d+$/.test(state.licenseNumber.trim())) return "Enter digits only and select the branch separately.";
+        if (usesDiscipline() && (!getSpec().disciplineOptional || code === "RI") && !/\p{L}/u.test(state.discipline))
+          return "Choose the discipline on the license.";
+        if (BRANCHES[code] && !BRANCHES[code].includes(state.discipline)) return "Select an available branch.";
+        if (code === "OR" && !state.registration) return "Enter the original registration date.";
+        if (getSpec().usesExp && el.expDate.validity.badInput) return "Complete or clear the expiration date.";
+        if (code === "WI" && (!state.city.trim() || state.city.includes(",") || !/^[a-z]{2}$/i.test(state.region.trim())))
+          return "Enter the city and two-letter state in separate fields.";
+        if (EMBLEMS[code] && !state.emblem) return "Add the authorized " + EMBLEMS[code] + " to export.";
+        return "";
+      }
+
+      function canExport() {
+        const issue = exportIssue();
+        if (issue) showToast(issue);
+        return !issue;
       }
 
       let toastTimer = null;
@@ -1357,39 +1476,57 @@
       }
 
       function stripNumberPrefixes(raw) {
-        return (raw || "").trim().replace(/^(?:NO\.?\s*|LIC\.?\s*NO\.?\s*|PE[-\s]?|E-)/i, "");
+        return (raw || "").trim().replace(/^(?:NO\.?\s*|LIC\.?\s*NO\.?\s*|P\.?\s*E\.?[-\s]*|E-)/i, "");
       }
 
       function resolveTemplate(tpl, spec) {
         if (!tpl) return "";
         const rawName = fmt(state.name) || "ENGINEER NAME";
+        const code = state.stateCode;
         const rawNum = fmt(state.licenseNumber) || "00000";
-        const bareNum = stripNumberPrefixes(rawNum) || rawNum;
+        const bare = fmt(licenseDigits()) || "00000";
         const disc = fmt(state.discipline);
-        const city = fmt(state.city) || "MILWAUKEE";
-        const branchAbbr = BRANCH_ABBR_MAP[disc.toUpperCase()] || (disc ? disc.slice(0, 1).toUpperCase() + "." : "C.");
-
-        let out = tpl
-          .replace(/\{NAME\}/g, rawName)
-          .replace(/\{NUMBER\}/g, tpl.startsWith("PE") || tpl.startsWith("E-") ? bareNum : rawNum)
-          .replace(/\{DISCIPLINE\}/g, disc)
-          .replace(/\{CITY\}/g, city)
-          .replace(/\{BRANCH_ABBR\}/g, branchAbbr);
-
-        if (tpl === "{DISCIPLINE}" && !disc) return "";
-        return out.trim();
+        const tokens = {
+          NAME: rawName,
+          NUMBER: /^(PE|E-)/.test(tpl) || ["CT","WI","HI"].includes(code) ? bare : rawNum,
+          DISCIPLINE: disc, CITY: fmt(state.city) || "CITY", REGION: state.region.trim().toUpperCase() || "ST",
+          BRANCH_ABBR: BRANCH_ABBR_MAP[disc.toUpperCase()] || "?"
+        };
+        return tpl.replace(/\{([A-Z_]+)\}/g, (match, key) => tokens[key] ?? match).trim();
       }
 
       function getExportDimensions() {
-        const spec = getSpec();
-        if (spec.layout === "minnesota") {
-          const w = Math.round(3.0 * state.dpi);
-          const h = Math.round(1.68 * state.dpi);
-          return { width: w, height: h, label: `3.0" × 1.68"` };
-        }
-        const px = Math.round(state.diameter * state.dpi);
-        const h = state.showSigLine ? Math.round(px * 1.18) : px;
-        return { width: px, height: h, label: `${state.diameter}"` };
+        const block = getSpec().layout === "minnesota";
+        const inchesW = block ? 3 : state.diameter;
+        const logicalHeight = block ? 560 : state.showSigLine ? 1180 : 1000;
+        const inchesH = inchesW * logicalHeight / 1000;
+        // Round fractional pixels up so minimum-size seals never lose a pixel.
+        const width = Math.ceil(inchesW * state.dpi);
+        const height = Math.ceil(width * logicalHeight / 1000);
+        return { width, height, inchesW, inchesH, logicalHeight,
+          label: block ? '3" × 1.68"' : state.diameter + '"' };
+      }
+
+      // Outside extents in the original 1000-unit design, including half the
+      // stroke. Gear teeth have a quarter-pitch offset from the cardinal axes.
+      const RIM = {
+        milled: 464 + 2.1, hatched_rope: 464 + 2.1, solid_double: 460 + 4.75,
+        rope: 478.46, gear: 466 * Math.cos(Math.PI / 96) + 2.5, double_dotted: 456 + 8,
+        nevada: 466 + 2.1, texas: 469 + 9.5, alaska: 478.46, oregon: 458 + 3,
+        florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1,
+        arizona: 462 + 3, virginia: 448 + 16 + 1.75,
+        washington: 468 * Math.cos(Math.PI / 96) + 2.5, louisiana: 464 + 2.1,
+        new_mexico: 460 + 3.5, nebraska: 464 + 2.1, new_jersey: 456 + 8.2,
+        rhode_island: 452 + 4.5
+      };
+      function rimRadius(spec) {
+        return RIM[spec.outerBorder || spec.layout];
+      }
+      function innerRadius(spec) {
+        const inside = { CO: 0.9375, GA: 1, HI: 1.125, KS: 1.0625, NH: 0.9375,
+          ND: 1.25, OK: state.diameter === 1.75 ? 1.125 : 1.0625, WY: 1.25 };
+        const fixed = inside[state.stateCode];
+        return rimRadius(spec) * (fixed ? fixed / state.diameter : spec.innerRatio);
       }
 
       function mulberry32(seed) {
@@ -1509,7 +1646,7 @@
           const a0 = (i / hatchCount) * Math.PI * 2;
           const a1 = a0 + angularSkew;
           ctx.beginPath();
-          ctx.moveTo(cx + outerR * Math.cos(a0), cy + outerR * Math.sin(a0));
+          ctx.moveTo(cx + (outerR - 1) * Math.cos(a0), cy + (outerR - 1) * Math.sin(a0));
           ctx.lineTo(cx + innerR * Math.cos(a1), cy + innerR * Math.sin(a1));
           ctx.stroke();
         }
@@ -1596,106 +1733,100 @@
         ctx.restore();
       }
 
-      // Subtle formal state seal medallion / shield crest for states whose rule includes an emblem
-      function drawFormalCrest(ctx, cx, cy, type, ink) {
+      // Extract monochrome runs as one filled path. No uploaded markup or
+      // external image reference can become part of a downloaded SVG.
+      function emblemRuns(data, width, height) {
+        const runs = [];
+        let ink = 0;
+        for (let y = 0; y < height; y++) {
+          let start = -1;
+          for (let x = 0; x <= width; x++) {
+            const i = (y * width + x) * 4;
+            const dark = x < width && (765 - data[i] - data[i+1] - data[i+2]) * data[i+3] > 3 * 128 * 255;
+            if (dark && start < 0) start = x;
+            if (!dark && start >= 0) {
+              runs.push([start, y, x]);
+              ink += x - start;
+              start = -1;
+            }
+          }
+        }
+        if (!ink || ink === width * height) throw new Error("Blank emblem");
+        return {runs, width, height};
+      }
+
+      async function readEmblem(file) {
+        if (file.type !== "image/png" || file.size > 5000000) throw new Error("Invalid PNG");
+        const bitmap = await createImageBitmap(file);
+        try {
+          const canvas = document.createElement("canvas");
+          const factor = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+          const w = canvas.width = Math.max(1, Math.round(bitmap.width * factor));
+          const h = canvas.height = Math.max(1, Math.round(bitmap.height * factor));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(bitmap, 0, 0, w, h);
+          return emblemRuns(ctx.getImageData(0, 0, w, h).data, w, h);
+        } finally {
+          bitmap.close();
+        }
+      }
+
+      function drawEmblem(ctx, cx, cy, ink) {
+        if (!state.emblem) {
+          drawCenteredText(ctx, "EMBLEM", cx, cy, 175, 32, 16, "600", ink);
+          return;
+        }
+        const {runs, width, height} = state.emblem;
+        const scale = Math.min(260 / width, 174 / height);
+        ctx.save();
+        ctx.translate(cx - width * scale / 2, cy - height * scale / 2);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = ink;
+        ctx.beginPath();
+        for (const [start, y, end] of runs) {
+          ctx.moveTo(start, y);
+          ctx.lineTo(end, y);
+          ctx.lineTo(end, y + 1);
+          ctx.lineTo(start, y + 1);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawAnchor(ctx, cx, cy, ink) {
         ctx.save();
         ctx.strokeStyle = ink;
-        ctx.fillStyle = ink;
-        if (type === "shield_ny" || type === "shield_ct" || type === "shield_md" || type === "shield_tn") {
-          ctx.lineWidth = 3.2;
-          // Heraldic shield silhouette
-          ctx.beginPath();
-          ctx.moveTo(cx - 54, cy - 48);
-          ctx.lineTo(cx + 54, cy - 48);
-          ctx.lineTo(cx + 54, cy + 4);
-          ctx.quadraticCurveTo(cx + 52, cy + 44, cx, cy + 62);
-          ctx.quadraticCurveTo(cx - 52, cy + 44, cx - 54, cy + 4);
-          ctx.closePath();
-          ctx.stroke();
-
-          // Inner heraldic division
-          ctx.lineWidth = 2.0;
-          ctx.beginPath();
-          ctx.moveTo(cx - 42, cy - 36);
-          ctx.lineTo(cx + 42, cy - 36);
-          ctx.lineTo(cx + 42, cy + 2);
-          ctx.quadraticCurveTo(cx + 40, cy + 34, cx, cy + 48);
-          ctx.quadraticCurveTo(cx - 40, cy + 34, cx - 42, cy + 2);
-          ctx.closePath();
-          ctx.stroke();
-
-          // Decorative horizontal ribbon & center star
-          drawStarPath(ctx, cx, cy - 2, 22, 9);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(cx - 68, cy + 56);
-          ctx.quadraticCurveTo(cx, cy + 74, cx + 68, cy + 56);
-          ctx.stroke();
-        } else if (type === "wa_medallion") {
-          // Oval portrait medallion frame (WAC 196-23-010)
-          ctx.lineWidth = 3.5;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, 56, 72, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, 48, 64, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          // Stylized silhouette bust inside oval
-          ctx.beginPath();
-          ctx.arc(cx, cy - 18, 20, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(cx - 32, cy + 44);
-          ctx.quadraticCurveTo(cx - 28, cy + 8, cx, cy + 6);
-          ctx.quadraticCurveTo(cx + 28, cy + 8, cx + 32, cy + 44);
-          ctx.closePath();
-          ctx.fill();
-        } else if (type === "pelican_la") {
-          // Stylized pelican-in-nest crest emblem
-          ctx.lineWidth = 3.0;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy + 16, 46, 16, 0, 0, Math.PI);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(cx - 38, cy + 10);
-          ctx.quadraticCurveTo(cx - 20, cy - 38, cx, cy - 28);
-          ctx.quadraticCurveTo(cx + 24, cy - 36, cx + 38, cy + 10);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx - 6, cy - 24, 9, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (type === "anchor_ri") {
-          // Rhode Island Hope anchor inside shield
-          ctx.lineWidth = 4.2;
-          ctx.beginPath();
-          ctx.moveTo(cx - 48, cy - 52);
-          ctx.lineTo(cx + 48, cy - 52);
-          ctx.lineTo(cx + 48, cy + 10);
-          ctx.quadraticCurveTo(cx + 44, cy + 48, cx, cy + 64);
-          ctx.quadraticCurveTo(cx - 44, cy + 48, cx - 48, cy + 10);
-          ctx.closePath();
-          ctx.stroke();
-          // Anchor shaft, crossbar, ring, fluke arc
-          ctx.beginPath();
-          ctx.arc(cx, cy - 34, 8, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - 26);
-          ctx.lineTo(cx, cy + 36);
-          ctx.moveTo(cx - 22, cy - 14);
-          ctx.lineTo(cx + 22, cy - 14);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx, cy + 8, 28, 0.25 * Math.PI, 0.75 * Math.PI);
-          ctx.stroke();
-        }
+        // Rhode Island Hope anchor inside shield
+        ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 48, cy - 52);
+        ctx.lineTo(cx + 48, cy - 52);
+        ctx.lineTo(cx + 48, cy + 10);
+        ctx.quadraticCurveTo(cx + 44, cy + 48, cx, cy + 64);
+        ctx.quadraticCurveTo(cx - 44, cy + 48, cx - 48, cy + 10);
+        ctx.closePath();
+        ctx.stroke();
+        // Anchor shaft, crossbar, ring, fluke arc
+        ctx.beginPath();
+        ctx.arc(cx, cy - 34, 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 26);
+        ctx.lineTo(cx, cy + 36);
+        ctx.moveTo(cx - 22, cy - 14);
+        ctx.lineTo(cx + 22, cy - 14);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy + 8, 28, 0.25 * Math.PI, 0.75 * Math.PI);
+        ctx.stroke();
         ctx.restore();
       }
 
       // Measure & draw curved text along circular arc with exact per-glyph kerning & optional horizontal condensation
       function drawArcText(ctx, text, cx, cy, radius, options) {
         if (!text) return 0;
+        text = Array.from(text);
         const {
           isBottom = false,
           maxFontSize = 48,
@@ -1707,6 +1838,7 @@
           condenseX = 1.0
         } = options;
 
+        let horizontalScale = condenseX;
         const maxSpanRad = (maxSpanDeg * Math.PI) / 180;
         let fontSize = maxFontSize;
         let widths = [];
@@ -1716,7 +1848,7 @@
         for (let iter = 0; iter < 12; iter++) {
           ctx.font = `${fontWeight} ${fontSize}px ${fontStack}`;
           track = fontSize * trackingRatio;
-          widths = Array.from(text).map((ch) => ctx.measureText(ch).width * condenseX);
+          widths = text.map((ch) => ctx.measureText(ch).width * condenseX);
           const totalLen = widths.reduce((a, b) => a + b, 0) + Math.max(0, text.length - 1) * track;
           totalAngle = totalLen / radius;
           if (totalAngle <= maxSpanRad || fontSize <= minFontSize) break;
@@ -1727,6 +1859,13 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
         const yOffset = fontSize * 0.35;
+        if (totalAngle > maxSpanRad) {
+          const factor = maxSpanRad / totalAngle;
+          widths = widths.map(w => w * factor);
+          track *= factor;
+          totalAngle = maxSpanRad;
+          horizontalScale *= factor;
+        }
 
         if (!isBottom) {
           let theta = -Math.PI / 2 - totalAngle / 2;
@@ -1736,7 +1875,7 @@
             ctx.save();
             ctx.translate(cx + radius * Math.cos(charAngle), cy + radius * Math.sin(charAngle));
             ctx.rotate(charAngle + Math.PI / 2);
-            if (condenseX !== 1.0) ctx.scale(condenseX, 1);
+            if (horizontalScale !== 1.0) ctx.scale(horizontalScale, 1);
             ctx.fillText(text[i], 0, yOffset);
             ctx.restore();
             theta += (w + track) / radius;
@@ -1749,7 +1888,7 @@
             ctx.save();
             ctx.translate(cx + radius * Math.cos(charAngle), cy + radius * Math.sin(charAngle));
             ctx.rotate(charAngle - Math.PI / 2);
-            if (condenseX !== 1.0) ctx.scale(condenseX, 1);
+            if (horizontalScale !== 1.0) ctx.scale(horizontalScale, 1);
             ctx.fillText(text[i], 0, yOffset);
             ctx.restore();
             theta -= (w + track) / radius;
@@ -1798,9 +1937,10 @@
         const fs = fitFontSize(ctx, text, maxW, maxFs, minFs, weight, FONT_SANS, condenseX);
         ctx.save();
         ctx.translate(x, y + fs * 0.35);
-        if (condenseX !== 1.0) ctx.scale(condenseX, 1);
         ctx.fillStyle = ink;
         ctx.font = `${weight} ${fs}px ${FONT_SANS}`;
+        const fit = Math.min(condenseX, maxW / (ctx.measureText(text).width || 1));
+        ctx.scale(fit, 1);
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
         ctx.fillText(text, 0, 0);
@@ -1816,7 +1956,7 @@
         drawHatchedRopeRing(ctx, cx, cy, 466, 428, 72, ink);
 
         // Inner hollow beaded ring (contiguous small open circles)
-        drawHollowBeadedCircle(ctx, cx, cy, 310, 86, 9.2, ink);
+        drawHollowBeadedCircle(ctx, cx, cy, 310, 80, 10.4, ink);
 
         // Outer ring upper & side arc (~245 deg): "PROFESSIONAL ENGINEER-STATE OF NEVADA" (no stars!)
         ctx.fillStyle = ink;
@@ -1824,11 +1964,11 @@
           isBottom: false,
           maxFontSize: 66,
           minFontSize: 34,
-          maxSpanDeg: 244,
-          trackingRatio: 0.04,
+          maxSpanDeg: 250,
+          trackingRatio: 0.05,
           fontStack: FONT_SANS,
           fontWeight: "700",
-          condenseX: 0.78
+          condenseX: 0.92
         });
 
         // Outer ring bottom arc (6 o'clock): "No. 00000" (title case No.)
@@ -1845,17 +1985,17 @@
         });
 
         // Center Field — Upper Area: Name (split cleanly onto 2 lines like "JOHN S." / "DOE")
-        const rawName = fmt(state.name) || "JANE A. DOE";
+        const rawName = fmt(state.name) || "ENGINEER NAME";
         const nameLines = rawName.includes(" ") ? splitIntoTwoLines(rawName) : [rawName];
         if (nameLines.length === 2) {
-          drawCenteredText(ctx, nameLines[0], cx, 354, 410, 62, 26, "700", ink, 0.86);
-          drawCenteredText(ctx, nameLines[1], cx, 416, 470, 62, 26, "700", ink, 0.86);
+          drawCenteredText(ctx, nameLines[0], cx, 334, 400, 67, 26, "700", ink, 0.86);
+          drawCenteredText(ctx, nameLines[1], cx, 410, 470, 67, 26, "700", ink, 0.86);
         } else {
           drawCenteredText(ctx, nameLines[0], cx, 386, 460, 66, 26, "700", ink, 0.86);
         }
 
         // Center Field — Middle/Lower: "Exp:" + horizontal underline (and optional typed date above line)
-        const expY = 548;
+        const expY = 558;
         ctx.save();
         ctx.fillStyle = ink;
         ctx.strokeStyle = ink;
@@ -1874,7 +2014,7 @@
         ctx.lineTo(lineEndX, expY + 2);
         ctx.stroke();
 
-        const expVal = fmt(state.expDate);
+        const expVal = dateText(state.expDate);
         if (expVal) {
           const midX = (lineStartX + lineEndX) / 2;
           drawCenteredText(ctx, expVal, midX, expY - 22, lineEndX - lineStartX - 16, 40, 22, "700", ink, 0.88);
@@ -1882,7 +2022,7 @@
         ctx.restore();
 
         // Center Field — Bottom Area: Discipline (supports "CIVIL" or 2-line "CIVIL / STRUCTURAL")
-        const disc = fmt(state.discipline) || "CIVIL";
+        const disc = fmt(state.discipline) || "DISCIPLINE";
         if (disc.includes("/")) {
           const parts = disc.split("/").map((p) => p.trim()).filter(Boolean);
           const l1 = (parts[0] || "") + " /";
@@ -1890,7 +2030,7 @@
           drawCenteredText(ctx, l1, cx, 616, 370, 44, 22, "700", ink, 0.84);
           drawCenteredText(ctx, l2, cx, 664, 320, 44, 22, "700", ink, 0.84);
         } else {
-          drawCenteredText(ctx, disc, cx, 636, 360, 56, 26, "700", ink, 0.86);
+          drawCenteredText(ctx, disc, cx, 654, 360, 64, 26, "700", ink, 0.86);
         }
       }
 
@@ -1898,12 +2038,27 @@
       // 2. TEXAS (Official TBPELS 22 TAC § 137.31 — Verified against engseal.jpg)
       // ================================================================
       function drawTexasSeal(ctx, cx, cy, ink, transparentBg) {
-        drawRopeBorder(ctx, cx, cy, 456, 64, ink);
+        // Curved rope strands with a small break between adjacent turns.
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.lineCap = "round";
+        ctx.lineWidth = 19;
+        for (let i = 0; i < 60; i++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(i * Math.PI / 30);
+          ctx.beginPath();
+          ctx.moveTo(-16, -469);
+          ctx.quadraticCurveTo(0, -467, 16, -446);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
 
-        const dotR = 8.4;
-        const innerDotR = 326;
-        const bandTopY = 442;
-        const bandBotY = 558;
+        const dotR = 8;
+        const innerDotR = 330;
+        const bandTopY = 437;
+        const bandBotY = 564;
         ctx.fillStyle = ink;
 
         for (let i = 0; i < 31; i++) {
@@ -1930,31 +2085,31 @@
 
         drawArcText(ctx, "STATE OF TEXAS", cx, cy, 384, {
           isBottom: false, maxFontSize: 74, minFontSize: 34, maxSpanDeg: 98,
-          trackingRatio: 0.055, fontWeight: "600", condenseX: 0.72
+          trackingRatio: 0.055, fontWeight: "500", condenseX: 0.77
         });
         drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 388, {
-          isBottom: true, maxFontSize: 72, minFontSize: 32, maxSpanDeg: 138,
-          trackingRatio: 0.045, fontWeight: "600", condenseX: 0.72
+          isBottom: true, maxFontSize: 72, minFontSize: 32, maxSpanDeg: 142,
+          trackingRatio: 0.045, fontWeight: "500", condenseX: 0.77
         });
         drawArcText(ctx, "LICENSED", cx, cy, 282, {
           isBottom: true, maxFontSize: 60, minFontSize: 30, maxSpanDeg: 74,
-          trackingRatio: 0.06, fontWeight: "600", condenseX: 0.72
+          trackingRatio: 0.06, fontWeight: "500", condenseX: 0.77
         });
 
-        drawFacetedStar(ctx, cx, 314, 124, 45, ink, transparentBg);
+        drawFacetedStar(ctx, cx, 320, 111, 43, ink, transparentBg);
 
         ctx.fillStyle = ink;
-        [-151, -166.5, -29, -13.5].forEach((deg) => {
+        [-151, -164, -29, -16].forEach((deg) => {
           const rad = (deg * Math.PI) / 180;
-          drawStarPath(ctx, cx + 382 * Math.cos(rad), cy + 382 * Math.sin(rad), 23, 9, -Math.PI / 2);
+          drawStarPath(ctx, cx + 388 * Math.cos(rad), cy + 388 * Math.sin(rad), 21, 8.5, -Math.PI / 2);
           ctx.fill();
         });
 
         const rawName = fmt(state.name) || "ENGINEER NAME";
-        drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "700", ink, 0.84);
+        drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "500", ink, 0.84);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        drawCenteredText(ctx, num, cx, 644, 420, 78, 28, "700", ink, 0.84);
+        drawCenteredText(ctx, num, cx, 656, 420, 78, 28, "700", ink, 0.84);
       }
 
       // ================================================================
@@ -2008,9 +2163,10 @@
         drawCenteredText(ctx, fmt(state.licenseNumber) || "00000", cx, 420, 520, 68, 28, "700", ink, 0.90);
 
         // Text in lower arch interior & band
-        drawCenteredText(ctx, "OREGON", cx, 610, 480, 52, 26, "700", ink, 0.90);
-        const regDate = fmt(state.expDate) || "EXPIRES: __________";
-        drawCenteredText(ctx, regDate, cx, 710, 420, 38, 20, "700", ink, 0.86);
+        drawCenteredText(ctx, "OREGON", cx, 566, 480, 52, 26, "700", ink, 0.90);
+        drawCenteredText(ctx, dateText(state.registration) || "REGISTRATION DATE", cx, 648, 440, 38, 20, "700", ink);
+        const expires = "EXPIRES " + (dateText(state.expDate) || "__________");
+        drawCenteredText(ctx, expires, cx, 726, 410, 32, 20, "700", ink);
 
         const rawName = fmt(state.name) || "ENGINEER NAME";
         drawArcText(ctx, rawName, cx, cy, (R_out + R_in) / 2, {
@@ -2024,43 +2180,55 @@
       // 4. FLORIDA (Official FBPE Rule 61G15-23.002)
       // ================================================================
       function drawFloridaSeal(ctx, cx, cy, ink) {
-        drawMilledRim(ctx, cx, cy, 464, 442, 108, ink);
-        drawDottedCircle(ctx, cx, cy, 314, 72, 6.2, ink);
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 9;
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        for (let i = 0; i < 100; i++) {
+          const angle = 2 * Math.PI * i / 100;
+          const x = Math.cos(angle), y = Math.sin(angle);
+          ctx.moveTo(cx + x * 432, cy + y * 432);
+          ctx.lineTo(cx + x * 466, cy + y * 466);
+        }
+        ctx.stroke();
+        ctx.restore();
+        drawDottedCircle(ctx, cx, cy, 327, 72, 6.6, ink);
 
         const rawName = fmt(state.name) || "ENGINEER NAME";
         ctx.fillStyle = ink;
-        drawArcText(ctx, rawName, cx, cy, 378, {
-          isBottom: false, maxFontSize: 54, minFontSize: 26, maxSpanDeg: 144,
-          trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
+        drawArcText(ctx, rawName, cx, cy, 380, {
+          isBottom: false, maxFontSize: 76, minFontSize: 26, maxSpanDeg: 132,
+          trackingRatio: 0.06, fontWeight: "900", condenseX: 1
         });
         drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 380, {
-          isBottom: true, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 146,
-          trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
+          isBottom: true, maxFontSize: 76, minFontSize: 24, maxSpanDeg: 180,
+          trackingRatio: 0.05, fontWeight: "900", condenseX: 1
         });
 
-        // Side stars at 9 & 3 o'clock
-        drawStarPath(ctx, cx - 378, cy, 20, 8);
+        // Raise the side stars above the horizontal axis
+        drawStarPath(ctx, cx - 370, cy - 97, 26, 10);
         ctx.fill();
-        drawStarPath(ctx, cx + 378, cy, 20, 8);
+        drawStarPath(ctx, cx + 370, cy - 97, 26, 10);
         ctx.fill();
 
         // Inner top arc "LICENSE", inner bottom arc "FLORIDA"
-        drawArcText(ctx, "LICENSE", cx, cy, 264, {
-          isBottom: false, maxFontSize: 44, minFontSize: 24, maxSpanDeg: 80,
-          trackingRatio: 0.08, fontWeight: "700", condenseX: 0.84
+        drawArcText(ctx, "LICENSE", cx, cy, 282, {
+          isBottom: false, maxFontSize: 50, minFontSize: 24, maxSpanDeg: 80,
+          trackingRatio: 0.24, fontWeight: "900", condenseX: 1
         });
-        drawArcText(ctx, "FLORIDA", cx, cy, 266, {
+        drawArcText(ctx, "FLORIDA", cx, cy, 282, {
           isBottom: true, maxFontSize: 48, minFontSize: 24, maxSpanDeg: 84,
-          trackingRatio: 0.08, fontWeight: "700", condenseX: 0.84
+          trackingRatio: 0.24, fontWeight: "900", condenseX: 1
         });
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        drawCenteredText(ctx, `No ${num}`, cx, 456, 480, 62, 28, "700", ink, 0.86);
+        drawCenteredText(ctx, `No ${num}`, cx, 374, 480, 52, 28, "900", ink);
 
         // Star below number, "STATE OF" straight above FLORIDA
-        drawStarPath(ctx, cx, 536, 26, 10.5);
+        drawStarPath(ctx, cx, 500, 22, 9);
         ctx.fill();
-        drawCenteredText(ctx, "STATE OF", cx, 626, 380, 42, 22, "700", ink, 0.86);
+        drawCenteredText(ctx, "STATE OF", cx, 654, 380, 52, 22, "900", ink);
       }
 
       // ================================================================
@@ -2164,7 +2332,7 @@
           isBottom: false, maxFontSize: 66, minFontSize: 32, maxSpanDeg: 108,
           trackingRatio: 0.055, fontWeight: "700", condenseX: 0.76
         });
-        drawArcText(ctx, "REGISTERED PROFESSIONAL ENGINEER", cx, cy, 388, {
+        drawArcText(ctx, state.discipline === "STRUCTURAL" ? "REGISTERED STRUCTURAL ENGINEER" : "REGISTERED PROFESSIONAL ENGINEER", cx, cy, 388, {
           isBottom: true, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 158,
           trackingRatio: 0.04, fontWeight: "700", condenseX: 0.72
         });
@@ -2178,13 +2346,14 @@
         });
 
         // Faceted North Star + "49TH" in upper compartment
-        drawFacetedStar(ctx, cx - 56, 316, 98, 36, ink, transparentBg);
-        drawCenteredText(ctx, "49TH", cx + 106, 332, 160, 56, 26, "700", ink, 0.84);
+        drawFacetedStar(ctx, cx + 100, 314, 86, 33, ink, transparentBg);
+        drawCenteredText(ctx, "49TH", cx - 120, 348, 160, 56, 26, "700", ink, 0.84);
 
         // Open middle band is intentionally left blank for signature/date per 12 AAC 36.185(d)
         // Name + No. [branch-number] in lower compartment
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 626, 480, 52, 24, "700", ink, 0.84);
-        const num = fmt(state.licenseNumber) || "CE-84219";
+        const branch = ALASKA_BRANCHES[state.discipline] || "XX";
+        const num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "00000");
         drawCenteredText(ctx, `No. ${num}`, cx, 704, 380, 48, 24, "700", ink, 0.86);
       }
 
@@ -2192,7 +2361,13 @@
       // 7. ARKANSAS (Official 17 CAR § 285-602)
       // ================================================================
       function drawArkansasSeal(ctx, cx, cy, ink) {
-        drawRopeBorder(ctx, cx, cy, 456, 64, ink);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4.2;
+        for (const radius of [464, 442]) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         drawDottedCircle(ctx, cx, cy, 318, 72, 6.2, ink);
 
         ctx.fillStyle = ink;
@@ -2256,10 +2431,10 @@
         ctx.stroke();
         ctx.lineWidth = 4.5;
         ctx.beginPath();
-        ctx.arc(cx, cy, 344, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 465 * 0.75, 0, Math.PI * 2);
         ctx.stroke();
 
-        const disc = fmt(state.discipline) || "CIVIL";
+        const disc = fmt(state.discipline) || "DISCIPLINE";
         const discTitle = disc.charAt(0).toUpperCase() + disc.slice(1).toLowerCase();
         drawArcText(ctx, `Registered Professional Engineer (${discTitle})`, cx, cy, 395, {
           isBottom: false, maxFontSize: 42, minFontSize: 22, maxSpanDeg: 172,
@@ -2362,7 +2537,7 @@
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
 
-        drawFormalCrest(ctx, cx, 470, "wa_medallion", ink);
+        drawEmblem(ctx, cx, 460, ink);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, num, cx, 616, 360, 56, 26, "700", ink, 0.88);
@@ -2398,7 +2573,7 @@
         drawStarPath(ctx, cx + 376, cy, 20, 8);
         ctx.fill();
 
-        drawFormalCrest(ctx, cx, 360, "pelican_la", ink);
+        drawEmblem(ctx, cx, 350, ink);
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 496, 600, 62, 26, "700", ink, 0.84);
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, `License No. ${num}`, cx, 586, 520, 48, 24, "700", ink, 0.86);
@@ -2416,11 +2591,11 @@
         ctx.stroke();
         ctx.lineWidth = 4.5;
         ctx.beginPath();
-        ctx.arc(cx, cy, 307, 0, Math.PI * 2); // 1.0 / 1.5 = 0.6667
+        ctx.arc(cx, cy, 463.5 * 2 / 3, 0, Math.PI * 2); // 1.0 / 1.5 = 0.6667
         ctx.stroke();
         ctx.lineWidth = 4.5;
         ctx.beginPath();
-        ctx.arc(cx, cy, 153, 0, Math.PI * 2); // 0.5 / 1.5 = 0.3333
+        ctx.arc(cx, cy, 463.5 / 3, 0, Math.PI * 2); // 0.5 / 1.5 = 0.3333
         ctx.stroke();
 
         drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 384, {
@@ -2445,7 +2620,7 @@
         drawHatchedRopeRing(ctx, cx, cy, 464, 428, 72, ink);
         drawHollowBeadedCircle(ctx, cx, cy, 310, 82, 8.8, ink);
 
-        const disc = fmt(state.discipline) || "CIVIL";
+        const disc = fmt(state.discipline) || "DISCIPLINE";
         ctx.fillStyle = ink;
         drawArcText(ctx, `PROFESSIONAL ${disc} ENGINEER`, cx, cy, 370, {
           isBottom: false, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 178,
@@ -2523,7 +2698,7 @@
         ctx.restore();
 
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 178, 780, 68, 28, "700", ink, 0.86);
-        drawFormalCrest(ctx, cx, 412, "anchor_ri", ink);
+        drawAnchor(ctx, cx, 412, ink);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, "No.", 242, 412, 180, 56, 26, "700", ink, 0.88);
@@ -2533,7 +2708,7 @@
         drawCenteredText(ctx, "REGISTERED", cx, 648, 740, 52, 24, "700", ink, 0.88);
         drawCenteredText(ctx, "PROFESSIONAL ENGINEER", cx, 726, 780, 54, 24, "700", ink, 0.82);
 
-        const disc = fmt(state.discipline);
+        const disc = usesDiscipline() ? fmt(state.discipline) : "";
         if (disc) {
           drawCenteredText(ctx, disc, cx, 816, 740, 44, 22, "700", ink, 0.86);
         }
@@ -2543,6 +2718,13 @@
       // 16. MINNESOTA (Official Minn. R. 1800.4200 Rectangular Certification Block)
       // ================================================================
       function drawMinnesotaSeal(ctx, width, height, ink) {
+        function fitLine(text, x, baseline, maxWidth) {
+          ctx.save();
+          ctx.translate(x, baseline);
+          ctx.scale(Math.min(1, maxWidth / (ctx.measureText(text).width || 1)), 1);
+          ctx.fillText(text, 0, 0);
+          ctx.restore();
+        }
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
@@ -2564,7 +2746,7 @@
         ];
         let y = pad + 68;
         paraLines.forEach((line) => {
-          ctx.fillText(line, innerX, y);
+          fitLine(line, innerX, y, innerW);
           y += 40;
         });
 
@@ -2581,7 +2763,7 @@
         // Typed/Printed Name
         y += 88;
         ctx.font = `700 36px ${FONT_SANS}`;
-        ctx.fillText(fmt(state.name) || "ENGINEER NAME", innerX, y - 8);
+        fitLine(fmt(state.name) || "ENGINEER NAME", innerX, y - 8, innerW);
         ctx.beginPath();
         ctx.moveTo(innerX, y);
         ctx.lineTo(innerX + innerW, y);
@@ -2601,7 +2783,7 @@
 
         ctx.font = `700 36px ${FONT_SANS}`;
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
-        ctx.fillText(num, splitX + 6, y - 8);
+        fitLine(num, splitX + 6, y - 8, innerX + innerW - splitX - 6);
         ctx.font = `600 24px ${FONT_SANS}`;
         ctx.fillText("Date", innerX, y + 28);
         ctx.fillText("License Number", splitX, y + 28);
@@ -2612,9 +2794,7 @@
       // 17. PARAMETRIC STATE-BOARD ENGINE (All other 35 states + DC)
       // ================================================================
       function drawStandardBoardSeal(ctx, cx, cy, ink, spec) {
-        const R_out = 460;
-        const innerRatio = spec.innerRatio || 0.65;
-        const R_in = Math.round(R_out * innerRatio);
+        const R_in = innerRadius(spec);
 
         // Outer border
         let bandOuterR = 434;
@@ -2743,8 +2923,8 @@
         }
 
         // Center content (with optional formal crest emblem)
-        if (spec.emblem) {
-          drawFormalCrest(ctx, cx, cy - 12, spec.emblem, ink);
+        if (EMBLEMS[state.stateCode]) {
+          drawEmblem(ctx, cx, cy - 44, ink);
           const numLine = (spec.centerLines || []).map((l) => resolveTemplate(l, spec)).filter(Boolean)[0] || "";
           if (numLine) {
             const numY = spec.innerBottom ? cy + 88 : cy + 114;
@@ -2852,7 +3032,7 @@
         const sigExtra = state.showSigLine ? 180 : 0;
         const logicalW = 1000 * (1 + rulerMargin * 2);
         const logicalH = (1000 + sigExtra) * (1 + rulerMargin * 2);
-        const scale = Math.min(width / logicalW, height / logicalH);
+        const scale = showRuler ? Math.min(width / logicalW, height / logicalH) : width / logicalW;
 
         ctx.save();
         ctx.translate((width - 1000 * scale) / 2, (height - (1000 + sigExtra) * scale) / 2);
@@ -2864,6 +3044,12 @@
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
+        // Fit the visible outside edge, not the original padded design box.
+        ctx.save();
+        ctx.translate(cx, cy);
+        const fit = 500 / rimRadius(spec);
+        ctx.scale(fit, fit);
+        ctx.translate(-cx, -cy);
         switch (spec.layout) {
           case "nevada":       drawNevadaSeal(ctx, cx, cy, ink); break;
           case "texas":        drawTexasSeal(ctx, cx, cy, ink, transparentBg); break;
@@ -2882,6 +3068,8 @@
           case "rhode_island": drawRhodeIslandSeal(ctx, cx, cy, ink); break;
           default:             drawStandardBoardSeal(ctx, cx, cy, ink, spec); break;
         }
+
+        ctx.restore();
 
         // Optional Signature & Date Line Below Seal
         if (state.showSigLine) {
@@ -2902,7 +3090,7 @@
         }
 
         // Optional Rubber Ink Micro-Texture
-        if (state.finish === "ink") {
+        if (state.finish === "ink" && !options.vector) {
           const rand = mulberry32(42197);
           ctx.save();
           if (transparentBg) {
@@ -2929,7 +3117,7 @@
           ctx.strokeStyle = dimColor;
           ctx.fillStyle = dimColor;
           ctx.lineWidth = 2.2;
-          const topY = -44, leftX = 24, rightX = 976;
+          const topY = -44, leftX = 0, rightX = 1000;
           ctx.beginPath();
           ctx.moveTo(leftX, 24); ctx.lineTo(leftX, topY - 12);
           ctx.moveTo(rightX, 24); ctx.lineTo(rightX, topY - 12);
@@ -2944,7 +3132,7 @@
           ctx.closePath(); ctx.fill();
 
           const mm = (Math.round(state.diameter * 25.4 * 10) / 10).toFixed(1);
-          const label = `Ø ${state.diameter}" (${mm} mm)`;
+          const label = `${spec.layout === "rhode_island" ? "Width" : spec.layout === "oregon" ? "Height" : "Ø"} ${state.diameter}" (${mm} mm)`;
           ctx.font = `600 28px ${FONT_MONO}`;
           const tw = ctx.measureText(label).width;
           ctx.fillStyle = "#FFFFFF";
@@ -2959,46 +3147,55 @@
         ctx.restore();
       }
 
-      // Generate SVG wrapper (true vector for all states; high-res embedded transparent PNG inside physical-inch SVG guarantees 100% visual parity across all 51 state board designs)
       function generateSvgString() {
-        const exp = getExportDimensions();
-        const offscreen = document.createElement("canvas");
-        const svgW = exp.width;
-        const svgH = exp.height;
-        drawStampToCanvas(offscreen, {
-          width: svgW,
-          height: svgH,
-          transparentBg: true,
-          showRuler: false
+        const { inchesW, inchesH, logicalHeight } = getExportDimensions();
+        const metrics = document.createElement("canvas").getContext("2d");
+        const ctx = new SealExport.SvgContext(metrics);
+        drawStampToCanvas({getContext: () => ctx}, {
+          width: 1000, height: logicalHeight, transparentBg: true, vector: true
         });
-        const dataUrl = offscreen.toDataURL("image/png");
-        const inW = (svgW / state.dpi).toFixed(3);
-        const inH = (svgH / state.dpi).toFixed(3);
-        return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${inW}in" height="${inH}in" viewBox="0 0 ${svgW} ${svgH}">
-  <image width="${svgW}" height="${svgH}" href="${dataUrl}" />
-</svg>`;
+        return ctx.serialize(inchesW, inchesH, logicalHeight);
       }
-
-      
 
       function renderPreview() {
         const spec = getSpec();
         const isRect = spec.layout === "minnesota";
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const baseW = isRect ? 380 : 340;
-        const aspect = isRect ? 0.56 : state.showSigLine ? 1.18 : 1.0;
+        const aspect = getExportDimensions().logicalHeight / 1000;
 
         el.paperStage.classList.toggle("is-rect", isRect);
 
         drawStampToCanvas(el.previewCanvas, {
           width: Math.round(baseW * dpr),
-          height: Math.round(baseW * aspect * dpr),
+          height: Math.ceil(Math.round(baseW * dpr) * aspect),
           transparentBg: false,
           showRuler: state.showDimensions && !isRect
         });
 
         const exp = getExportDimensions();
+        const issue = exportIssue();
+        for (const btn of [el.downloadPngBtn, el.downloadJpgBtn, el.downloadSvgBtn, el.downloadPdfBtn, el.copyPngBtn]) {
+          btn.disabled = Boolean(issue);
+        }
+        el.exportStatus.dataset.draft = String(Boolean(issue));
+        const branch = usesDiscipline() ? fmt(state.discipline) : "";
+        const location = spec.usesCity ? fmt(state.city) + ", " + state.region.toUpperCase() : "";
+        const number = ["CT", "WI", "TX", "HI", "NV", "FL", "RI", "AK"].includes(state.stateCode)
+          ? licenseDigits() : fmt(state.licenseNumber);
+        el.exportStatus.textContent = issue || "Review " + [state.stateCode, fmt(state.name), branch, number, location].filter(Boolean).join(" · ");
+        if (issue) {
+          const canvas = el.previewCanvas;
+          const ctx = canvas.getContext("2d");
+          ctx.save();
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(-0.38);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(153,27,27,0.52)";
+          ctx.font = "700 " + canvas.width * 0.16 + "px " + FONT_SANS;
+          ctx.fillText("SAMPLE", 0, canvas.width * 0.05);
+          ctx.restore();
+        }
         el.specReadout.textContent = `${exp.label} @ ${state.dpi} DPI · ${exp.width} × ${exp.height} px`;
         el.previewMeta.textContent = isRect
           ? `${spec.name} (${state.stateCode}) · 3.0" × 1.68" block`
@@ -3025,27 +3222,23 @@
       }
 
       function exportRaster(mimeType, ext, transparentBg) {
-        const { width, height } = getExportDimensions();
+        if (!canExport()) return;
+        const dimensions = getExportDimensions();
+        const {width, height} = dimensions;
+        const dpi = state.dpi;
+        const filename = buildFilename(ext);
         const offscreen = document.createElement("canvas");
-        drawStampToCanvas(offscreen, {
-          width,
-          height,
-          transparentBg,
-          showRuler: false
-        });
-        offscreen.toBlob(
-          (blob) => {
-            if (!blob) {
-              showToast("Export failed. Please try again.");
-              return;
-            }
-            const filename = buildFilename(ext);
-            triggerDownload(blob, filename);
-            showToast(`Downloaded ${filename} (${width}×${height} px)`);
-          },
-          mimeType,
-          mimeType === "image/jpeg" ? 0.96 : undefined
-        );
+        drawStampToCanvas(offscreen, {width, height, transparentBg});
+        offscreen.toBlob(async blob => {
+          try {
+            if (!blob || blob.type !== mimeType) throw new Error("Encoding failed");
+            const file = ext === "pdf" ? SealExport.pdf(blob, dimensions) : await SealExport.withDensity(blob, dpi);
+            triggerDownload(file, filename);
+            showToast("Downloaded " + filename);
+          } catch {
+            showToast("Export failed. Please try a lower resolution.");
+          }
+        }, mimeType, mimeType === "image/jpeg" ? 0.98 : undefined);
       }
 
       function syncColorSwatches() {
@@ -3071,38 +3264,40 @@
         hideToast();
         state.stateCode = code;
         const spec = getSpec();
-
-        state.diameter = parseFloat(spec.dia);
-        el.diameterSelect.value = spec.dia;
-
-        el.disciplineWrap.classList.toggle("hidden", !spec.usesDiscipline);
-        if (spec.usesDiscipline) {
-          el.disciplineHint.textContent = spec.disciplineOptional ? "(optional)" : "(required by board)";
-          if (!state.discipline && spec.defaultDiscipline) {
-            state.discipline = spec.defaultDiscipline;
-          }
-          populateDisciplineOptions(Boolean(spec.disciplineOptional));
+        // Retain the engineer's name and display preferences, never another
+        // jurisdiction's license, dates, discipline, location or artwork.
+        for (const key of ["licenseNumber", "discipline", "city", "region", "registration", "expDate"]) state[key] = "";
+        for (const key of ["licenseNumber", "disciplineCustom", "cityInput", "region", "registration", "expDate", "emblemInput"]) el[key].value = "";
+        state.emblem = null;
+        el.emblemWrap.classList.toggle("hidden", !EMBLEMS[code]);
+        el.emblemLabel.textContent = EMBLEMS[code] || "";
+        state.diameter = Number(spec.dia);
+        el.diameterSelect.innerHTML = "";
+        const block = code === "MN";
+        for (const size of sizes(code)) {
+          const medium = code === "OH" ? (size === 1.625 ? " embosser" : " stamp") : "";
+          addOption(el.diameterSelect, size, block ? "3 × 1.68 in certification" :
+            size + " in (" + formatMm(size) + " mm)" + medium);
         }
-
+        el.diameterSelect.value = String(state.diameter);
+        el.diameterSelect.disabled = sizes(code).length === 1;
+        el.showSigLine.disabled = el.showDimensions.disabled = block;
+        el.disciplineWrap.classList.toggle("hidden", !usesDiscipline());
+        const optional = spec.disciplineOptional && code !== "RI";
+        el.disciplineHint.textContent = code === "DC" ? "(if licensed by discipline)" : optional ? "(optional)" : "(required)";
+        populateDisciplineOptions(optional);
         el.cityWrap.classList.toggle("hidden", !spec.usesCity);
+        el.regionWrap.classList.toggle("hidden", !spec.usesCity);
+        el.registrationWrap.classList.toggle("hidden", code !== "OR");
         el.expWrap.classList.toggle("hidden", !spec.usesExp);
-        if (spec.usesExp) {
-          el.expLabel.innerHTML = spec.expLabel
-            ? `${spec.expLabel} <span class="hint">(optional)</span>`
-            : `Expiration Date <span class="hint">(leave blank for fill-in line)</span>`;
-        }
-
-        el.boardBadge.textContent = `${code} · ${spec.rule}`;
+        el.boardBadge.textContent = code + " · " + spec.rule;
         el.stateNote.textContent = spec.note;
-
-        const linkInfo = BOARD_LINKS[code] || {
-          label: `${spec.name} Licensing Board Directory (NCEES)`,
-          url: "https://ncees.org/licensing-boards/"
-        };
-        el.boardSourceLink.href = linkInfo.url;
-        el.boardSourceLink.innerHTML = `${linkInfo.label} &#8599;`;
-        el.verifiedDate.textContent = `Last verified: ${LAST_VERIFIED}`;
-
+        const link = BOARD_LINKS[code];
+        el.boardSourceLink.href = link.url;
+        el.boardSourceLink.textContent = link.label + " ↗";
+        el.artLink.classList.toggle("hidden", !link.art);
+        el.artLink.href = link.art || link.url;
+        el.reviewScope.textContent = link.scope + " · " + link.reviewed;
         renderPreview();
       }
 
@@ -3125,6 +3320,13 @@
       el.licenseNumber.addEventListener("input", (e) => {
         hideToast();
         state.licenseNumber = e.target.value;
+        if (state.stateCode === "RI") {
+          el.disciplineWrap.classList.toggle("hidden", !usesDiscipline());
+          if (!usesDiscipline()) {
+            state.discipline = el.disciplineCustom.value = "";
+            populateDisciplineOptions(false);
+          }
+        }
         renderPreview();
       });
 
@@ -3151,6 +3353,31 @@
         hideToast();
         state.city = e.target.value;
         renderPreview();
+      });
+
+      el.region.addEventListener("input", e => {
+        state.region = e.target.value;
+        renderPreview();
+      });
+
+      el.registration.addEventListener("input", e => {
+        state.registration = e.target.value;
+        renderPreview();
+      });
+
+      el.emblemInput.addEventListener("change", async () => {
+        const file = el.emblemInput.files[0];
+        state.emblem = null;
+        renderPreview();
+        if (!file) return;
+        try {
+          const emblem = await readEmblem(file);
+          if (el.emblemInput.files[0] !== file) return;
+          state.emblem = emblem;
+          renderPreview();
+        } catch {
+          if (el.emblemInput.files[0] === file) showToast("Choose a nonblank PNG under 5 MB.");
+        }
       });
 
       el.expDate.addEventListener("input", (e) => {
@@ -3214,10 +3441,12 @@
         el.advancedChevron.textContent = expanded ? "Show" : "Hide";
       });
 
+      el.downloadPdfBtn.addEventListener("click", () => exportRaster("image/jpeg", "pdf", false));
       el.downloadJpgBtn.addEventListener("click", () => exportRaster("image/jpeg", "jpg", false));
       el.downloadPngBtn.addEventListener("click", () => exportRaster("image/png", "png", true));
 
       el.downloadSvgBtn.addEventListener("click", () => {
+        if (!canExport()) return;
         const svg = generateSvgString();
         const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
         const filename = buildFilename("svg");
@@ -3226,30 +3455,28 @@
       });
 
       el.copyPngBtn.addEventListener("click", () => {
+        if (!canExport()) return;
+        const dpi = state.dpi;
         const { width, height } = getExportDimensions();
         const offscreen = document.createElement("canvas");
         drawStampToCanvas(offscreen, { width, height, transparentBg: true, showRuler: false });
         offscreen.toBlob(async (blob) => {
           try {
             if (navigator.clipboard && window.ClipboardItem) {
-              await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": await SealExport.withDensity(blob, dpi) })]);
               showToast("Copied transparent PNG to clipboard");
             } else {
               showToast("Clipboard copy not supported in this browser");
             }
           } catch {
-            showToast("Unable to copy to clipboard — use Download instead");
+            showToast("Unable to copy. Download the PNG instead.");
           }
         }, "image/png");
       });
 
       el.resetBtn.addEventListener("click", () => {
-        state.name = "JANE A. DOE";
+        state.name = "";
         state.autoUppercase = true;
-        state.licenseNumber = "84219";
-        state.discipline = "CIVIL";
-        state.city = "MILWAUKEE";
-        state.expDate = "";
         state.color = "#111111";
         state.finish = "digital";
         state.showSigLine = false;
@@ -3258,9 +3485,6 @@
 
         el.engineerName.value = state.name;
         el.autoUppercase.checked = true;
-        el.licenseNumber.value = state.licenseNumber;
-        el.cityInput.value = state.city;
-        el.expDate.value = "";
         el.showSigLine.checked = false;
         el.showDimensions.checked = false;
         el.dpiSelect.value = "600";
@@ -3268,7 +3492,7 @@
         syncColorSwatches();
         syncFinishButtons();
         applyState(state.stateCode);
-        showToast("Reset sample fields");
+        showToast("Cleared license details");
       });
 
       syncColorSwatches();

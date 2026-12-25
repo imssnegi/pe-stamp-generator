@@ -1,59 +1,32 @@
 # PE Stamp Generator
 
-A lightweight, client-side web application that generates print-ready **JPEG**, transparent **PNG**, and **SVG** Professional Engineer (PE) seals formatted to match U.S. state licensing board specifications across all 50 states and the District of Columbia.
+[Stamper](https://stamper.cloud.run) creates professional engineer seal artwork in a browser. It includes templates for the 50 states and Washington, D.C. Rendering and downloads stay on the device. The server only serves static files.
 
-- **Live App:** https://stamper.cloud.run
-- **Privacy:** 100% browser-local rendering — no names, license numbers, or generated stamp images are uploaded, logged, or stored on any server.
+## Before using an export
 
-## Features
+1. Select the licensing board. The form keeps your name and display preferences when you change boards and clears the previous license details and emblem.
+2. Enter the name, number and other information shown on the license. Incomplete previews carry a sample watermark. Check the summary and the drawing against the linked reference.
+3. For Connecticut, Louisiana, Maryland, New York, Tennessee and Washington, supply the authorized center emblem. Choose a tightly cropped black-on-white or transparent PNG under 5 MB. The browser converts the image to a single ink color at up to 512 pixels per side. Inspect fine detail, placement and legibility. The tool cannot authenticate uploaded artwork.
+4. Check the outside dimension after placing the file in its final drawing or PDF. Print at actual size and measure again. A preset can be a customary size or one option within a range.
+5. Follow the board's requirements for responsible charge, signing, dating, expiration, certification statements and digital authentication. Only the named licensee may use their seal. The tool cannot verify licenses, sign documents or certify compliance.
 
-- **51 Jurisdictions (All 50 U.S. States + D.C.):** Automatically applies each state licensing board's recommended seal geometry, outer border (twisted rope, hatched rope, milled/serrated rim, gear-tooth, double circle, diamond chain, split arch, square, or rectangular certification block), inner ring, wording, and default diameter.
-- **Contextual Board Fields:** Only shows fields used by the selected state's seal (e.g., Engineering Discipline, Expiration Date fill-in line for Nevada, Date of Registration for Oregon, or City for Wisconsin).
-- **High-Resolution Export:** Exports white-background JPEG (`.jpg`), transparent PNG (`.png`), and physical-size SVG (`.svg`) at `300`, `600`, or `1200 DPI`, plus clipboard copy.
-- **Mobile-Friendly Sticky Preview:** Compact pinned preview bar on narrow viewports with live updates as you edit.
-- **Board Rule Citations & Links:** Displays each jurisdiction's governing rule citation, official board reference link, and verification date.
+## Output formats
 
-## Project Structure
+| Format | Details |
+| --- | --- |
+| Transparent PNG | Default download. Includes print density. Clipboard and drawing applications may change that metadata. |
+| JPEG | White background with JFIF print density. |
+| SVG | Physical dimensions in inches, vector geometry and live text. Uses the crisp finish. Font substitution can change text spacing on other systems. |
+| PDF | One actual-size page with the rendered white-background JPEG at the chosen resolution. |
 
-```text
-.
-├── package.json        # Zero-dependency Node.js (>=22) entrypoint
-├── server.js           # Static HTTP server listening on $PORT (default 8080) with /healthz
-├── public/
-│   └── index.html      # Self-contained UI, CSS, 51-state STATE_SPECS, and Canvas/SVG renderers
-├── .gitignore
-└── .gcloudignore
-```
+Raster options are 300, 600 and 1200 DPI. The renderer rounds fractional pixel counts up. SVG and PDF sizes use the inch values directly. The optional signature line extends the page below the seal. The ruler appears only in the preview. Oregon uses the longest vertical span of the open arches. Minnesota uses a separate rectangular certification block.
 
-## Local Development
+## Development
 
-Requires Node.js 22+ (no `npm install` needed—zero runtime dependencies):
+Use Node.js 22 or newer. Run `npm start` and open [localhost:8080](http://localhost:8080). The server uses the PORT environment variable and provides a health check at `/healthz`. No runtime packages are required.
 
-```bash
-npm start
-# Opens on http://localhost:8080
-```
+Run `npm install` for the development-only Canvas implementation, then `npm test`. The tests run the page script with a small DOM stub, render every jurisdiction using Canvas 2D and check dimensions, export content, state transitions and conditional fields. To inspect generated files, set SEAL_TEST_DIR to an existing scratch directory before running the tests. The six emblem tests use synthetic pixels solely to exercise placement. Tests do not establish board approval.
 
-## How to Update a State Seal (For Contributors & Bots)
+The state specifications, sources, form logic and drawing routines live in [public/index.html](public/index.html). When revising a layout, check the outside stroke extent in RIM, inner circle measurements, size presets, license fields, reference links and scope of the review. Keep the source review date specific to each jurisdiction. The SVG drawing adapter, print density encoders and single-page PDF writer live in [public/seal-export.js](public/seal-export.js).
 
-All state metadata and rendering logic live in `public/index.html`:
-
-1. **`STATE_SPECS` object:** Controls each state's `rule`, `dia` (default diameter in inches), `layout`, `outerBorder`, `innerRing`, `innerRatio`, `sideMark`, text slots (`outerTop`, `outerBottom`, `innerTop`, `innerBottom`, `centerLines`), optional fields (`usesDiscipline`, `usesExp`, `usesCity`), and `note`.
-2. **`BOARD_LINKS` object:** Maps state codes to their official board seal page or administrative code URL.
-3. **Custom State Renderers:** Distinctive board layouts have dedicated Canvas drawing functions (`drawTexasSeal`, `drawNevadaSeal`, `drawOregonSeal`, `drawFloridaSeal`, `drawPennsylvaniaSeal`, `drawAlaskaSeal`, `drawArkansasSeal`, `drawArizonaSeal`, `drawVirginiaSeal`, `drawWashingtonSeal`, `drawLouisianaSeal`, `drawNewMexicoSeal`, `drawNebraskaSeal`, `drawNewJerseySeal`, `drawRhodeIslandSeal`, `drawMinnesotaSeal`), while standard circular states use `drawStandardBoardSeal`.
-
-After editing `public/index.html`, verify JavaScript syntax before opening a pull request:
-
-```bash
-node -e '
-const fs = require("fs");
-const html = fs.readFileSync("public/index.html", "utf8");
-const m = html.match(/<script>([\s\S]*?)<\/script>/);
-new Function(m[1]);
-console.log("JS syntax valid!");
-'
-```
-
-## Compliance Notice
-
-This is an independent engineering utility not affiliated with NCEES or any state licensing board. Professional Engineer seals are regulated by state licensing boards and may only be used by the named, actively licensed engineer for work prepared under their responsible charge. Always confirm current artwork, size, and electronic signature rules with your state licensing board before sealing official documents.
+Before releasing, compare the preview and downloads in a browser, confirm the physical scale in the target drawing software and check a print at 100% against the latest board example. Check the full name, punctuation, leading zeros, discipline and all dates.
