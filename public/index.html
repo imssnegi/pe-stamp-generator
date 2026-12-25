@@ -841,13 +841,13 @@
     <!-- Export guidance and privacy -->
     <footer class="site-footer">
       <div>
-        Print the PDF at actual size (100%). Measure the rim again after inserting an image into a drawing. SVG uses crisp vector geometry and live text. Rubber ink applies to raster exports and PDF.
+        <strong>Privacy:</strong> Everything runs locally in your browser. No names, license numbers, or uploaded images are sent to a server, stored in cookies or local storage, or tracked with analytics.
       </div>
       <div>
-        Your data and artwork stay in this browser. This independent tool does not verify licenses or provide board approval.
+        <strong>Do boards allow generated seal images?</strong> Most boards permit computer-generated seal artwork that matches their prescribed design and size, but downloads contain <strong>artwork only</strong>—not a signature or digital authentication. Check the design, wording, and physical dimensions against your board’s current rules, and follow your board’s signing, dating, and electronic-seal rules.
       </div>
       <div>
-        Downloads contain artwork only. Follow your board’s rules for signing, dating and digital authentication. Pasting a seal image cannot sign a document.
+        Print the PDF at actual size (100%). Measure the rim again after inserting an image into a drawing. SVG uses crisp vector geometry and live text. Rubber ink applies to raster exports and PDF. This independent tool does not verify licenses or provide board approval.
       </div>
       <div class="footer-links">
         <a href="https://ncees.org/licensing-boards/" target="_blank" rel="noopener noreferrer">NCEES State Licensing Boards Directory &#8599;</a>
@@ -1463,6 +1463,27 @@
         return `${OR_MONTHS[m - 1]} ${d}, ${y}`;
       }
 
+      let measureCanvas = null;
+      let lastNameMeasureKey = "";
+      function nameMeasureKey() {
+        return [
+          state.stateCode, state.name, state.autoUppercase, state.diameter,
+          state.licenseNumber, state.discipline, state.city, state.region,
+          state.registration, state.orStructural, state.waStructural
+        ].join("\u001f");
+      }
+
+      function nameLegibilityIssue() {
+        const key = nameMeasureKey();
+        if (lastNameMeasureKey !== key) {
+          if (!measureCanvas) measureCanvas = document.createElement("canvas");
+          drawStampToCanvas(measureCanvas, { width: 1000, height: 1000, transparentBg: true });
+        }
+        const bad = nameFitReports.some((r) => (r.fontSize * r.horizontalScale) < 15 || r.horizontalScale < 0.58);
+        if (!bad) return "";
+        return "This name is too long to stay legible on this seal. Shorten it before exporting.";
+      }
+
       function exportIssue() {
         const code = state.stateCode;
         const number = licenseDigits();
@@ -1483,6 +1504,8 @@
         if (code === "WI" && (!state.city.trim() || state.city.includes(",") || !/^[a-z]{2}$/i.test(state.region.trim())))
           return "Enter the city and two-letter state in separate fields.";
         if (EMBLEMS[code] && !state.emblem) return "Add the authorized " + EMBLEMS[code] + " to export.";
+        const legibility = nameLegibilityIssue();
+        if (legibility) return legibility;
         return "";
       }
 
@@ -1953,8 +1976,36 @@
       }
 
       // Measure & draw curved text along circular arc with exact per-glyph kerning & optional horizontal condensation
+      const nameArcReports = [];
+      const nameFitReports = [];
+      // Only the seals whose end letters run tight against a ring. Names of 24 characters
+      // or fewer keep the original radius and span, so normal names are unchanged.
+      const LONG_NAME_INNER = new Set(["CT", "DC", "NJ", "NY", "VT"]);
+      const LONG_NAME_OUTER = new Set(["HI", "NM", "WA", "WV"]);
+      const LONG_NAME_WIDE_INNER = new Set(["CO", "CT", "DC", "MD", "NJ", "NY", "VT"]);
+      const LONG_NAME_WIDE_OUTER = new Set(["NM", "WA", "WV"]);
+      function longNameRadius(radius, kind, text) {
+        const n = String(text || "").trim();
+        if (n.length <= 24) return radius;
+        const code = state.stateCode;
+        if (kind === "inner" && LONG_NAME_INNER.has(code)) return radius - 16;
+        if (kind === "outer" && LONG_NAME_OUTER.has(code)) return radius + 7;
+        return radius;
+      }
+      function longNameSpan(maxSpanDeg, kind, text) {
+        const n = String(text || "").trim();
+        if (n.length <= 24) return maxSpanDeg;
+        const code = state.stateCode;
+        if (kind === "inner" && LONG_NAME_WIDE_INNER.has(code)) return Math.max(maxSpanDeg, 162);
+        if (kind === "outer" && LONG_NAME_WIDE_OUTER.has(code)) return Math.max(maxSpanDeg, 164);
+        return maxSpanDeg;
+      }
+
       function drawArcText(ctx, text, cx, cy, radius, options) {
         if (!text) return 0;
+        options = options || {};
+        if (options.nameArc) radius = longNameRadius(radius, options.nameArc, text);
+        const rawText = String(text);
         text = Array.from(text);
         const {
           isBottom = false,
@@ -1968,7 +2019,8 @@
         } = options;
 
         let horizontalScale = condenseX;
-        const maxSpanRad = (maxSpanDeg * Math.PI) / 180;
+        const effMaxSpanDeg = options.nameArc ? longNameSpan(maxSpanDeg, options.nameArc, rawText) : maxSpanDeg;
+        const maxSpanRad = (effMaxSpanDeg * Math.PI) / 180;
         let fontSize = maxFontSize;
         let widths = [];
         let track = 0;
@@ -2023,6 +2075,15 @@
             theta -= (w + track) / radius;
           }
         }
+        if (options.nameArc || options.nameFit) {
+          nameArcReports.push({
+            text: text.join(""),
+            fontSize,
+            horizontalScale,
+            radius
+          });
+          nameFitReports.push({ text: text.join(""), fontSize, horizontalScale });
+        }
         return totalAngle;
       }
 
@@ -2062,7 +2123,7 @@
         return size;
       }
 
-      function drawCenteredText(ctx, text, x, y, maxW, maxFs, minFs, weight, ink, condenseX = 1.0, fontStack = FONT_SANS) {
+      function drawCenteredText(ctx, text, x, y, maxW, maxFs, minFs, weight, ink, condenseX = 1.0, fontStack = FONT_SANS, nameFit = false) {
         const fs = fitFontSize(ctx, text, maxW, maxFs, minFs, weight, fontStack, condenseX);
         ctx.save();
         ctx.translate(x, y + fs * 0.35);
@@ -2074,6 +2135,7 @@
         ctx.textBaseline = "alphabetic";
         ctx.fillText(text, 0, 0);
         ctx.restore();
+        if (nameFit) nameFitReports.push({ text: String(text), fontSize: fs, horizontalScale: fit });
         return fs;
       }
 
@@ -2117,10 +2179,10 @@
         const rawName = fmt(state.name) || "ENGINEER NAME";
         const nameLines = rawName.includes(" ") ? splitIntoTwoLines(rawName) : [rawName];
         if (nameLines.length === 2) {
-          drawCenteredText(ctx, nameLines[0], cx, 334, 400, 67, 26, "700", ink, 0.86);
-          drawCenteredText(ctx, nameLines[1], cx, 410, 470, 67, 26, "700", ink, 0.86);
+          drawCenteredText(ctx, nameLines[0], cx, 334, 400, 67, 26, "700", ink, 0.86, FONT_SANS, true);
+          drawCenteredText(ctx, nameLines[1], cx, 410, 470, 67, 26, "700", ink, 0.86, FONT_SANS, true);
         } else {
-          drawCenteredText(ctx, nameLines[0], cx, 386, 460, 66, 26, "700", ink, 0.86);
+          drawCenteredText(ctx, nameLines[0], cx, 386, 460, 66, 26, "700", ink, 0.86, FONT_SANS, true);
         }
 
         // Center Field — Middle/Lower: "Exp:" + horizontal underline (and optional typed date above line)
@@ -2235,7 +2297,7 @@
         });
 
         const rawName = fmt(state.name) || "ENGINEER NAME";
-        drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "500", ink, 0.84);
+        drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "500", ink, 0.84, FONT_SANS, true);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, num, cx, 656, 420, 78, 28, "700", ink, 0.84);
@@ -2322,6 +2384,7 @@
         // Lower outer arch: REGISTRANT NAME
         const rawName = fmt(state.name) || "REGISTRANT NAME";
         drawArcText(ctx, rawName, cx, cy, bandR, {
+          nameFit: true,
           isBottom: true, maxFontSize: 64, minFontSize: 26, maxSpanDeg: 152,
           trackingRatio: 0.05, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.96
         });
@@ -2351,6 +2414,7 @@
         const rawName = fmt(state.name) || "ENGINEER NAME";
         ctx.fillStyle = ink;
         drawArcText(ctx, rawName, cx, cy, 380, {
+          nameFit: true,
           isBottom: false, maxFontSize: 76, minFontSize: 26, maxSpanDeg: 132,
           trackingRatio: 0.06, fontWeight: "900", condenseX: 1
         });
@@ -2456,7 +2520,7 @@
 
         drawCenteredText(ctx, "REGISTERED", cx, 290, 266, 36, 20, "700", ink, 0.80);
         drawCenteredText(ctx, "PROFESSIONAL", cx, 382, 376, 46, 22, "700", ink, 0.80);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 740, 62, 24, "700", ink, 0.86);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 740, 62, 24, "700", ink, 0.86, FONT_SANS, true);
         drawCenteredText(ctx, "ENGINEER", cx, 618, 292, 42, 22, "700", ink, 0.82);
         const paNum = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, `NO. ${paNum}`, cx, 694, 246, 42, 20, "700", ink, 0.84);
@@ -2518,7 +2582,7 @@
 
         // Open middle band is intentionally left blank for signature/date per 12 AAC 36.185(d)
         // Name + No. [branch-number] in lower compartment
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 626, 480, 52, 24, "700", ink, 0.84);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 626, 480, 52, 24, "700", ink, 0.84, FONT_SANS, true);
         const branch = ALASKA_BRANCHES[state.discipline] || "XX";
         const num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "00000");
         drawCenteredText(ctx, `No. ${num}`, cx, 704, 380, 48, 24, "700", ink, 0.86);
@@ -2543,6 +2607,7 @@
           trackingRatio: 0.07, fontWeight: "700", condenseX: 0.84
         });
         drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 386, {
+          nameFit: true,
           isBottom: true, maxFontSize: 56, minFontSize: 24, maxSpanDeg: 146,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
         });
@@ -2618,7 +2683,7 @@
         });
 
         drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "00000", cx, 356, 420, 56, 26, "700", ink, 0.88);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 468, 560, 58, 24, "700", ink, 0.84);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 468, 560, 58, 24, "700", ink, 0.84, FONT_SANS, true);
 
         // Dotted signature curve across lower portion per Appendix A
         ctx.save();
@@ -2674,9 +2739,17 @@
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
 
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 466, 620, 62, 26, "700", ink, 0.86);
+        const vaName = fmt(state.name) || "ENGINEER NAME";
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "000000";
-        drawCenteredText(ctx, `Lic. No. ${num}`, cx, 554, 520, 54, 24, "700", ink, 0.88);
+        if (vaName.length > 20 && vaName.includes(" ")) {
+          const parts = splitIntoTwoLines(vaName);
+          drawCenteredText(ctx, parts[0], cx, 430, 620, 56, 26, "700", ink, 0.86, FONT_SANS, true);
+          drawCenteredText(ctx, parts[1], cx, 492, 620, 56, 26, "700", ink, 0.86, FONT_SANS, true);
+          drawCenteredText(ctx, `Lic. No. ${num}`, cx, 574, 520, 54, 24, "700", ink, 0.88);
+        } else {
+          drawCenteredText(ctx, vaName, cx, 466, 620, 62, 26, "700", ink, 0.86, FONT_SANS, true);
+          drawCenteredText(ctx, `Lic. No. ${num}`, cx, 554, 520, 54, 24, "700", ink, 0.88);
+        }
       }
 
       // ================================================================
@@ -2705,6 +2778,7 @@
 
         // Outer annular band: Licensee Name (top) & PROFESSIONAL ENGINEER (bottom) in Roman serif
         drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 378, {
+          nameArc: "outer",
           isBottom: false, maxFontSize: 64, minFontSize: 26, maxSpanDeg: 148,
           trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "600", condenseX: 0.95
         });
@@ -2769,7 +2843,7 @@
         });
 
         drawEmblem(ctx, cx, 326, ink, 224, 190);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG, true);
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, `License No. ${num}`, cx, 570, 540, 50, 24, "400", ink, 0.90, FONT_SANS_REG);
         ctx.restore();
@@ -2795,6 +2869,7 @@
         ctx.stroke();
 
         drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 384, {
+          nameArc: "outer",
           isBottom: false, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 148,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
         });
@@ -2835,10 +2910,10 @@
         const rawName = fmt(state.name) || "ENGINEER NAME";
         const lines = rawName.includes(" ") ? splitIntoTwoLines(rawName) : [rawName];
         if (lines.length === 2) {
-          drawCenteredText(ctx, lines[0], cx, 434, 480, 56, 24, "700", ink, 0.84);
-          drawCenteredText(ctx, lines[1], cx, 496, 520, 56, 24, "700", ink, 0.84);
+          drawCenteredText(ctx, lines[0], cx, 434, 480, 56, 24, "700", ink, 0.84, FONT_SANS, true);
+          drawCenteredText(ctx, lines[1], cx, 496, 520, 56, 24, "700", ink, 0.84, FONT_SANS, true);
         } else {
-          drawCenteredText(ctx, lines[0], cx, 468, 520, 60, 24, "700", ink, 0.84);
+          drawCenteredText(ctx, lines[0], cx, 468, 520, 60, 24, "700", ink, 0.84, FONT_SANS, true);
         }
         const bare = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
         drawCenteredText(ctx, `E-${bare}`, cx, 578, 420, 54, 24, "700", ink, 0.88);
@@ -2861,6 +2936,7 @@
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
         drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 260, {
+          nameArc: "inner",
           isBottom: false, maxFontSize: 46, minFontSize: 22, maxSpanDeg: 136,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
         });
@@ -2893,7 +2969,7 @@
         ctx.strokeRect(72, 72, 856, 856);
         ctx.restore();
 
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 178, 780, 68, 28, "700", ink, 0.86);
+        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 178, 780, 68, 28, "700", ink, 0.86, FONT_SANS, true);
         drawAnchor(ctx, cx, 412, ink);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
@@ -2958,8 +3034,11 @@
 
         // Typed/Printed Name
         y += 88;
+        const mnName = fmt(state.name) || "ENGINEER NAME";
         ctx.font = `700 36px ${FONT_SANS}`;
-        fitLine(fmt(state.name) || "ENGINEER NAME", innerX, y - 8, innerW);
+        const mnScale = Math.min(1, innerW / (ctx.measureText(mnName).width || 1));
+        nameFitReports.push({ text: mnName, fontSize: 36, horizontalScale: mnScale });
+        fitLine(mnName, innerX, y - 8, innerW);
         ctx.beginPath();
         ctx.moveTo(innerX, y);
         ctx.lineTo(innerX + innerW, y);
@@ -3069,10 +3148,12 @@
 
         ctx.fillStyle = ink;
         const topSpan = drawArcText(ctx, topText, cx, cy, textR, {
+          nameArc: spec.outerTop === "{NAME}" ? "outer" : undefined,
           isBottom: false, maxFontSize: 52, minFontSize: 22, maxSpanDeg: 150,
           trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.80
         });
         const bottomSpan = drawArcText(ctx, bottomText, cx, cy, textR, {
+          nameArc: spec.outerBottom === "{NAME}" ? "outer" : undefined,
           isBottom: true, maxFontSize: 52, minFontSize: 22, maxSpanDeg: spec.sideMark === "star_high" ? 174 : 146,
           trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.82
         });
@@ -3123,6 +3204,7 @@
         if (spec.innerTop) {
           const itText = resolveTemplate(spec.innerTop, spec);
           drawArcText(ctx, itText, cx, cy, innerArcR, {
+            nameArc: spec.innerTop === "{NAME}" ? "inner" : undefined,
             isBottom: false, maxFontSize: 40, minFontSize: 20, maxSpanDeg: 132,
             trackingRatio: 0.06, fontStack, fontWeight: arcWeight, condenseX: spec.fontStack === "serif" ? 0.92 : 0.84
           });
@@ -3151,23 +3233,27 @@
           return;
         }
 
-        const resolvedLines = (spec.centerLines || [])
-          .map((l) => (l === "—" || l === "DATE_LINE" ? l : resolveTemplate(l, spec)))
-          .filter(Boolean);
+        const resolvedEntries = (spec.centerLines || [])
+          .map((raw) => ({
+            raw,
+            text: raw === "—" || raw === "DATE_LINE" ? raw : resolveTemplate(raw, spec)
+          }))
+          .filter((entry) => Boolean(entry.text));
 
         // Expand long name lines automatically to 2 lines if needed
         const items = [];
-        resolvedLines.forEach((line) => {
+        resolvedEntries.forEach(({ raw, text: line }) => {
+          const isName = raw === "{NAME}";
           if (line === "—") {
             items.push({ type: "rule", h: 12 });
           } else if (line === "DATE_LINE") {
             items.push({ type: "date_line", h: 42 });
-          } else if (line.length > 17 && line.includes(" ") && resolvedLines.length <= 3) {
+          } else if (line.length > 17 && line.includes(" ") && resolvedEntries.length <= 3) {
             const parts = splitIntoTwoLines(line);
-            items.push({ type: "text", text: parts[0], h: 52 });
-            items.push({ type: "text", text: parts[1], h: 52 });
+            items.push({ type: "text", text: parts[0], h: 52, isName });
+            items.push({ type: "text", text: parts[1], h: 52, isName });
           } else {
-            items.push({ type: "text", text: line, h: resolvedLines.length <= 2 ? 62 : 48 });
+            items.push({ type: "text", text: line, h: resolvedEntries.length <= 2 ? 62 : 48, isName });
           }
         });
 
@@ -3204,7 +3290,7 @@
             ctx.stroke();
             ctx.restore();
           } else {
-            drawCenteredText(ctx, it.text, cx, midY, availW, it.h, 18, "700", ink, 0.86);
+            drawCenteredText(ctx, it.text, cx, midY, availW, it.h, 18, "700", ink, 0.86, FONT_SANS, Boolean(it.isName));
           }
           curY += it.h + gap;
         });
@@ -3214,6 +3300,9 @@
       // MAIN CANVAS RENDERER
       // ================================================================
       function drawStampToCanvas(canvas, options = {}) {
+        nameFitReports.length = 0;
+        nameArcReports.length = 0;
+        lastNameMeasureKey = nameMeasureKey();
         const spec = getSpec();
         const isRect = spec.layout === "minnesota";
         const {

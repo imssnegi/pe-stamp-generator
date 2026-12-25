@@ -322,3 +322,33 @@ test("PNG and JPEG print metadata and true-size PDF", async () => {
     }
   }
 });
+
+test("long names fit cleanly across all 51 jurisdictions and illegible names warn before export", () => {
+  const app = loadApp();
+  const longName = "CHRISTOPHER ALEXANDER MONTGOMERY";
+  for (const code of app.STATE_CODES) {
+    fill(app, code);
+    app.state.name = longName;
+    app.renderPreview();
+    assert.equal(app.exportIssue(), "", code + " should allow 32-char name");
+    const svg = app.generateSvgString();
+    const text = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+    for (const word of longName.split(" ")) {
+      assert.ok(text.includes(word), code + " SVG missing word " + word);
+    }
+  }
+  // Virginia splits long names onto two horizontal lines for legibility
+  fill(app, "VA");
+  app.state.name = longName;
+  const vaSvg = app.generateSvgString();
+  assert.doesNotMatch(vaSvg, />CHRISTOPHER ALEXANDER MONTGOMERY<\/text>/);
+  assert.match(vaSvg, />CHRISTOPHER<\/text>/);
+  assert.match(vaSvg, />ALEXANDER MONTGOMERY<\/text>/);
+
+  // An extreme 48-char wide name that collapses below legibility warns and blocks export
+  fill(app, "CO");
+  app.state.name = "W".repeat(48);
+  app.renderPreview();
+  assert.match(app.exportIssue(), /too long to stay legible/);
+  assert.ok(app.el.downloadPngBtn.disabled);
+});
