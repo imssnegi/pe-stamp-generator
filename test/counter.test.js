@@ -130,13 +130,15 @@ test("Firestore discovers project through metadata and refreshes an expiring tok
   assert.equal(projects, 1);
 });
 
-test("counter card sits directly before the unchanged privacy footer", () => {
+test("counter card directly precedes the map, then the unchanged privacy footer", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
   const card = html.indexOf('id="downloadCounterCard"');
   const value = html.indexOf('id="downloadCounterValue"');
+  const map = html.indexOf('id="stateMapCard"');
   const privacy = html.indexOf("<strong>Privacy:</strong>");
-  assert.ok(card >= 0 && value > card && privacy > value);
-  assert.match(html, /id="downloadCounterCard"[\s\S]*?id="downloadCounterValue"[\s\S]*?<\/section>\s*<!-- Export guidance and privacy -->\s*<footer class="site-footer">/);
+  assert.ok(card >= 0 && value > card && map > value && privacy > map);
+  assert.match(html, /id="downloadCounterCard"(?:(?!<\/section>)[\s\S])*?id="downloadCounterValue"(?:(?!<\/section>)[\s\S])*?<\/section>\s*<!-- State Download Map -->\s*<section id="stateMapCard"/);
+  assert.match(html, /id="stateMapCard"(?:(?!<\/section>)[\s\S])*?<\/section>\s*<!-- Export guidance and privacy -->\s*<footer class="site-footer">/);
   assert.match(html, /<strong>Privacy:<\/strong> Everything runs locally in your browser\. No names, license numbers, or uploaded images are sent to a server, stored in cookies or local storage, or tracked with analytics\./);
   assert.equal([...html.matchAll(/<script>/g)].length, 1);
   assert.match(html, /function triggerDownload\(blob, filename\) \{[\s\S]*?incrementDownloadCount\(\);\s*\}/);

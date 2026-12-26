@@ -189,8 +189,9 @@
 
   if (!mapEl) return;
 
-  const VIEW_ALL = { center: [44.5, -112.0], zoom: 3 };
-  const VIEW_LOWER48 = { center: [39.5, -98.35], zoom: 4 };
+  const VIEW_ALL_BOUNDS = [[18.7, -179.2], [71.5, -66.8]];
+  const VIEW_LOWER48_BOUNDS = [[24.4, -124.9], [49.5, -66.8]];
+  const FIT_OPTIONS = { padding: [8, 8], animate: false };
 
   const stateCounts = {};
   const stateFeatures = new Map(); // code -> { name, code, polygons, totalArea, center }
@@ -199,6 +200,7 @@
   let map = null;
   let geoLayer = null;
   let activeView = "all";
+  let userPanned = false;
 
   function showError(message) {
     if (!errorEl) return;
@@ -405,13 +407,18 @@
     }
   });
 
+  function fitActiveView() {
+    if (map) {
+      map.fitBounds(activeView === "lower48" ? VIEW_LOWER48_BOUNDS : VIEW_ALL_BOUNDS, FIT_OPTIONS);
+    }
+  }
+
   function setMapView(view) {
     activeView = view;
+    userPanned = false;
     if (viewAllBtn) viewAllBtn.setAttribute("aria-pressed", String(view === "all"));
     if (viewLowerBtn) viewLowerBtn.setAttribute("aria-pressed", String(view === "lower48"));
-    if (!map) return;
-    const target = view === "lower48" ? VIEW_LOWER48 : VIEW_ALL;
-    map.setView(target.center, target.zoom);
+    fitActiveView();
   }
 
   if (viewAllBtn) viewAllBtn.addEventListener("click", () => setMapView("all"));
@@ -450,13 +457,17 @@
         return;
       }
 
-      const initialView = activeView === "lower48" ? VIEW_LOWER48 : VIEW_ALL;
       map = L.map(mapEl, {
-        center: initialView.center,
-        zoom: initialView.zoom,
-        minZoom: 2,
+        minZoom: 1,
         maxZoom: 12,
+        zoomSnap: 0.25,
+        zoomDelta: 0.5,
         scrollWheelZoom: false
+      });
+      fitActiveView();
+      map.on("dragstart", () => { userPanned = true; });
+      map.on("resize", () => {
+        if (!userPanned) fitActiveView();
       });
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

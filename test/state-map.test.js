@@ -187,11 +187,73 @@ test("pin counts increase with downloads, grow sublinearly, and stay within an e
   assert.ok([...computePinTargets(states, {}).values()].every(value => value === 0));
 });
 
-test("map precedes counter and download event contains only the selected board", () => {
+test("counter precedes map and download event contains only the selected board", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
-  assert.ok(html.indexOf('id="stateMapCard"') < html.indexOf('id="downloadCounterCard"'));
-  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js(?:\?[^"]*)?"><\/script>/);
+  assert.ok(html.indexOf('id="downloadCounterCard"') < html.indexOf('id="stateMapCard"'));
+  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js\?v=fit50"><\/script>/);
   assert.match(html, /window.dispatchEvent\(new CustomEvent\("seal-downloaded", \{ detail: \{ stateCode: state.stateCode \} \}\)\);\s*\}\s*incrementDownloadCount\(\);/);
   const code = fs.readFileSync(path.join(__dirname, "../public/state-map.js"), "utf8");
   assert.match(code, /credentials: "omit",\s*keepalive: true/);
+});
+
+test("map fits all states initially, refits on resize unless dragged, and resets when a view is selected", async () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(__dirname, "../public/state-map.js"), "utf8");
+  const all = [[18.7, -179.2], [71.5, -66.8]];
+  const lower = [[24.4, -124.9], [49.5, -66.8]];
+  const expectedOptions = { padding: [8, 8], animate: false };
+  const calls = [];
+  const events = new Map();
+  const makeButton = () => ({
+    attributes: {}, listeners: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, listener) { this.listeners[name] = listener; },
+    click() { this.listeners.click(); },
+  });
+  const allButton = makeButton();
+  const lowerButton = makeButton();
+  const mapEl = {};
+  const nodes = { stateMap: mapEl, mapViewAllBtn: allButton, mapViewLowerBtn: lowerButton };
+  const map = {
+    fitBounds(bounds, options) {
+      calls.push(JSON.parse(JSON.stringify({ bounds, options })));
+    },
+    on(event, handler) { events.set(event, handler); },
+  };
+  const context = {
+    document: { getElementById: id => nodes[id] || null },
+    window: { addEventListener() {} },
+    fetch: async url => ({ ok: true, json: async () => url.includes("geojson") ? { features: [] } : { counts: {} } }),
+    L: {
+      map(element, options) {
+        assert.equal(element, mapEl);
+        assert.deepEqual(JSON.parse(JSON.stringify(options)), {
+          minZoom: 1, maxZoom: 12, zoomSnap: 0.25, zoomDelta: 0.5, scrollWheelZoom: false
+        });
+        return map;
+      },
+      tileLayer() { return { addTo() {} }; },
+      geoJSON() { return { addTo() { return { setStyle() {} }; } }; },
+    },
+  };
+  vm.runInNewContext(source, context);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls, [{ bounds: all, options: expectedOptions }]);
+  events.get("resize")();
+  assert.deepEqual(calls.at(-1), { bounds: all, options: expectedOptions });
+  assert.equal(calls.length, 2);
+  events.get("dragstart")();
+  events.get("resize")();
+  assert.equal(calls.length, 2);
+  lowerButton.click();
+  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
+  assert.equal(lowerButton.attributes["aria-pressed"], "true");
+  assert.equal(allButton.attributes["aria-pressed"], "false");
+  events.get("resize")();
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
+  allButton.click();
+  assert.deepEqual(calls.at(-1), { bounds: all, options: expectedOptions });
+  assert.equal(allButton.attributes["aria-pressed"], "true");
+  assert.equal(lowerButton.attributes["aria-pressed"], "false");
 });

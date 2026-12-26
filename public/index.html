@@ -1009,6 +1009,13 @@
       </div>
     </section>
 
+    <!-- 4. FOURTH: Global Seal Download Counter -->
+    <section id="downloadCounterCard" aria-label="Total seals downloaded" class="card counter-card">
+      <div id="downloadCounterValue" class="counter-value" aria-live="polite">—</div>
+      <div class="counter-label">Seals Downloaded</div>
+      <div class="counter-sub">Total PNG, PDF, JPEG, and SVG exports across all 51 boards</div>
+    </section>
+
     <!-- State Download Map -->
     <section id="stateMapCard" aria-label="Download activity map across all states" class="card map-card">
       <div class="map-header">
@@ -1037,13 +1044,6 @@
       </div>
     </section>
 
-    <!-- 4. FOURTH: Global Seal Download Counter -->
-    <section id="downloadCounterCard" aria-label="Total seals downloaded" class="card counter-card">
-      <div id="downloadCounterValue" class="counter-value" aria-live="polite">—</div>
-      <div class="counter-label">Seals Downloaded</div>
-      <div class="counter-sub">Total PNG, PDF, JPEG, and SVG exports across all 51 boards</div>
-    </section>
-
     <!-- Export guidance and privacy -->
     <footer class="site-footer">
       <div>
@@ -1069,7 +1069,7 @@
 
   <script src="seal-export.js"></script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script src="/state-map.js?v=leaflet"></script>
+  <script src="/state-map.js?v=fit50"></script>
   <script>
     (() => {
       const STATE_SPECS = {
