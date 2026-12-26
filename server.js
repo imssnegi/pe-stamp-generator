@@ -1,6 +1,8 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { serveDiscovery } = require("./discovery");
+const { serveMcp } = require("./mcp");
 
 const PORT = parseInt(process.env.PORT || "8080", 10);
 const HOST = process.env.K_SERVICE ? "0.0.0.0" : "127.0.0.1";
@@ -48,7 +50,8 @@ const MIME_TYPES = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
-  ".ico": "image/x-icon"
+  ".ico": "image/x-icon",
+  ".zip": "application/zip"
 };
 
 const indexHtmlPath = path.join(PUBLIC_DIR, "index.html");
@@ -269,6 +272,9 @@ function createAppServer({ store } = {}) {
     : createMemoryStore();
   return http.createServer(async (req, res) => {
     const urlPath = (req.url || "/").split("?")[0];
+
+    if (urlPath === "/mcp") { await serveMcp(req, res); return; }
+    if (serveDiscovery(req, res, urlPath)) return;
 
     if (urlPath === "/api/downloads") {
       if (req.method !== "GET" && req.method !== "POST") {

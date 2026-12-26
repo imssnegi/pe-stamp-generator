@@ -30,3 +30,26 @@ Run `npm test` after a full install including the development-only Canvas implem
 The state specifications, sources, form logic and drawing routines live in [public/index.html](public/index.html). When revising a layout, check the outside stroke extent in RIM, inner circle measurements, size presets, license fields, reference links and scope of the review. Keep the source review date specific to each jurisdiction. The SVG drawing adapter, print density encoders and single-page PDF writer live in [public/seal-export.js](public/seal-export.js).
 
 Before releasing, compare the preview and downloads in a browser, confirm the physical scale in the target drawing software and check a print at 100% against the latest board example. Check the full name, punctuation, leading zeros, discipline and all dates.
+
+## AI discovery and MCP
+
+Stamper provides a **read-only** remote Streamable HTTP endpoint at
+`https://stamper.cloud.run/mcp` with two tools:
+`list_pe_seal_jurisdictions` and `get_pe_seal_guidance` (a US board code).
+They return unsigned template guidance, size presets, recorded board source
+references and state-specific designer links; they do not request names,
+license numbers, projects or artwork, verify licenses, or increment counters.
+The official MCP SDK supports current and legacy stateless clients.
+
+Browse [state guides](https://stamper.cloud.run/pe-seals), the
+[MCP integration page](https://stamper.cloud.run/mcp-info), sitemap.xml,
+and llms.txt. Search indexing and automatic assistant selection are not
+guaranteed. If a board specification changes, run `npm run build:catalog`
+before committing. The tests verify the generated catalog against the source.
+
+`server.json` describes the remote server for the official MCP Registry.
+The draft ChatGPT plugin package is in `plugin/`, with a downloadable ZIP in
+`public/stamper-plugin-draft.zip`. Follow the submission checklist in
+`plugin/README.md`. CivilXR is the intended publisher; identity, actual
+retention settings, review recording, domain verification and review approval
+must be confirmed before public ChatGPT plugin publication.

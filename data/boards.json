@@ -1,0 +1,961 @@
+[
+  {
+    "code": "AL",
+    "name": "Alabama",
+    "rule": "Ala. Admin. Code r. 330-X-11-.02",
+    "note": "Alabama (r. 330-X-11-.02): 1-5/8\" to 2\" circular seal with milled rim, dotted inner circle, side stars, ALABAMA / Name on outer band, LICENSED / No. [number] / PROFESSIONAL / ENGINEER inside.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "330-X-11-.02",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://admincode.alaleg.gov/administrative-code/330-X-11-.02"
+    }
+  },
+  {
+    "code": "AK",
+    "name": "Alaska",
+    "rule": "12 AAC 36.180(b)",
+    "note": "Enter the numeric portion of your registration and choose your branch. The structural option uses the structural engineer title. Sign across the open band.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "AELS manual, p. 13",
+      "scope": "License fields",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.commerce.alaska.gov/web/Portals/5/pub/AELS_Guidance_Manual.pdf#page=13"
+    }
+  },
+  {
+    "code": "AZ",
+    "name": "Arizona",
+    "rule": "A.A.C. R4-30-303 App. A",
+    "note": "Arizona (R4-30-303 Appendix A): 1-1/2\" (±1/16\") three concentric solid circles (inner 1-1/8\"), Registered Professional Engineer ([branch]), ARIZONA, U.S.A., CERTIFICATE NO., number, name, dotted signature curve, and Date Signed.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Appendix A",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://apps.azsos.gov/public_services/Title_04/4-30.pdf#page=29"
+    }
+  },
+  {
+    "code": "AR",
+    "name": "Arkansas",
+    "rule": "17 CAR § 285-602",
+    "note": "Compare the rim with the board illustration. This template uses a pair of circles.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.25,
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "17 CAR 285-602",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/2026-Board-rules-and-laws-handbook.pdf#page=30"
+    }
+  },
+  {
+    "code": "CA",
+    "name": "California",
+    "rule": "16 CCR § 411",
+    "note": "Use the name and branch shown on your California certificate.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "16 CCR 411",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://bpelsg.ca.gov/laws/boardrules.pdf#page=11"
+    }
+  },
+  {
+    "code": "CO",
+    "name": "Colorado",
+    "rule": "4 CCR 730-1 Rule 1.5",
+    "note": "Colorado (4 CCR 730-1): 1-5/8\" outer / 15/16\" beaded inner circle, rope outer border, COLORADO LICENSED top, PROFESSIONAL ENGINEER bottom, Name inside upper arc, bare number centered.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "4 CCR 730-1.5 (rule copy)",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://regulations.justia.com/states/colorado/700/730/rule-4-ccr-730-1/section-4-ccr-730-1-5/"
+    }
+  },
+  {
+    "code": "CT",
+    "name": "Connecticut",
+    "rule": "Conn. Agencies Regs. § 20-300-10",
+    "note": "Connecticut (§ 20-300-10): 1-1/2\" radial-tick border, dotted inner circle, side stars, built-in Connecticut coat of arms, and serial number without PEN or leading zeros.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "DCP sample, p. 3",
+      "scope": "DCP layout & emblem",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://portal.ct.gov/das/-/media/dcp/occpro/pels-documents/seal-information-2022.pdf#page=3"
+    }
+  },
+  {
+    "code": "DE",
+    "name": "Delaware",
+    "rule": "24 Del. C. § 2829",
+    "note": "New licensees should check the Council’s proof-of-seal requirements and compare the design with their issued example.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "24 Del. C. 2829",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://delcode.delaware.gov/title24/c028/"
+    }
+  },
+  {
+    "code": "DC",
+    "name": "District of Columbia",
+    "rule": "17 DCMR § 1516",
+    "note": "Supply the discipline if licensed by discipline. Check the board design and size before use.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "17 DCMR 1516.4",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://dcregisterarchives.dc.gov/sites/default/files/dc/sites/OS/release_content/attachments/13171/06%20Final%20Rulemaking.pdf#page=18"
+    }
+  },
+  {
+    "code": "FL",
+    "name": "Florida",
+    "rule": "Fla. Admin. Code R. 61G15-23.002",
+    "note": "Florida (61G15-23.002): Minimum 1-7/8\" diameter, milled tick outer border, dotted inner circle, side stars, Name on top outer arc, LICENSE inner top, No [number], center star, STATE OF, FLORIDA inner bottom, PROFESSIONAL ENGINEER outer bottom.",
+    "defaultSizeIn": 1.875,
+    "templateSizesIn": [
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "61G15-23.002",
+      "scope": "Dimensions and layout",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://fbpe.org/wp-content/uploads/2025/12/Chapter-61G15-as-of-11-26-2025.pdf#page=65",
+      "art": "https://fbpe.org/wp-content/uploads/2020/04/PE-seal-example-300x300.png"
+    }
+  },
+  {
+    "code": "GA",
+    "name": "Georgia",
+    "rule": "Ga. Comp. R. & Regs. r. 180-12-.01",
+    "note": "Georgia (r. 180-12-.01): 1-1/2\" outer / 1\" inner solid circles, 6-point side asterisks, GEORGIA top, Name bottom, REGISTERED / PE[number] / PROFESSIONAL / ENGINEER inside.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "180-12-.01",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://rules.sos.ga.gov/gac/180-12%2C180-12%2C180-12%2C180-12"
+    }
+  },
+  {
+    "code": "HI",
+    "name": "Hawaii",
+    "rule": "HAR § 16-115-8",
+    "note": "Use a separate stamp for each licensed branch. Check the authentication statement required below the stamp.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "HAR 16-115-8",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://cca.hawaii.gov/wp-content/uploads/2026/11/har_115-c1.pdf#page=10"
+    }
+  },
+  {
+    "code": "ID",
+    "name": "Idaho",
+    "rule": "Idaho Code § 54-1215",
+    "note": "The size is a preset. Confirm the specific design with the board.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Idaho Code 54-1215",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch12/sect54-1215/"
+    }
+  },
+  {
+    "code": "IL",
+    "name": "Illinois",
+    "rule": "68 Ill. Adm. Code 1380.295",
+    "note": "Illinois (68 Ill. Adm. Code 1380.295 Illus. A): Milled outer border, dotted inner circle, LICENSED PROFESSIONAL ENGINEER top, OF ILLINOIS bottom, Name and license number centered.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "68 Ill. Admin. 1380.295",
+      "scope": "Illus. A layout verified",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.ilga.gov/commission/jcar/admincode/068/068013800002950R.html",
+      "art": "https://ilga.gov/commission/jcar/admincode/068/06801380ZZ9997AR_files/image001.png"
+    }
+  },
+  {
+    "code": "IN",
+    "name": "Indiana",
+    "rule": "864 IAC 1.1-7-2",
+    "note": "Indiana (864 IAC 1.1-7-2): 1-5/8\" to 1-7/8\" radial-tick border, solid inner circle, circular side dots, Name top, PROFESSIONAL ENGINEER bottom, REGISTERED / No. [number] / — / STATE OF / INDIANA inside.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.7,
+      1.75,
+      1.875
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "864 IAC 1.1-7-2",
+      "scope": "864 IAC 1.1-7-2 figure",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.law.cornell.edu/regulations/indiana/864-IAC-1.1-7-2",
+      "art": "https://d363m0o6saf7np.cloudfront.net/uploads/images/864220189RFA1.jpg"
+    }
+  },
+  {
+    "code": "IA",
+    "name": "Iowa",
+    "rule": "Iowa Admin. Code 481—1050.1",
+    "note": "Check the accompanying certification block and the description of the portions for which you take responsibility.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "481 IAC 1050.1",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.legis.iowa.gov/docs/iac/chapter/09-02-2026.481.1050.pdf#page=1"
+    }
+  },
+  {
+    "code": "KS",
+    "name": "Kansas",
+    "rule": "K.A.R. 66-6-1",
+    "note": "Kansas (K.A.R. 66-6-1): 1-5/8\" outer / 1-1/16\" inner dotted circle (no stars), Name top, PROFESSIONAL ENGINEER bottom, LICENSED inner top, bare certificate number centered, KANSAS inner bottom.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "K.A.R. 66-6-1",
+      "scope": "Board sample & dimensions",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.ksbtp.ks.gov/statutes-rules/seal-and-signature-information",
+      "art": "https://www.ksbtp.ks.gov/home/showpublishedimage/384/638398708808470000"
+    }
+  },
+  {
+    "code": "KY",
+    "name": "Kentucky",
+    "rule": "201 KAR 18:104",
+    "note": "Kentucky (201 KAR 18:104): 1-3/8\" to 1-5/8\" milled rim, dotted inner circle, 6-point side asterisks, STATE OF KENTUCKY top, PROFESSIONAL ENGINEER bottom, Name and bare number inside, LICENSED on inner bottom arc.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.375,
+      1.5,
+      1.5625,
+      1.625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board examples",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://kyboels.ky.gov/Already-Licensed/Pages/Approved-Stamps-and-Seals.aspx"
+    }
+  },
+  {
+    "code": "LA",
+    "name": "Louisiana",
+    "rule": "LAC 46:LXI.2701",
+    "note": "Louisiana (LAC 46:LXI.2701): 1-5/8\" or 2\" radial-tick rim (no inner circle), STATE OF LOUISIANA top flanked by hollow stars, built-in pelican emblem, Name, License No. [number], and PROFESSIONAL ENGINEER bottom.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.625,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "LAC 46:LXI.2701",
+      "scope": "LAPELS layout & pelican",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.lapels.com/docs/Laws_and_Rules/Board_Rules_Ch_27.pdf#page=2"
+    }
+  },
+  {
+    "code": "ME",
+    "name": "Maine",
+    "rule": "02-322 C.M.R. ch. 2 § 9",
+    "note": "Maine (02-322 C.M.R. ch. 2 § 9): Milled outer border, dotted inner circle, side stars, STATE OF MAINE top, PROFESSIONAL ENGINEER bottom, Name & No.[number] centered, LICENSED inner bottom.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board seal guide",
+      "scope": "Board sample & dimensions",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.maine.gov/professionalengineers/licensing/approved-seal",
+      "art": "https://www.maine.gov/professionalengineers/sites/maine.gov.professionalengineers/files/inline-images/seal%20%28002%29.jpg"
+    }
+  },
+  {
+    "code": "MD",
+    "name": "Maryland",
+    "rule": "COMAR 09.23.01.03",
+    "note": "Maryland (COMAR 09.23.01.03): 1-5/8\" to 2\" radial-tick border, dotted inner circle, built-in Great Seal of Maryland, Name on inner top arc, bare number below. Check separate title block and certification rules.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board seal rules",
+      "scope": "DLLR layout & Great Seal",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://labor.maryland.gov/license/pe/peseal.shtml",
+      "art": "https://labor.maryland.gov/images/peseal.png"
+    }
+  },
+  {
+    "code": "MA",
+    "name": "Massachusetts",
+    "rule": "250 CMR 5.03",
+    "note": "Massachusetts (250 CMR 5.03): Approximately 1-1/2\" serrated/starburst outer border, COMMONWEALTH OF MASSACHUSETTS top, PROFESSIONAL ENGINEER bottom, Name, optional discipline, and No. [number].",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "250 CMR 5.03 (rule copy)",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.law.cornell.edu/regulations/massachusetts/250-CMR-5-03"
+    }
+  },
+  {
+    "code": "MI",
+    "name": "Michigan",
+    "rule": "Mich. Admin. Code R 339.16032",
+    "note": "Michigan (R 339.16032 Fig. 32): Twisted rope outer ring, dotted inner circle, raised side stars, STATE OF MICHIGAN top, LICENSED PROFESSIONAL ENGINEER bottom, Name, License No., and full 10-digit number.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "R 339.16032 Fig. 32",
+      "scope": "LARA Fig. 32 layout",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.michigan.gov/lara/-/media/Project/Websites/lara/bpl/Engineers/Licensing-Information/Professional-Engineer-Licensing-Guide-and-FAQ.pdf#page=6",
+      "art": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20339.16001%20to%20R%20339.16044.pdf#page=7"
+    }
+  },
+  {
+    "code": "MN",
+    "name": "Minnesota",
+    "rule": "Minn. R. 1800.4200 & 1800.4300",
+    "note": "This 3 × 1.68 in layout is a certification block preset. Spacing and text size can vary. Sign and date the completed certification.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      2
+    ],
+    "rectangular": true,
+    "source": {
+      "label": "Board examples",
+      "scope": "License fields",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://mn.gov/aelslagid/assets/stampinfo2025_tcm1231-728953.pdf#page=1"
+    }
+  },
+  {
+    "code": "MS",
+    "name": "Mississippi",
+    "rule": "Miss. Board Rule 6.2.2",
+    "note": "Mississippi (Rule 6.2.2): 1-5/8\" to 2\" double rope ring (no stars), Name top, STATE OF MISSISSIPPI bottom, LICENSED PROFESSIONAL inner upper arc, ENGINEER and bare number centered.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board rule 6.2.2",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.pepls.ms.gov/sites/pepls/files/PEPLS%202020/Rules%20%26%20Regulation/Final%20Rules%20as%20approved%2011-21-2025.pdf#page=25"
+    }
+  },
+  {
+    "code": "MO",
+    "name": "Missouri",
+    "rule": "20 CSR 2030-3.060",
+    "note": "Missouri (20 CSR 2030-3.060): 1-3/4\" two solid concentric circles (no stars), STATE OF MISSOURI top, PROFESSIONAL ENGINEER bottom, Name and PE [number] centered.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "20 CSR 2030-3.060",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.sos.mo.gov/cmsimages/adrules/csr/current/20csr/20c2030-3.pdf#page=2"
+    }
+  },
+  {
+    "code": "MT",
+    "name": "Montana",
+    "rule": "ARM 24.183.511",
+    "note": "Montana (ARM 24.183.511): Double dotted rings, • MONTANA • top, PROFESSIONAL ENGINEER bottom, Name and full registration number (including PE suffix) centered above LICENSED.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      1.625,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "ARM 24.183.511",
+      "scope": "Board brochure layout",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://boards.bsd.dli.mt.gov/_docs/pel/CH-183-PELS-as-of-09-30-2022.pdf#page=21",
+      "art": "https://boards.bsd.dli.mt.gov/_docs/arc/seal.pdf#page=2"
+    }
+  },
+  {
+    "code": "NE",
+    "name": "Nebraska",
+    "rule": "110 NAC Ch. 6",
+    "note": "Nebraska (110 NAC Ch. 6): Twisted rope outer border, hollow beaded inner circle, PROFESSIONAL [DISCIPLINE] ENGINEER top, STATE OF NEBRASKA bottom, top/bottom stars, Name, and E-[number].",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board seal guide",
+      "scope": "Board sample verified",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://ea.nebraska.gov/index.php/licensee-seals-and-technical-submissions",
+      "art": "https://ea.nebraska.gov/sites/default/files/img/Engineer_Blank_Sample.png"
+    }
+  },
+  {
+    "code": "NV",
+    "name": "Nevada",
+    "rule": "NAC 625.610 (NVBPELS)",
+    "note": "Target approximately 1.7 in at the outside rim. Include your discipline and add the expiration date when validating if left blank.",
+    "defaultSizeIn": 1.7,
+    "templateSizesIn": [
+      1.7
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "NAC 625.610",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.leg.state.nv.us/nac/NAC-625.html#NAC625Sec610",
+      "art": "https://www.leg.state.nv.us/nac/NAC-625_files/image001.png"
+    }
+  },
+  {
+    "code": "NH",
+    "name": "New Hampshire",
+    "rule": "N.H. Admin. Code Eng 308.02",
+    "note": "New Hampshire (Eng 308.02): Exact 1-9/16\" outer / 15/16\" inner solid circles (no stars), STATE OF NEW HAMPSHIRE top, PROFESSIONAL ENGINEER bottom, Name & bare number inside, LICENSED at inner bottom.",
+    "defaultSizeIn": 1.5625,
+    "templateSizesIn": [
+      1.5625
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Eng 308.02 (rule copy)",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-Eng-308.02"
+    }
+  },
+  {
+    "code": "NJ",
+    "name": "New Jersey",
+    "rule": "N.J.A.C. 13:40-8.1",
+    "note": "The 1.5 in diameter is a preset. Confirm the design and license number format with the board.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "N.J.A.C. 13:40-8.1",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.njconsumeraffairs.gov/Statutes/Signing-and-Sealing-Title-Block-Requirements-for-Professional-Engineers-and-Professional-Land-Surveyors.pdf#page=1"
+    }
+  },
+  {
+    "code": "NM",
+    "name": "New Mexico",
+    "rule": "NMAC 16.39.3.12",
+    "note": "New Mexico (NMAC 16.39.3.12): Exact three concentric solid circles (1-1/2\", 1\", and 1/2\"), Name & PROFESSIONAL ENGINEER in outer ring, NEW MEXICO in middle ring, and bare license number inside the 1/2\" center circle.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "16.39.3.12 NMAC",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.sblpes.state.nm.us/wp-content/uploads/2023/03/16.39-complete-book-2022.pdf#page=17"
+    }
+  },
+  {
+    "code": "NY",
+    "name": "New York",
+    "rule": "8 NYCRR § 68.13",
+    "note": "New York (8 NYCRR § 68.13): Approximately 1-3/4\" double solid outer ring, solid inner circle, raised side stars, built-in NYSED Coat of Arms, Name above, bare license number below (no other letters or numbers).",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "8 NYCRR 68.13",
+      "scope": "NYSED layout & Coat of Arms",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.op.nysed.gov/professional-practice/important-information-concerning-seals-new-licenses-engineering",
+      "art": "https://www.op.nysed.gov/sites/op/files/images/designseal-pels.gif"
+    }
+  },
+  {
+    "code": "NC",
+    "name": "North Carolina",
+    "rule": "21 NCAC 56 .1102",
+    "note": "North Carolina (21 NCAC 56 .1102 & NCBELS Seal Brochure): 1-1/2\" to 1-3/4\" radial-tick rim, double solid middle circle, innermost solid circle enclosing SEAL and bare license number.",
+    "defaultSizeIn": 1.625,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "21 NCAC 56 .1102",
+      "scope": "NCBELS brochure layout",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.ncbels.org/wp-content/uploads/2023/03/21-NCAC-56-Board-Rules.pdf#page=21",
+      "art": "https://www.ncbels.org/wp-content/uploads/2023/03/Seal-Brochure-Final.pdf#page=6"
+    }
+  },
+  {
+    "code": "ND",
+    "name": "North Dakota",
+    "rule": "N.D. Admin. Code 28-02.1-08-02",
+    "note": "North Dakota (28-02.1-08-02): Exact 1-3/4\" outer / 1-1/4\" inner solid circles (no stars), REGISTERED PROFESSIONAL ENGINEER top, NORTH DAKOTA bottom, Name, bare number, and DATE line inside.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "28-02.1-08-02",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://ndlegis.gov/api/acdata/pdf/28-02.1-08.pdf"
+    }
+  },
+  {
+    "code": "OH",
+    "name": "Ohio",
+    "rule": "Ohio Admin. Code 4733-23-01",
+    "note": "Ohio (4733-23-01): 1-3/4\" stamp (1-5/8\" embosser), radial-tick border, solid inner circle (no side stars), STATE OF OHIO top, PROFESSIONAL ENGINEER bottom, Name and E-[serial number] centered, REGISTERED on inner bottom arc.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board seal guide",
+      "scope": "Board sample & dimensions",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://peps.ohio.gov/about/seals"
+    }
+  },
+  {
+    "code": "OK",
+    "name": "Oklahoma",
+    "rule": "OAC 245:15-17-1 App. A",
+    "note": "The 1.75 in outer circle pairs with a 1.125 in inner circle. The 1.5625 in option pairs with a 1.0625 in inner circle.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.5625,
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "245:15-17-1",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://oklahoma.gov/pes/resources/regulatory-documents/administrative-rules/chapter-15/subchapter-17/subchapters-245-15-17-1.html"
+    }
+  },
+  {
+    "code": "OR",
+    "name": "Oregon",
+    "rule": "OAR 820-025-0005 Ex. 1A",
+    "note": "Oregon (OAR 820-025-0005, Exhibit 1A / 1B): Minimum 2\" open split-arch seal with flat horizontal ends. Enable Structural Engineer (Exhibit 1B) to add the arched STRUCTURAL top crest. Choose EXPIRES: or RENEWS: below the lower-left edge.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "OAR 820-025-0005",
+      "scope": "Exhibit 1A & 1B layout",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.oregon.gov/osbeels/maintaining/pages/seals-and-signatures.aspx",
+      "art": "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf"
+    }
+  },
+  {
+    "code": "PA",
+    "name": "Pennsylvania",
+    "rule": "49 Pa. Code § 37.58 Design A",
+    "note": "Pennsylvania (49 Pa. Code § 37.58 Design A): 1-3/4\" hatched rope border, double inner circle, COMMONWEALTH OF top, PENNSYLVANIA bottom, stepped keystone broken by double-lined horizontal Name banner, REGISTERED / PROFESSIONAL above, ENGINEER and NO. [number] below.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "49 Pa. Code 37.58",
+      "scope": "Design A figure verified",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/s37.58.html",
+      "art": "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter37/2381_29.gif"
+    }
+  },
+  {
+    "code": "RI",
+    "name": "Rhode Island",
+    "rule": "430-RICR-00-00-1 § 1.3.1",
+    "note": "Enter your registration number. Include the assigned discipline for numbers 6366 and above. Earlier registrations omit it.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "SBO Bulletin 2024-1",
+      "scope": "License fields",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://dbr.ri.gov/media/29681/download#page=1"
+    }
+  },
+  {
+    "code": "SC",
+    "name": "South Carolina",
+    "rule": "S.C. Code Regs. 49-207",
+    "note": "South Carolina (Reg. 49-207): Minimum 1-1/2\" milled outer rim, dotted inner ring (no stars), SOUTH CAROLINA top, Name bottom, LICENSED PROFESSIONAL ENGINEER inner upper arc, No. [number] centered.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Board seal guide",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.llr.sc.gov/eng/PDF_Files/FormSeal%20Info.pdf#page=2"
+    }
+  },
+  {
+    "code": "SD",
+    "name": "South Dakota",
+    "rule": "SDCL § 36-18A-44",
+    "note": "South Dakota (SDCL § 36-18A-44): 1\" to 2\" outer circle with inner circle 5/8 of outer diameter, milled rim, dotted inner ring, REGISTERED PROFESSIONAL ENGINEER top, REG. NO. inner top, number over Name, SOUTH DAKOTA bottom.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      1,
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "SDCL 36-18A-44",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://sdlegislature.gov/api/Statutes/36-18A.html?all=true"
+    }
+  },
+  {
+    "code": "TN",
+    "name": "Tennessee",
+    "rule": "T.C.A. § 62-2-306(b) · Rule 0120-02-.08",
+    "note": "Tennessee (Rule 0120-02-.08): Radial-tick border, dotted inner ring, serif lettering, built-in Agriculture & Commerce emblem, and No. [number] below.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Rule 0120-02-.08",
+      "scope": "Rule & TDOT emblem",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://publications.tnsosfiles.com/rules/0120/0120-02.20260603.pdf#page=5",
+      "art": "https://www.tn.gov/content/dam/tn/tdot/project-management/Example%20Pavement%20Plans.pdf#page=1"
+    }
+  },
+  {
+    "code": "TX",
+    "name": "Texas",
+    "rule": "22 TAC § 137.31 (TBPELS)",
+    "note": "Texas (22 TAC § 137.31): Maximum 2\" diameter, twisted-rope border, split dotted inner arcs and two horizontal dotted lines, 3D faceted Lone Star, four small upper stars, STATE OF TEXAS top, Name in band, bare number below, LICENSED inner bottom, PROFESSIONAL ENGINEER outer bottom.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "TBPELS vendor instructions",
+      "scope": "Size and layout",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://pels.texas.gov/downloads/SealVendor.pdf",
+      "art": "https://pels.texas.gov/downloads/engseal.jpg"
+    }
+  },
+  {
+    "code": "UT",
+    "name": "Utah",
+    "rule": "Utah Admin. Code R156-22-601",
+    "note": "Utah (R156-22-601): Minimum 1-1/2\" circular seal, rope outer border, dotted inner circle, PROFESSIONAL ENGINEER top, STATE OF UTAH bottom, Name and bare license number centered.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "R156-22-601 (rule copy)",
+      "scope": "Size range",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R156-22-601"
+    }
+  },
+  {
+    "code": "VT",
+    "name": "Vermont",
+    "rule": "VT PE Rules Part 2.6",
+    "note": "Vermont (Part 2.6): Approximately 1-1/2\" milled border, dotted inner ring, side stars, STATE OF VERMONT top, Name inner top, NO. [number] over required specialty discipline, LICENSED inner bottom, PROFESSIONAL ENGINEER outer bottom.",
+    "defaultSizeIn": 1.5,
+    "templateSizesIn": [
+      1.5
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "OPR rules 2.6",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/engineering/engineering_administrative_rules.pdf#page=5"
+    }
+  },
+  {
+    "code": "VA",
+    "name": "Virginia",
+    "rule": "18VAC10-20-760(F)",
+    "note": "Virginia (18VAC10-20-760 F): Exact 2\" diameter diamond-chain outer border (no inner circle, no side stars), COMMONWEALTH OF VIRGINIA upper arc, Name and Lic. No. [number] centered, PROFESSIONAL ENGINEER lower arc.",
+    "defaultSizeIn": 2,
+    "templateSizesIn": [
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "18VAC10-20-760 F",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://law.lis.virginia.gov/admincode/title18/agency10/chapter20/section760/"
+    }
+  },
+  {
+    "code": "WA",
+    "name": "Washington",
+    "rule": "WAC 196-23-010 (BRPELS)",
+    "note": "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, built-in George Washington portrait, bare certificate number, and REGISTERED (enable Structural Engineer for STRUCTURAL ENGINEER). Any fully legible size is permitted.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.5,
+      1.5625,
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "WAC 196-23-010",
+      "scope": "BRPELS PE & SE layouts",
+      "reviewed": "Dec 25, 2026",
+      "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=196-23-010",
+      "art": "https://brpels.wa.gov/licensing/professional-stamps-and-seals"
+    }
+  },
+  {
+    "code": "WV",
+    "name": "West Virginia",
+    "rule": "W. Va. Code R. § 7-1-7",
+    "note": "West Virginia (§ 7-1-7): Heavy milled/gear outer border, Name outer top, REGISTERED inner top, bare registration number and STATE OF centered, WEST VIRGINIA inner bottom, PROFESSIONAL ENGINEER outer bottom. No discipline on seal.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "7 CSR 1, section 7",
+      "scope": "Template review",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://www.wvpebd.org/Portals/WVPEBD/docs/FINAL%202022%20SB334%20Changes%20to%20Professional%20Engineers%20Rule%207%20CSR%201%20Series.pdf#page=11"
+    }
+  },
+  {
+    "code": "WI",
+    "name": "Wisconsin",
+    "rule": "Wis. Admin. Code A-E 2.02",
+    "note": "Enter the digits before the credential number dash and the city and state of the mailing address on file with DSPS.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.625,
+      1.7,
+      1.75,
+      1.875,
+      2
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "DSPS seal guide",
+      "scope": "License fields",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://dsps.wi.gov/a-z-professions-list/engineer-professionalengineer-in-training/"
+    }
+  },
+  {
+    "code": "WY",
+    "name": "Wyoming",
+    "rule": "037-5 Wyo. Code R. § 5-1",
+    "note": "Wyoming (037-5 Wyo. Code R. § 5-1): Exact 1-3/4\" outer / 1-1/4\" inner solid circles, Professional Engineer (title case) top, WYOMING bottom, Name, bare number, and Date line inside.",
+    "defaultSizeIn": 1.75,
+    "templateSizesIn": [
+      1.75
+    ],
+    "rectangular": false,
+    "source": {
+      "label": "Chapter 5, section 1",
+      "scope": "Dimensions",
+      "reviewed": "Dec 24, 2026",
+      "url": "https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=19629&handler=GetRuleVersionHTML"
+    }
+  }
+]

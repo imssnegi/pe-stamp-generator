@@ -142,7 +142,7 @@ test("counter card directly precedes the map, then the unchanged privacy footer"
   assert.match(html, /<strong>Privacy:<\/strong> Everything runs locally in your browser\. No names, license numbers, or uploaded images are sent to a server, stored in cookies or local storage, or tracked with analytics\./);
   assert.equal([...html.matchAll(/<script>/g)].length, 1);
   assert.match(html, /function triggerDownload\(blob, filename, stateCode\) \{[\s\S]*?incrementDownloadCount\(\);\s*\}/);
-  assert.match(html, /applyState\("NV"\);\s*loadDownloadCount\(\);/);
+  assert.match(html, /applyState\(initialStateCode\);\s*loadDownloadCount\(\);/);
 });
 
 test("client counter is optimistic, sends only anonymous increments and never goes backward", async () => {

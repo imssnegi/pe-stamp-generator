@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PE Stamp Generator | Professional Engineer Seal Artwork</title>
+  <link rel="canonical" href="https://stamper.cloud.run/" />
   <meta name="description" content="Create and download PDF, JPEG, transparent PNG, and vector SVG Professional Engineer (PE) digital stamps for review against state licensing board guidance." />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <style>
@@ -1081,6 +1082,11 @@
         Print the PDF at actual size (100%). Measure the rim again after inserting an image into a drawing. SVG uses crisp vector geometry and live text. Rubber ink applies to raster exports and PDF. This independent tool does not verify licenses or provide board approval.
       </div>
       <div class="footer-links">
+        <a href="/pe-seals">PE seal guides by state</a>
+        <a href="/mcp-info">AI / MCP integration</a>
+        <a href="/privacy">Privacy notice</a>
+        <a href="/support">Support</a>
+        <a href="/terms">Use terms</a>
         <a href="https://ncees.org/licensing-boards/" target="_blank" rel="noopener noreferrer">NCEES State Licensing Boards Directory &#8599;</a>
         <a href="https://pels.texas.gov/downloads/SealVendor.pdf" target="_blank" rel="noopener noreferrer">Texas TBPELS &#8599;</a>
         <a href="https://www.leg.state.nv.us/nac/nac-625.html#NAC625Sec610" target="_blank" rel="noopener noreferrer">Nevada NAC 625.610 &#8599;</a>
@@ -4178,7 +4184,12 @@
       syncColorSwatches();
       syncFinishButtons();
       syncPinState();
-      applyState("NV");
+      const requestedState = typeof window !== "undefined" && window.location
+        ? new URLSearchParams(window.location.search).get("state")?.toUpperCase()
+        : null;
+      const initialStateCode = STATE_CODES.includes(requestedState) ? requestedState : "NV";
+      el.stateSelect.value = initialStateCode;
+      applyState(initialStateCode);
       loadDownloadCount();
     })();
   </script>
