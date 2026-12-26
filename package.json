@@ -13,5 +13,10 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   }
 }

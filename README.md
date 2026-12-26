@@ -1,6 +1,6 @@
 # PE Stamp Generator
 
-[Stamper](https://stamper.cloud.run) creates professional engineer seal artwork in a browser. It includes templates for the 50 states and Washington, D.C. Rendering and downloads stay on the device. The server only serves static files.
+[Stamper](https://stamper.cloud.run) creates professional engineer seal artwork in a browser. It includes templates for the 50 states and Washington, D.C. Rendering and downloads stay on the device. The server records anonymous global and selected-board download counts through Firestore on Cloud Run. The map uses self-hosted Leaflet, Census boundaries from us-atlas, and OpenStreetMap tiles; pins are generated inside the selected jurisdiction, not from visitor locations.
 
 ## Before using an export
 
@@ -23,9 +23,9 @@ Raster options are 300, 600 and 1200 DPI. The renderer rounds fractional pixel c
 
 ## Development
 
-Use Node.js 22 or newer. Run `npm start` and open [localhost:8080](http://localhost:8080). The server uses the PORT environment variable and provides a health check at `/healthz`. No runtime packages are required.
+Use Node.js 22 or newer. Run `npm install`, then `npm start` and open [localhost:8080](http://localhost:8080). The server uses the PORT environment variable and provides a health check at `/healthz`. Runtime packages are Leaflet, us-atlas, and topojson-client. For existing Cloud Run no-build/run-upload deployments, run `npm install --omit=dev --no-package-lock` in the upload directory first so the runtime packages are included; do not commit node_modules.
 
-Run `npm install` for the development-only Canvas implementation, then `npm test`. The tests run the page script with a small DOM stub, render every jurisdiction using Canvas 2D and check dimensions, export content, state transitions and conditional fields. To inspect generated files, set SEAL_TEST_DIR to an existing scratch directory before running the tests. Tests do not establish board approval.
+Run `npm test` after a full install including the development-only Canvas implementation. The tests run the page script with a small DOM stub, render every jurisdiction using Canvas 2D and check dimensions, export content, state transitions and conditional fields. To inspect generated files, set SEAL_TEST_DIR to an existing scratch directory before running the tests. Tests do not establish board approval.
 
 The state specifications, sources, form logic and drawing routines live in [public/index.html](public/index.html). When revising a layout, check the outside stroke extent in RIM, inner circle measurements, size presets, license fields, reference links and scope of the review. Keep the source review date specific to each jurisdiction. The SVG drawing adapter, print density encoders and single-page PDF writer live in [public/seal-export.js](public/seal-export.js).
 

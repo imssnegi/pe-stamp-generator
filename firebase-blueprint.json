@@ -4,16 +4,54 @@
       "title": "DownloadCounter",
       "type": "object",
       "properties": {
-        "count": { "type": "integer" }
+        "count": {
+          "type": "integer"
+        }
       },
-      "required": ["count"]
+      "required": [
+        "count"
+      ]
+    },
+    "StateDownloadCounts": {
+      "title": "StateDownloadCounts",
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "counts"
+      ]
     }
   },
   "firestore": {
     "paths": {
       "/stats/{statId}": {
-        "schema": { "$ref": "#/entities/DownloadCounter" },
-        "description": "Global download total, written only by the server through IAM."
+        "schema": {
+          "oneOf": [
+            {
+              "$ref": "#/entities/DownloadCounter"
+            },
+            {
+              "$ref": "#/entities/StateDownloadCounts"
+            }
+          ]
+        },
+        "description": "Server-only IAM counters: /stats/downloads (total) and /stats/stateDownloads (per-jurisdiction counts)."
+      },
+      "/stats/downloads": {
+        "schema": {
+          "$ref": "#/entities/DownloadCounter"
+        }
+      },
+      "/stats/stateDownloads": {
+        "schema": {
+          "$ref": "#/entities/StateDownloadCounts"
+        }
       }
     }
   }
