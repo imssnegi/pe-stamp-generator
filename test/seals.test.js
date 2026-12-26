@@ -9,7 +9,7 @@ const read = file => fs.readFileSync(path.join(__dirname, "../public", file), "u
 
 // Only stub UI plumbing. Use a real Canvas 2D implementation for drawing,
 // font metrics, image encoding and pixel measurements.
-function loadApp() {
+function loadApp(overrides = {}) {
   const html = read("index.html");
   const elements = {};
   for (const [, id] of html.matchAll(/\bid="(\w+)"/g)) {
@@ -32,10 +32,17 @@ function loadApp() {
   elements.previewCanvas = createCanvas(1,1);
   const document = {
     getElementById: id => elements[id],
-    createElement: tag => tag === "canvas" ? createCanvas(1,1) : {},
+    createElement: tag => {
+      if (tag !== "canvas") return {};
+      const canvas = createCanvas(1,1);
+      if (typeof canvas.toBlob !== "function") canvas.toBlob = (callback, mime) => {
+        setImmediate(() => callback(new Blob([canvas.toBuffer(mime)], {type: mime})));
+      };
+      return canvas;
+    },
     querySelectorAll: () => []
   };
-  const context = {document, window:{}, Blob, clearTimeout, setTimeout: () => {}};
+  const context = {document, window:{}, Blob, clearTimeout, setTimeout: () => {}, ...overrides};
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const expose = "globalThis.app = {state, el, applyState, STATE_CODES, BOARD_LINKS, EMBLEMS, " +
     "generateSvgString, getExportDimensions, drawStampToCanvas, exportIssue, renderPreview, " +
@@ -351,4 +358,64 @@ test("long names fit cleanly across all 51 jurisdictions and illegible names war
   app.renderPreview();
   assert.match(app.exportIssue(), /too long to stay legible/);
   assert.ok(app.el.downloadPngBtn.disabled);
+});
+
+test("clearing the license and switching states redraw the draft without a fake or stale number", () => {
+  const app = loadApp();
+  const {el, state} = app;
+  const initialCanvas = el.previewCanvas.toBuffer("image/png");
+  assert.equal(state.pinned, false);
+  assert.equal(el.exportStatus.textContent, "Enter your licensed name and license number.");
+  el.engineerName.fire("input", "SAMPLE ENGINEER");
+  assert.equal(el.exportStatus.textContent, "Enter your license number.");
+  el.licenseNumber.fire("input", "84219");
+  assert.doesNotMatch(el.exportStatus.textContent, /Enter your license number/);
+  el.stateSelect.fire("change", "FL");
+  assert.equal(el.licenseNumber.value, "");
+  assert.equal(state.licenseNumber, "");
+  assert.equal(state.name, "SAMPLE ENGINEER");
+  assert.equal(el.exportStatus.textContent, "Enter your license number.");
+  const text = [...app.generateSvgString().matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  assert.doesNotMatch(text, /84219|00000/);
+  assert.match(text, /—/);
+  assert.ok(el.downloadPngBtn.disabled);
+  el.stateSelect.fire("change", "NV");
+  el.licenseNumber.fire("input", "12345");
+  el.resetBtn.fire("click");
+  assert.equal(el.engineerName.value, "");
+  assert.equal(el.licenseNumber.value, "");
+  assert.deepEqual(el.previewCanvas.toBuffer("image/png"), initialCanvas);
+  assert.match(el.resetStatus.textContent, /Cleared license details/);
+  assert.ok(el.downloadPngBtn.disabled);
+  for (const code of app.STATE_CODES) {
+    app.applyState(code);
+    const sampleText = [...app.generateSvgString().matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+    assert.doesNotMatch(sampleText, /00000/, code);
+  }
+});
+
+test("copy starts clipboard write during click, and shows success or a useful failure", async () => {
+  let copies = 0;
+  class ClipboardItem {
+    constructor(data) { this.data = data; }
+  }
+  const app = loadApp({
+    window: {ClipboardItem},
+    navigator: { clipboard: { write(items) {
+      copies++;
+      return Promise.resolve(items[0].data["image/png"]).then(blob => {
+        assert.equal(blob.type, "image/png");
+        assert.ok(blob.size > 0);
+      });
+    } } },
+  });
+  fill(app, "NV");
+  const copy = app.el.copyPngBtn.fire("click");
+  assert.equal(copies, 1);
+  await copy;
+  assert.match(app.el.toast.textContent, /Copied transparent PNG/);
+  const unsupported = loadApp();
+  fill(unsupported, "NV");
+  await unsupported.el.copyPngBtn.fire("click");
+  assert.match(unsupported.el.toast.textContent, /not supported.*Download the PNG/);
 });

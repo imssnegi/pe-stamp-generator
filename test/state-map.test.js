@@ -190,13 +190,13 @@ test("pin counts increase with downloads, grow sublinearly, and stay within an e
 test("counter precedes map and download event contains only the selected board", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
   assert.ok(html.indexOf('id="downloadCounterCard"') < html.indexOf('id="stateMapCard"'));
-  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js\?v=fit50"><\/script>/);
-  assert.match(html, /window.dispatchEvent\(new CustomEvent\("seal-downloaded", \{ detail: \{ stateCode: state.stateCode \} \}\)\);\s*\}\s*incrementDownloadCount\(\);/);
+  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js\?v=ux2"><\/script>/);
+  assert.match(html, /window.dispatchEvent\(new CustomEvent\("seal-downloaded", \{ detail: \{ stateCode: stateCode \|\| state.stateCode \} \}\)\);\s*\}\s*incrementDownloadCount\(\);/);
   const code = fs.readFileSync(path.join(__dirname, "../public/state-map.js"), "utf8");
   assert.match(code, /credentials: "omit",\s*keepalive: true/);
 });
 
-test("map fits all states initially, refits on resize unless dragged, and resets when a view is selected", async () => {
+test("map fits the Lower 48 initially, refits on resize unless dragged, and resets when a view is selected", async () => {
   const vm = require("node:vm");
   const source = fs.readFileSync(path.join(__dirname, "../public/state-map.js"), "utf8");
   const all = [[18.7, -179.2], [71.5, -66.8]];
@@ -238,22 +238,22 @@ test("map fits all states initially, refits on resize unless dragged, and resets
   };
   vm.runInNewContext(source, context);
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(calls, [{ bounds: all, options: expectedOptions }]);
+  assert.deepEqual(calls, [{ bounds: lower, options: expectedOptions }]);
   events.get("resize")();
-  assert.deepEqual(calls.at(-1), { bounds: all, options: expectedOptions });
+  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
   assert.equal(calls.length, 2);
   events.get("dragstart")();
   events.get("resize")();
   assert.equal(calls.length, 2);
-  lowerButton.click();
-  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
-  assert.equal(lowerButton.attributes["aria-pressed"], "true");
-  assert.equal(allButton.attributes["aria-pressed"], "false");
-  events.get("resize")();
-  assert.equal(calls.length, 4);
-  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
   allButton.click();
   assert.deepEqual(calls.at(-1), { bounds: all, options: expectedOptions });
   assert.equal(allButton.attributes["aria-pressed"], "true");
   assert.equal(lowerButton.attributes["aria-pressed"], "false");
+  events.get("resize")();
+  assert.equal(calls.length, 4);
+  assert.deepEqual(calls.at(-1), { bounds: all, options: expectedOptions });
+  lowerButton.click();
+  assert.deepEqual(calls.at(-1), { bounds: lower, options: expectedOptions });
+  assert.equal(lowerButton.attributes["aria-pressed"], "true");
+  assert.equal(allButton.attributes["aria-pressed"], "false");
 });

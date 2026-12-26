@@ -199,7 +199,7 @@
   let latestHighlight = null; // { code, index }
   let map = null;
   let geoLayer = null;
-  let activeView = "all";
+  let activeView = "lower48";
   let userPanned = false;
 
   function showError(message) {
@@ -306,14 +306,14 @@
 
   function createPinIcon(isLatest) {
     const color = isLatest ? "#d97706" : "#0f4c81";
-    const w = isLatest ? 16 : 12;
-    const h = isLatest ? 22 : 17;
+    const w = isLatest ? 13 : 9;
+    const h = w;
     return L.divIcon({
       className: isLatest ? "seal-pin-icon is-latest" : "seal-pin-icon",
-      html: `<svg width="${w}" height="${h}" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C5.9 1 1 5.9 1 12c0 8.2 11 19 11 19s11-10.8 11-19C23 5.9 18.1 1 12 1z" fill="${color}" stroke="#ffffff" stroke-width="2.2"/><circle cx="12" cy="11.5" r="3.6" fill="#ffffff"/></svg>`,
+      html: `<svg width="${w}" height="${h}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="${color}" fill-opacity="0.9" stroke="#ffffff" stroke-width="2"/></svg>`,
       iconSize: [w, h],
-      iconAnchor: [w / 2, h],
-      popupAnchor: [0, -h + 2]
+      iconAnchor: [w / 2, h / 2],
+      popupAnchor: [0, -h / 2]
     });
   }
 
@@ -465,6 +465,7 @@
         scrollWheelZoom: false
       });
       fitActiveView();
+      map.zoomControl?.setPosition("bottomleft");
       map.on("dragstart", () => { userPanned = true; });
       map.on("resize", () => {
         if (!userPanned) fitActiveView();
@@ -485,7 +486,7 @@
         onEachFeature(feature, layer) {
           const code = feature?.properties?.code;
           if (!code) return;
-          layer.bindTooltip(() => formatStateInfo(code), { sticky: true });
+          if (!L.Browser?.touch) layer.bindTooltip(() => formatStateInfo(code), { sticky: true });
           layer.on("mouseover", () => {
             layer.setStyle({ weight: 2.5, color: "#0c3d68" });
             if (detailEl && !detailEl.dataset.locked) detailEl.textContent = formatStateInfo(code);

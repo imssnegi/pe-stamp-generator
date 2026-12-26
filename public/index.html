@@ -155,11 +155,19 @@
     }
 
     /* Sticky preview card on mobile (and optionally toggleable) */
-    .preview-card.is-pinned {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.14);
+    @media (max-width: 639px) {
+      .preview-card.is-pinned {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 8px 12px;
+        box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.14);
+      }
+      .preview-card.is-pinned .hero-inner { flex-direction: row; justify-content: center; }
+      .preview-card.is-pinned .preview-topbar { margin-bottom: 4px; }
+      .preview-card.is-pinned .paper-stage { width: 76px; max-width: 76px; padding: 3px; }
+      .preview-card.is-pinned .download-stack { display: none; }
+      .preview-card.is-pinned .paper-stage.is-rect { width: 100px; max-width: 100px; }
     }
 
     @media (min-width: 640px) {
@@ -205,7 +213,7 @@
 
     .hero-inner {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       align-items: center;
       gap: 14px;
     }
@@ -222,7 +230,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px;
-      width: 132px;
+      width: min(100%, 300px);
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -233,18 +241,18 @@
     }
 
     .paper-stage.is-rect {
-      width: 156px;
+      width: min(100%, 340px);
     }
 
     #previewCanvas {
       width: 100%;
-      max-width: 116px;
+      max-width: 280px;
       height: auto;
       display: block;
     }
 
     .paper-stage.is-rect #previewCanvas {
-      max-width: 140px;
+      max-width: 320px;
     }
 
     @media (min-width: 640px) {
@@ -456,8 +464,8 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       color: var(--muted);
       cursor: pointer;
     }
@@ -600,28 +608,41 @@
     }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 50;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(8px);
-      background: var(--text);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 8px 14px;
+      display: none;
+      background: #e7f0f7;
+      border: 1px solid #b8cddd;
+      color: #173550;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
       border-radius: 9px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-      transition: opacity 180ms ease, transform 180ms ease;
+      overflow-wrap: anywhere;
     }
 
-    .toast.show {
+    .toast.show { display: block; }
+    .download-stack button:disabled {
       opacity: 1;
-      transform: translateY(0);
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #94a3b8;
+      cursor: not-allowed;
     }
-    .download-stack button:disabled { opacity: .54; cursor: not-allowed; }
+    .field-input::placeholder { color: #475569; opacity: 1; }
+    .field-input:disabled { color: #475569; background: #e2e8f0; }
+    .format-hint { display: block; font-size: 11px; font-weight: 400; line-height: 1.3; }
+    .btn-primary .format-hint { color: inherit; }
+    .privacy-quick { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .pin-btn, .btn-primary, .btn-secondary, .toggle-btn, .finish-btn, .map-view-btn, .field-input { min-height: 44px; }
+    .pin-btn, .btn-secondary, .map-view-btn { min-width: 44px; }
+    .swatch-row { flex-wrap: wrap; }
+    .swatch-btn, #customColor { width: 44px; height: 44px; }
+    .inline-check { min-height: 44px; }
+    .map-canvas .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; }
+    @media (max-width: 639px) {
+      .field-input { font-size: 16px; }
+      .footer-links { display: grid; grid-template-columns: 1fr; }
+      .footer-links a { padding: 5px 0; }
+    }
     .export-status { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
     .export-status[data-draft="true"] { color: var(--notice-text); }
     @media (min-width: 640px) {
@@ -701,7 +722,7 @@
 
     .map-canvas {
       width: 100%;
-      height: 400px;
+      height: clamp(245px, 68vw, 340px);
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #e8eff5;
@@ -777,6 +798,7 @@
         <button id="resetBtn" type="button" class="btn-secondary" style="padding:5px 10px" title="Clear license details and reset export options">Reset</button>
       </div>
     </header>
+    <div id="resetStatus" role="status" aria-live="polite" aria-hidden="true" class="toast"></div>
 
     <!-- Up-top Compliance Notice -->
     <div role="note" aria-label="Compliance notice" class="compliance-banner">
@@ -784,11 +806,11 @@
     </div>
 
     <!-- 1. FIRST: Sticky Mobile-Friendly Live Stamp Preview + Instant Download -->
-    <section id="previewCard" aria-label="Stamp preview and download" class="card preview-card is-pinned">
+    <section id="previewCard" aria-label="Stamp preview and download" class="card preview-card">
       <div class="preview-topbar">
         <span id="previewMeta" class="preview-label">Nevada (NV) · 1.7" (43.2 mm)</span>
-        <button id="pinPreviewBtn" type="button" aria-pressed="true" class="pin-btn" title="Pin preview while scrolling">
-          Pinned
+        <button id="pinPreviewBtn" type="button" aria-pressed="false" class="pin-btn" title="Pin preview while scrolling">
+          Pin preview
         </button>
       </div>
 
@@ -805,15 +827,17 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            Transparent PNG
+            <span>Transparent PNG<span class="format-hint">No background · raster image</span></span>
           </button>
 
           <div class="secondary-row">
-            <button disabled id="downloadPdfBtn" type="button" class="btn-secondary" title="Actual-size PDF with white background">PDF</button>
-            <button disabled id="downloadJpgBtn" type="button" class="btn-secondary">JPEG</button>
-            <button disabled id="downloadSvgBtn" type="button" class="btn-secondary">SVG</button>
-            <button disabled id="copyPngBtn" type="button" class="btn-secondary">Copy</button>
+            <button disabled id="downloadPdfBtn" type="button" class="btn-secondary" title="Actual-size PDF with white background">PDF<span class="format-hint">Actual-size print</span></button>
+            <button disabled id="downloadJpgBtn" type="button" class="btn-secondary">JPEG<span class="format-hint">White background</span></button>
+            <button disabled id="downloadSvgBtn" type="button" class="btn-secondary">SVG<span class="format-hint">Scalable vector</span></button>
+            <button disabled id="copyPngBtn" type="button" class="btn-secondary">Copy<span class="format-hint">Transparent PNG</span></button>
           </div>
+          <div id="toast" role="status" aria-live="polite" aria-hidden="true" class="toast"></div>
+          <div class="privacy-quick">Your seal artwork and license details stay in your browser. Downloads update aggregate totals by board; the map loads OpenStreetMap tiles.</div>
         </div>
       </div>
     </section>
@@ -823,10 +847,10 @@
       <div class="grid-2">
         <div class="field">
           <div class="label-row">
-            <label for="engineerName" class="field-label">Engineer Name</label>
+            <label for="engineerName" class="field-label">Engineer name</label>
             <label class="inline-check">
               <input id="autoUppercase" type="checkbox" checked />
-              ALL CAPS
+              Uppercase name
             </label>
           </div>
           <input
@@ -841,14 +865,14 @@
         </div>
 
         <div class="field">
-          <label for="stateSelect" class="field-label">State / Licensing Board</label>
+          <label for="stateSelect" class="field-label">State / licensing board</label>
           <select id="stateSelect" class="field-input" style="cursor:pointer"></select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="licenseNumber" class="field-label">License / Certificate No.</label>
+          <label for="licenseNumber" class="field-label">License / certificate no.</label>
           <input
             id="licenseNumber"
             type="text"
@@ -862,7 +886,7 @@
 
         <div id="disciplineWrap" class="field">
           <label for="disciplineSelect" class="field-label">
-            Engineering Discipline <span id="disciplineHint" class="hint">(required by board)</span>
+            Engineering discipline <span id="disciplineHint" class="hint">(required by board)</span>
           </label>
           <select id="disciplineSelect" class="field-input" style="cursor:pointer"></select>
           <input
@@ -952,14 +976,14 @@
     <!-- 3. THIRD: Ink Color, Finish & Export Size -->
     <section aria-label="Color and export options" class="card">
       <button id="advancedToggle" type="button" aria-expanded="false" class="toggle-btn">
-        <span>Ink Color, Finish &amp; Export Size</span>
+        <span>Ink color, finish &amp; export size</span>
         <span id="advancedChevron" class="toggle-chevron">Show</span>
       </button>
 
       <div id="advancedBody" class="advanced-body hidden">
         <div class="grid-2" style="align-items:end">
           <div class="field">
-            <span class="field-label">Ink Color</span>
+            <span class="field-label">Ink color</span>
             <div class="swatch-row">
               <button type="button" data-color="#111111" aria-label="Black ink" aria-pressed="true" class="swatch-btn" style="background:#111111"></button>
               <button type="button" data-color="#0B3D91" aria-label="Blueprint navy ink" aria-pressed="false" class="swatch-btn" style="background:#0B3D91"></button>
@@ -987,7 +1011,7 @@
           </div>
 
           <div class="field">
-            <label for="dpiSelect" class="field-label">Export Resolution</label>
+            <label for="dpiSelect" class="field-label">Export resolution</label>
             <select id="dpiSelect" class="field-input" style="cursor:pointer">
               <option value="300">300 DPI (Standard Print)</option>
               <option value="600" selected>600 DPI (High-Res CAD / PDF)</option>
@@ -1021,13 +1045,13 @@
       <div class="map-header">
         <div class="map-title-group">
           <div class="map-title">Seal Downloads Across All 51 Jurisdictions</div>
-          <div class="map-subtitle">Each state download drops a pin inside that state; pin density rises with downloads</div>
+          <div class="map-subtitle">Pins illustrate download activity by selected licensing board, not visitor locations. Zoom in to separate nearby pins.</div>
         </div>
         <div class="map-controls">
           <span id="stateMapSummary" class="map-summary-pill">0 / 51 boards active · 0 pins</span>
           <div class="map-view-toggle" role="group" aria-label="Map region view">
-            <button id="mapViewAllBtn" type="button" aria-pressed="true" class="map-view-btn">All 51</button>
-            <button id="mapViewLowerBtn" type="button" aria-pressed="false" class="map-view-btn">Lower 48</button>
+            <button id="mapViewAllBtn" type="button" aria-pressed="false" class="map-view-btn">All 51</button>
+            <button id="mapViewLowerBtn" type="button" aria-pressed="true" class="map-view-btn">Lower 48</button>
           </div>
         </div>
       </div>
@@ -1037,6 +1061,7 @@
 
       <div class="map-footer-bar">
         <span id="stateMapDetail">Loading state download map…</span>
+        <p class="counter-sub">The global total includes earlier downloads before the map was added. Board counts are recorded separately and may differ; pins are illustrative, not one per export at higher totals.</p>
         <div class="map-legend">
           <span class="legend-item"><span class="legend-dot" style="background:#0f4c81"></span>Downloaded state pins</span>
           <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Your latest pin</span>
@@ -1065,11 +1090,10 @@
     </footer>
   </div>
 
-  <div id="toast" role="status" aria-live="polite" aria-hidden="true" class="toast"></div>
 
   <script src="seal-export.js"></script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script src="/state-map.js?v=fit50"></script>
+  <script src="/state-map.js?v=ux2"></script>
   <script>
     (() => {
       const STATE_SPECS = {
@@ -1101,7 +1125,7 @@
           outerTop: "LICENSED PROFESSIONAL ENGINEER", outerBottom: "STATE OF CALIFORNIA",
           centerLines: ["{NAME}", "{NUMBER}", "{DISCIPLINE}"],
           usesDiscipline: true,
-          note: "Use the name and branch shown on your California certificate. Select an authority only if the board has granted it."
+          note: "Use the name and branch shown on your California certificate."
         },
         CO: {
           name: "Colorado", rule: "4 CCR 730-1 Rule 1.5", dia: "1.625",
@@ -1522,7 +1546,7 @@
         showDimensions: false,
         diameter: 1.7,
         dpi: 600,
-        pinned: true
+        pinned: false
       };
 
       const el = {
@@ -1578,7 +1602,8 @@
         advancedToggle: document.getElementById("advancedToggle"),
         advancedBody: document.getElementById("advancedBody"),
         advancedChevron: document.getElementById("advancedChevron"),
-        toast: document.getElementById("toast")
+        toast: document.getElementById("toast"),
+        resetStatus: document.getElementById("resetStatus")
       };
 
       STATE_CODES.forEach((code) => {
@@ -1698,7 +1723,11 @@
         const number = licenseDigits();
         if (!sizes(code).includes(state.diameter) || ![300,600,1200].includes(state.dpi))
           return "Select an available size and resolution.";
-        if (!/\p{L}/u.test(state.name) || !number || !/\d/.test(number)) return "Enter your licensed name and number.";
+        const missingName = !/\p{L}/u.test(state.name);
+        const missingNumber = !number || !/\d/.test(number);
+        if (missingName && missingNumber) return "Enter your licensed name and license number.";
+        if (missingName) return "Enter your licensed name.";
+        if (missingNumber) return "Enter your license number.";
         if (/^(?:DR|COL)\.?\s/i.test(state.name.trim()) || /\b(?:P\.?E\.?|P\.?S\.?E\.?|S\.?E\.?)\s*$/i.test(state.name))
           return "Remove the professional title from the name field.";
         if (code === "MI" && !/^\d{10}$/.test(state.licenseNumber.trim())) return "Enter all 10 digits, including leading zeros.";
@@ -1727,17 +1756,20 @@
       let toastTimer = null;
       function hideToast() {
         clearTimeout(toastTimer);
-        el.toast.classList.remove("show");
-        el.toast.setAttribute("aria-hidden", "true");
-        el.toast.textContent = "";
+        for (const notice of [el.toast, el.resetStatus]) {
+          if (!notice) continue;
+          notice.classList.remove("show");
+          notice.setAttribute("aria-hidden", "true");
+          notice.textContent = "";
+        }
       }
 
-      function showToast(msg) {
-        el.toast.textContent = msg;
-        el.toast.setAttribute("aria-hidden", "false");
-        el.toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(hideToast, 2200);
+      function showToast(msg, notice = el.toast) {
+        hideToast();
+        notice.textContent = msg;
+        notice.setAttribute("aria-hidden", "false");
+        notice.classList.add("show");
+        toastTimer = setTimeout(hideToast, 5000);
       }
 
       function formatMm(inches) {
@@ -1762,8 +1794,8 @@
         if (!tpl) return "";
         const rawName = fmt(state.name) || "ENGINEER NAME";
         const code = state.stateCode;
-        const rawNum = fmt(state.licenseNumber) || "00000";
-        const bare = fmt(licenseDigits()) || "00000";
+        const rawNum = fmt(state.licenseNumber) || "—";
+        const bare = fmt(licenseDigits()) || "—";
         const disc = fmt(state.discipline);
         const tokens = {
           NAME: rawName,
@@ -2371,8 +2403,8 @@
           condenseX: 0.92
         });
 
-        // Outer ring bottom arc (6 o'clock): "No. 00000" (title case No.)
-        const numText = `No. ${stripNumberPrefixes(fmt(state.licenseNumber)) || "00000"}`;
+        // Outer ring bottom arc (6 o'clock): "No. —" (title case No.)
+        const numText = `No. ${stripNumberPrefixes(fmt(state.licenseNumber)) || "—"}`;
         drawArcText(ctx, numText, cx, cy, 371, {
           isBottom: true,
           maxFontSize: 64,
@@ -2508,7 +2540,7 @@
         const rawName = fmt(state.name) || "ENGINEER NAME";
         drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "500", ink, 0.84, FONT_SANS, true);
 
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, num, cx, 656, 420, 78, 28, "700", ink, 0.84);
       }
 
@@ -2578,7 +2610,7 @@
         });
 
         // Upper center horizontal: Certificate Number (letters acceptable per Exhibit 1A)
-        drawCenteredText(ctx, fmt(state.licenseNumber) || "00000", cx, 408, 420, 56, 26, "400", ink, 0.98, FONT_SANS_REG);
+        drawCenteredText(ctx, fmt(state.licenseNumber) || "—", cx, 408, 420, 56, 26, "400", ink, 0.98, FONT_SANS_REG);
 
         // Lower center horizontal: OREGON
         drawCenteredText(ctx, "OREGON", cx, 596, 420, 58, 26, "400", ink, 0.98, FONT_SANS_REG);
@@ -2648,7 +2680,7 @@
           trackingRatio: 0.24, fontWeight: "900", condenseX: 1
         });
 
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `No ${num}`, cx, 374, 480, 52, 28, "900", ink);
 
         // Star below number, "STATE OF" straight above FLORIDA
@@ -2731,7 +2763,7 @@
         drawCenteredText(ctx, "PROFESSIONAL", cx, 382, 376, 46, 22, "700", ink, 0.80);
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 740, 62, 24, "700", ink, 0.86, FONT_SANS, true);
         drawCenteredText(ctx, "ENGINEER", cx, 618, 292, 42, 22, "700", ink, 0.82);
-        const paNum = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const paNum = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `NO. ${paNum}`, cx, 694, 246, 42, 20, "700", ink, 0.84);
       }
 
@@ -2793,7 +2825,7 @@
         // Name + No. [branch-number] in lower compartment
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 626, 480, 52, 24, "700", ink, 0.84, FONT_SANS, true);
         const branch = ALASKA_BRANCHES[state.discipline] || "XX";
-        const num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "00000");
+        const num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "—");
         drawCenteredText(ctx, `No. ${num}`, cx, 704, 380, 48, 24, "700", ink, 0.86);
       }
 
@@ -2852,7 +2884,7 @@
         drawCenteredText(ctx, "PROFESSIONAL", cx, 524, 480, 44, 22, "700", ink, 0.82);
         drawCenteredText(ctx, "ENGINEER", cx, 578, 440, 42, 22, "700", ink, 0.86);
 
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `No.${num}`, cx, 696, 340, 46, 24, "700", ink, 0.88);
       }
 
@@ -2891,7 +2923,7 @@
           trackingRatio: 0.07, fontWeight: "700", condenseX: 0.86
         });
 
-        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "00000", cx, 356, 420, 56, 26, "700", ink, 0.88);
+        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "—", cx, 356, 420, 56, 26, "700", ink, 0.88);
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 468, 560, 58, 24, "700", ink, 0.84, FONT_SANS, true);
 
         // Dotted signature curve across lower portion per Appendix A
@@ -2949,7 +2981,7 @@
         });
 
         const vaName = fmt(state.name) || "ENGINEER NAME";
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "000000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         if (vaName.length > 20 && vaName.includes(" ")) {
           const parts = splitIntoTwoLines(vaName);
           drawCenteredText(ctx, parts[0], cx, 430, 620, 56, 26, "700", ink, 0.86, FONT_SANS, true);
@@ -3007,7 +3039,7 @@
         drawMonochromeRuns(ctx, portrait, cx + 10, cy - 22, 326, 368, ink);
 
         // Bare certificate number in heavy sans-serif directly beneath the bust
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, num, cx, state.waStructural ? 688 : 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
 
         // Inner circle bottom arc: REGISTERED (PE) or STRUCTURAL ENGINEER (SE) in Roman serif
@@ -3053,7 +3085,7 @@
 
         drawEmblem(ctx, cx, 326, ink, 224, 190);
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG, true);
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `License No. ${num}`, cx, 570, 540, 50, 24, "400", ink, 0.90, FONT_SANS_REG);
         ctx.restore();
       }
@@ -3090,7 +3122,7 @@
           isBottom: false, maxFontSize: 46, minFontSize: 24, maxSpanDeg: 130,
           trackingRatio: 0.08, fontWeight: "700", condenseX: 0.84
         });
-        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "00000", cx, cy, 248, 66, 26, "700", ink, 0.78);
+        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "—", cx, cy, 248, 66, 26, "700", ink, 0.78);
       }
 
       // ================================================================
@@ -3124,7 +3156,7 @@
         } else {
           drawCenteredText(ctx, lines[0], cx, 468, 520, 60, 24, "700", ink, 0.84, FONT_SANS, true);
         }
-        const bare = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const bare = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `E-${bare}`, cx, 578, 420, 54, 24, "700", ink, 0.88);
       }
 
@@ -3162,7 +3194,7 @@
         });
 
         drawCenteredText(ctx, "No.", cx, 466, 260, 44, 22, "700", ink, 0.88);
-        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "00000", cx, 534, 420, 60, 26, "700", ink, 0.88);
+        drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "—", cx, 534, 420, 60, 26, "700", ink, 0.88);
       }
 
       // ================================================================
@@ -3181,7 +3213,7 @@
         drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 178, 780, 68, 28, "700", ink, 0.86, FONT_SANS, true);
         drawAnchor(ctx, cx, 412, ink);
 
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, "No.", 242, 412, 180, 56, 26, "700", ink, 0.88);
         drawCenteredText(ctx, num, 758, 412, 220, 56, 26, "700", ink, 0.88);
 
@@ -3266,7 +3298,7 @@
         ctx.stroke();
 
         ctx.font = `700 36px ${FONT_SANS}`;
-        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "00000";
+        const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         fitLine(num, splitX + 6, y - 8, innerX + innerW - splitX - 6);
         ctx.font = `600 24px ${FONT_SANS}`;
         ctx.fillText("Date", innerX, y + 28);
@@ -3628,10 +3660,10 @@
           ctx.moveTo(690, sigY);
           ctx.lineTo(905, sigY);
           ctx.stroke();
-          ctx.font = `600 26px ${FONT_SANS}`;
+          ctx.font = `600 ${options.preview ? 42 : 26}px ${FONT_SANS}`;
           ctx.textAlign = "left";
-          ctx.fillText("SIGNATURE", 95, sigY + 34);
-          ctx.fillText("DATE", 690, sigY + 34);
+          ctx.fillText("SIGNATURE", 95, sigY + (options.preview ? 48 : 34));
+          ctx.fillText("DATE", 690, sigY + (options.preview ? 48 : 34));
         }
 
         // Optional Rubber Ink Micro-Texture
@@ -3678,10 +3710,10 @@
 
           const mm = (Math.round(state.diameter * 25.4 * 10) / 10).toFixed(1);
           const label = `${spec.layout === "rhode_island" ? "Width" : spec.layout === "oregon" ? "Height" : "Ø"} ${state.diameter}" (${mm} mm)`;
-          ctx.font = `600 28px ${FONT_MONO}`;
+          ctx.font = `600 40px ${FONT_MONO}`;
           const tw = ctx.measureText(label).width;
           ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(cx - tw / 2 - 14, topY - 18, tw + 28, 36);
+          ctx.fillRect(cx - tw / 2 - 14, topY - 25, tw + 28, 50);
           ctx.fillStyle = dimColor;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -3715,7 +3747,8 @@
           width: Math.round(baseW * dpr),
           height: Math.ceil(Math.round(baseW * dpr) * aspect),
           transparentBg: false,
-          showRuler: state.showDimensions && !isRect
+          showRuler: state.showDimensions && !isRect,
+          preview: true
         });
 
         const exp = getExportDimensions();
@@ -3813,7 +3846,7 @@
         }
       }
 
-      function triggerDownload(blob, filename) {
+      function triggerDownload(blob, filename, stateCode) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -3823,7 +3856,7 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
-          window.dispatchEvent(new CustomEvent("seal-downloaded", { detail: { stateCode: state.stateCode } }));
+          window.dispatchEvent(new CustomEvent("seal-downloaded", { detail: { stateCode: stateCode || state.stateCode } }));
         }
         incrementDownloadCount();
       }
@@ -3834,13 +3867,14 @@
         const {width, height} = dimensions;
         const dpi = state.dpi;
         const filename = buildFilename(ext);
+        const stateCode = state.stateCode;
         const offscreen = document.createElement("canvas");
         drawStampToCanvas(offscreen, {width, height, transparentBg});
         offscreen.toBlob(async blob => {
           try {
             if (!blob || blob.type !== mimeType) throw new Error("Encoding failed");
             const file = ext === "pdf" ? SealExport.pdf(blob, dimensions) : await SealExport.withDensity(blob, dpi);
-            triggerDownload(file, filename);
+            triggerDownload(file, filename, stateCode);
             showToast("Downloaded " + filename);
           } catch {
             showToast("Export failed. Please try a lower resolution.");
@@ -3863,7 +3897,7 @@
 
       function syncPinState() {
         el.pinPreviewBtn.setAttribute("aria-pressed", String(state.pinned));
-        el.pinPreviewBtn.textContent = state.pinned ? "Pinned" : "Pin preview";
+        el.pinPreviewBtn.textContent = state.pinned ? "Unpin / expand" : "Pin preview";
         el.previewCard.classList.toggle("is-pinned", state.pinned);
       }
 
@@ -4047,7 +4081,6 @@
 
       el.pinPreviewBtn.addEventListener("click", () => {
         state.pinned = !state.pinned;
-        el.previewCard.classList.toggle("force-pinned", state.pinned);
         syncPinState();
       });
 
@@ -4093,24 +4126,32 @@
         showToast(`Downloaded ${filename}`);
       });
 
-      el.copyPngBtn.addEventListener("click", () => {
+      el.copyPngBtn.addEventListener("click", async () => {
         if (!canExport()) return;
+        if (typeof navigator === "undefined" || !navigator.clipboard || !window.ClipboardItem) {
+          showToast("Clipboard copy is not supported here. Download the PNG instead.");
+          return;
+        }
         const dpi = state.dpi;
         const { width, height } = getExportDimensions();
         const offscreen = document.createElement("canvas");
         drawStampToCanvas(offscreen, { width, height, transparentBg: true, showRuler: false });
-        offscreen.toBlob(async (blob) => {
-          try {
-            if (navigator.clipboard && window.ClipboardItem) {
-              await navigator.clipboard.write([new ClipboardItem({ "image/png": await SealExport.withDensity(blob, dpi) })]);
-              showToast("Copied transparent PNG to clipboard");
-            } else {
-              showToast("Clipboard copy not supported in this browser");
-            }
-          } catch {
-            showToast("Unable to copy. Download the PNG instead.");
-          }
-        }, "image/png");
+        try {
+          const png = new Promise((resolve, reject) => {
+            offscreen.toBlob(blob => {
+              if (!blob || blob.type !== "image/png") reject(new Error("PNG encoding failed"));
+              else resolve(blob);
+            }, "image/png");
+          }).then(blob => SealExport.withDensity(blob, dpi));
+          // Supply a promise to ClipboardItem so write() starts during the click.
+          png.catch(() => {});
+          const write = navigator.clipboard.write([new window.ClipboardItem({ "image/png": png })]);
+          showToast("Copying transparent PNG…");
+          await write;
+          showToast("Copied transparent PNG to clipboard.");
+        } catch {
+          showToast("Unable to copy. Download the PNG instead.");
+        }
       });
 
       el.resetBtn.addEventListener("click", () => {
@@ -4131,7 +4172,7 @@
         syncColorSwatches();
         syncFinishButtons();
         applyState(state.stateCode);
-        showToast("Cleared license details");
+        showToast("Cleared license details", el.resetStatus);
       });
 
       syncColorSwatches();

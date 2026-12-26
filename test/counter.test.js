@@ -141,7 +141,7 @@ test("counter card directly precedes the map, then the unchanged privacy footer"
   assert.match(html, /id="stateMapCard"(?:(?!<\/section>)[\s\S])*?<\/section>\s*<!-- Export guidance and privacy -->\s*<footer class="site-footer">/);
   assert.match(html, /<strong>Privacy:<\/strong> Everything runs locally in your browser\. No names, license numbers, or uploaded images are sent to a server, stored in cookies or local storage, or tracked with analytics\./);
   assert.equal([...html.matchAll(/<script>/g)].length, 1);
-  assert.match(html, /function triggerDownload\(blob, filename\) \{[\s\S]*?incrementDownloadCount\(\);\s*\}/);
+  assert.match(html, /function triggerDownload\(blob, filename, stateCode\) \{[\s\S]*?incrementDownloadCount\(\);\s*\}/);
   assert.match(html, /applyState\("NV"\);\s*loadDownloadCount\(\);/);
 });
 
