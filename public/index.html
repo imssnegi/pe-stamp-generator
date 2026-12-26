@@ -538,6 +538,40 @@
       color: var(--text);
     }
 
+    .counter-card {
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .counter-card { padding: 24px; }
+    }
+
+    .counter-value {
+      font-size: clamp(2.5rem, 7vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      transition: transform 180ms ease;
+    }
+
+    .counter-value.is-bumping { transform: scale(1.06); }
+
+    .counter-label {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .counter-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     footer.site-footer {
       border-top: 1px solid var(--border);
       padding: 14px 4px 8px;
@@ -836,6 +870,13 @@
           </label>
         </div>
       </div>
+    </section>
+
+    <!-- 4. FOURTH: Global Seal Download Counter -->
+    <section id="downloadCounterCard" aria-label="Total seals downloaded" class="card counter-card">
+      <div id="downloadCounterValue" class="counter-value" aria-live="polite">—</div>
+      <div class="counter-label">Seals Downloaded</div>
+      <div class="counter-sub">Total PNG, PDF, JPEG, and SVG exports across all 51 boards</div>
     </section>
 
     <!-- Export guidance and privacy -->
@@ -1360,6 +1401,7 @@
         emblemInput: document.getElementById("emblemInput"),
         emblemResetBtn: document.getElementById("emblemResetBtn"),
         exportStatus: document.getElementById("exportStatus"),
+        downloadCounterValue: document.getElementById("downloadCounterValue"),
         downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         downloadJpgBtn: document.getElementById("downloadJpgBtn"),
         downloadPngBtn: document.getElementById("downloadPngBtn"),
@@ -3553,6 +3595,57 @@
         return `pe-stamp-${slugName}-${state.stateCode.toLowerCase()}.${ext}`;
       }
 
+      let downloadCount = 0;
+      let counterBumpTimer;
+
+      function renderDownloadCount(animate = false) {
+        if (!el.downloadCounterValue) return;
+        el.downloadCounterValue.textContent = downloadCount.toLocaleString("en-US");
+        if (animate) {
+          el.downloadCounterValue.classList.add("is-bumping");
+          clearTimeout(counterBumpTimer);
+          counterBumpTimer = setTimeout(() => {
+            el.downloadCounterValue.classList.remove("is-bumping");
+          }, 180);
+        }
+      }
+
+      async function loadDownloadCount() {
+        if (typeof fetch !== "function") return;
+        try {
+          const response = await fetch("/api/downloads", {
+            method: "GET", cache: "no-store", credentials: "omit"
+          });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (Number.isFinite(data.count) && data.count >= 0) {
+            downloadCount = Math.max(downloadCount, Math.trunc(data.count));
+            renderDownloadCount();
+          }
+        } catch {
+          // The counter must never prevent local seal generation.
+        }
+      }
+
+      async function incrementDownloadCount() {
+        downloadCount += 1;
+        renderDownloadCount(true);
+        if (typeof fetch !== "function") return;
+        try {
+          const response = await fetch("/api/downloads", {
+            method: "POST", cache: "no-store", credentials: "omit", keepalive: true
+          });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (Number.isFinite(data.count) && data.count >= 0) {
+            downloadCount = Math.max(downloadCount, Math.trunc(data.count));
+            renderDownloadCount();
+          }
+        } catch {
+          // Downloads remain available even when the counter is offline.
+        }
+      }
+
       function triggerDownload(blob, filename) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -3562,6 +3655,7 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+        incrementDownloadCount();
       }
 
       function exportRaster(mimeType, ext, transparentBg) {
@@ -3874,6 +3968,7 @@
       syncFinishButtons();
       syncPinState();
       applyState("NV");
+      loadDownloadCount();
     })();
   </script>
 </body>

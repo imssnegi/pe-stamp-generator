@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "DownloadCounter": {
+      "title": "DownloadCounter",
+      "type": "object",
+      "properties": {
+        "count": { "type": "integer" }
+      },
+      "required": ["count"]
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/stats/{statId}": {
+        "schema": { "$ref": "#/entities/DownloadCounter" },
+        "description": "Global download total, written only by the server through IAM."
+      }
+    }
+  }
+}
