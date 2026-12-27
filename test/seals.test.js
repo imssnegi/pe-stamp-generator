@@ -499,3 +499,79 @@ test("top license dropdown switches UI and renders all 51 jurisdictions for Arch
     }
   }
 });
+
+test("WA/OR landscape architecture use the distinct board illustrations and required fields", () => {
+  const app = loadApp();
+  const {state, el} = app;
+  const textOf = svg => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  const saveSample = (name) => {
+    if (!process.env.SEAL_TEST_DIR) return;
+    const canvas = createCanvas(1, 1);
+    app.drawStampToCanvas(canvas, {...app.getExportDimensions(), transparentBg: false});
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, name + ".png"), canvas.toBuffer("image/png"));
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, name + ".svg"), app.generateSvgString());
+  };
+  app.applyLicenseType("landscape_architect");
+  app.applyState("WA");
+  Object.assign(state, {name: "JANE Q. SAMPLE", licenseNumber: "1234", expDate: "2028-06-30"});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  assert.equal(app.getSpec().layout, "washington_landscape");
+  assert.match(el.boardSourceLink.href, /308-13-055/);
+  assert.ok(el.emblemWrap.classList.contains("hidden"), "WA LA uses the authorized tree only");
+  assert.ok(el.registrationWrap.classList.contains("hidden"));
+  assert.ok(!el.expWrap.classList.contains("hidden"));
+  assert.match(el.stateNote.textContent, /Sign adjacent/);
+  const wa = app.generateSvgString(), waText = textOf(wa);
+  assert.match(waText, /STATE OF WASHINGTON/);
+  assert.match(waText, /LICENSED LANDSCAPE ARCHITECT/);
+  assert.match(waText, /JANE Q\. SAMPLE/);
+  assert.match(waText, /NO\. 1234 EXP\. 06\/30\/2028/);
+  assert.doesNotMatch(waText, /REGISTERED|PROFESSIONAL ENGINEER/);
+  assert.doesNotMatch(wa, /<image|data:image|undefined|NaN/);
+  const blankExpiry = (state.expDate = "", app.generateSvgString());
+  assert.match(textOf(blankExpiry), /NO\. 1234 EXP\./);
+  assert.notEqual(blankExpiry, wa);
+  state.expDate = "2028-06-30";
+  saveSample("WA_LA");
+
+  app.applyState("OR");
+  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "998"});
+  assert.match(app.exportIssue(), /original registration date/);
+  assert.ok(!el.registrationWrap.classList.contains("hidden"));
+  assert.ok(!el.expWrap.classList.contains("hidden"));
+  assert.ok(el.orOptionsWrap.classList.contains("hidden"));
+  assert.ok(el.showSigLine.disabled);
+  assert.equal(app.getSpec().layout, "oregon_landscape");
+  assert.deepEqual(Array.from(app.activeSizes()), [1.625]);
+  assert.equal(app.getExportDimensions().inchesW, 1.625);
+  Object.assign(state, {registration: "2017-02-01", expDate: "2028-06-30"});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  const or = app.generateSvgString(), orText = textOf(or);
+  assert.match(orText, /REGISTEREDLANDSCAPE ARCHITECT998Jane Q\. SampleOREGON02\/01\/2017EXPIRES: 06\/30\/2028/);
+  assert.doesNotMatch(orText, /PROFESSIONAL ENGINEER|STATE OF OREGON|SIGNATURE/);
+  assert.match(or, /width="1\.625in"/);
+  assert.doesNotMatch(or, /<image|data:image|undefined|NaN/);
+  saveSample("OR_LA");
+
+  // PE retains its board-authorized designs while preventing a misleading
+  // below-seal signature line that contradicts the over/through-signing rules.
+  app.applyLicenseType("pe");
+  fill(app, "WA");
+  assert.ok(el.showSigLine.disabled);
+  assert.match(el.stateNote.textContent, /sign directly over the seal/i);
+  state.showSigLine = true;
+  assert.equal(app.getExportDimensions().logicalHeight, 1000);
+  assert.doesNotMatch(textOf(app.generateSvgString()), /SIGNATURE/);
+  saveSample("WA_PE");
+  fill(app, "OR");
+  assert.ok(el.showSigLine.disabled);
+  assert.match(el.stateNote.textContent, /Sign through the center gap/);
+  assert.deepEqual(Array.from(app.activeSizes()), [2]);
+  assert.equal(app.getExportDimensions().logicalHeight, 1115);
+  state.showSigLine = true;
+  assert.equal(app.getExportDimensions().logicalHeight, 1115);
+  assert.doesNotMatch(textOf(app.generateSvgString()), /SIGNATURE/);
+  saveSample("OR_PE");
+});

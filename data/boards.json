@@ -684,7 +684,7 @@
     "code": "OR",
     "name": "Oregon",
     "rule": "OAR 820-025-0005 Ex. 1A",
-    "note": "Oregon (OAR 820-025-0005, Exhibit 1A / 1B): Minimum 2\" open split-arch seal with flat horizontal ends. Enable Structural Engineer (Exhibit 1B) to add the arched STRUCTURAL top crest. Choose EXPIRES: or RENEWS: below the lower-left edge.",
+    "note": "Oregon (OAR 820-025-0005, Exhibit 1A / 1B): At least 2\" point-to-point; use the exact board-style split arch and a name matching your board record. Enter your original registration date. Sign through the center gap; add EXPIRES: or RENEWS: and the current date of expiration/renewal. Do not reduce or enlarge on final documents. Structural Engineer adds the Exhibit 1B crest.",
     "defaultSizeIn": 2,
     "templateSizesIn": [
       2
@@ -692,8 +692,8 @@
     "rectangular": false,
     "source": {
       "label": "OAR 820-025-0005",
-      "scope": "Exhibit 1A & 1B layout",
-      "reviewed": "Dec 25, 2026",
+      "scope": "Exhibit 1A & 1B layout and actual size",
+      "reviewed": "Dec 26, 2026",
       "url": "https://www.oregon.gov/osbeels/maintaining/pages/seals-and-signatures.aspx",
       "art": "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf"
     }
@@ -883,7 +883,7 @@
     "code": "WA",
     "name": "Washington",
     "rule": "WAC 196-23-010 (BRPELS)",
-    "note": "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, built-in George Washington portrait, bare certificate number, and REGISTERED (enable Structural Engineer for STRUCTURAL ENGINEER). Any fully legible size is permitted.",
+    "note": "Washington (WAC 196-23-010): Follow the board illustration: name as shown on wall certificate, STATE OF WASHINGTON, bare certificate number, REGISTERED / PROFESSIONAL ENGINEER and portrait. Any fully legible size is permitted. For final documents sign directly over the seal and date the signature (WAC 196-23-020, -070). Structural Engineer uses the board SE illustration.",
     "defaultSizeIn": 1.75,
     "templateSizesIn": [
       1.5,
@@ -897,10 +897,10 @@
     "rectangular": false,
     "source": {
       "label": "WAC 196-23-010",
-      "scope": "BRPELS PE & SE layouts",
-      "reviewed": "Dec 25, 2026",
-      "url": "https://apps.leg.wa.gov/WAC/default.aspx?cite=196-23-010",
-      "art": "https://brpels.wa.gov/licensing/professional-stamps-and-seals"
+      "scope": "WAC PE & SE illustrations; signature",
+      "reviewed": "Dec 26, 2026",
+      "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=196-23-010",
+      "art": "https://app.leg.wa.gov/WAC/default.aspx?cite=196-23-010&pdf=true"
     }
   },
   {
