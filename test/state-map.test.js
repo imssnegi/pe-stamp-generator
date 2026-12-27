@@ -187,13 +187,60 @@ test("pin counts increase with downloads, grow sublinearly, and stay within an e
   assert.ok([...computePinTargets(states, {}).values()].every(value => value === 0));
 });
 
-test("counter precedes map and download event contains only the selected board", () => {
+test("counter precedes map and download event contains only the selected board and license type", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
   assert.ok(html.indexOf('id="downloadCounterCard"') < html.indexOf('id="stateMapCard"'));
-  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js\?v=ux2"><\/script>/);
-  assert.match(html, /window.dispatchEvent\(new CustomEvent\("seal-downloaded", \{ detail: \{ stateCode: stateCode \|\| state.stateCode \} \}\)\);\s*\}\s*incrementDownloadCount\(\);/);
+  assert.match(html, /<script src="\/vendor\/leaflet\/leaflet.js"><\/script>\s*<script src="\/state-map.js\?v=[^"]+"><\/script>/);
+  assert.match(html, /window.dispatchEvent\(new CustomEvent\("seal-downloaded", \{ detail: \{ stateCode: stateCode \|\| state.stateCode, licenseType: type \} \}\)\);\s*\}\s*incrementDownloadCount\(\);/);
+  assert.doesNotMatch(html, /id="mapFootnote"|Each license type keeps its own download counter and jurisdiction map/i);
   const code = fs.readFileSync(path.join(__dirname, "../public/state-map.js"), "utf8");
   assert.match(code, /credentials: "omit",\s*keepalive: true/);
+  assert.doesNotMatch(code, /place the first pin on this map/i);
+});
+
+test("separate per-license state download maps stay isolated in memory, HTTP API, Firestore, and client map switcher", async () => {
+  await withServer(createMemoryStore(10, { NV: 4 }), async base => {
+    await assertJSON(await fetch(base + "/api/state-downloads"), 200, { counts: { NV: 4 } });
+    for (const type of ["architect", "landscape_architect", "land_surveyor"]) {
+      await assertJSON(await fetch(`${base}/api/state-downloads?type=${type}`), 200, { counts: {} });
+    }
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=architect`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stateCode: "CA", licenseType: "architect" })
+    }), 200, { stateCode: "CA", count: 1 });
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=land_surveyor`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stateCode: "TX", licenseType: "land_surveyor" })
+    }), 200, { stateCode: "TX", count: 1 });
+    await assertJSON(await fetch(base + "/api/state-downloads"), 200, { counts: { NV: 4 } });
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=architect`), 200, { counts: { CA: 1 } });
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=landscape_architect`), 200, { counts: {} });
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=land_surveyor`), 200, { counts: { TX: 1 } });
+    await assertJSON(await fetch(`${base}/api/state-downloads?type=invalid`), 400, { error: "Invalid license type" });
+  });
+
+  const root = "projects/test-project/databases/test-db/documents";
+  const seenUrls = [];
+  const store = createFirestoreStore({
+    projectId: "test-project",
+    databaseId: "test-db",
+    fetchImpl: async (url, options) => {
+      if (url.endsWith("/instance/service-accounts/default/token")) {
+        return json({ access_token: "mock", expires_in: 3600 });
+      }
+      seenUrls.push({ url, body: options.body ? JSON.parse(options.body) : null });
+      if (options.method === "GET") {
+        return json({ fields: { counts: { mapValue: { fields: { CA: { integerValue: "2" } } } } } });
+      }
+      return json({ writeResults: [{ transformResults: [{ integerValue: "3" }] }] });
+    }
+  });
+  assert.deepEqual(await store.getStateCounts("architect"), { CA: 2 });
+  assert.equal(await store.incrementStateCount("CA", "architect"), 3);
+  assert.equal(seenUrls[0].url, `https://firestore.googleapis.com/v1/${root}/stats/stateDownloads_architect`);
+  assert.equal(seenUrls[1].body.writes[0].transform.document, `${root}/stats/stateDownloads_architect`);
 });
 
 test("map fits the Lower 48 initially, refits on resize unless dragged, and resets when a view is selected", async () => {

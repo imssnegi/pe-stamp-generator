@@ -41,7 +41,7 @@
             }
           ]
         },
-        "description": "Server-only IAM counters: /stats/downloads (total) and /stats/stateDownloads (per-jurisdiction counts)."
+        "description": "Server-only IAM counters: /stats/downloads and /stats/stateDownloads for PE, plus /stats/downloads_{licenseType} and /stats/stateDownloads_{licenseType} for architect, landscape_architect, and land_surveyor."
       },
       "/stats/downloads": {
         "schema": {

@@ -81,15 +81,73 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
-    h1 {
+    h1.brand-heading {
       margin: 0;
       font-size: 1.125rem;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--text);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .brand-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .brand-select {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      font-family: inherit;
+      font-size: clamp(0.95rem, 3.6vw, 1.125rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--text);
+      background-color: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 34px 8px 12px;
+      min-height: 44px;
+      max-width: 100%;
+      cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .brand-select:hover {
+      border-color: var(--primary);
+      background-color: #f8fbff;
+    }
+
+    .brand-select:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .brand-select-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--primary);
+      transition: transform 0.15s ease;
+    }
+
+    .brand-select-wrap:hover .brand-select-chevron {
+      transform: translateY(-38%);
     }
 
     .badge {
@@ -105,7 +163,7 @@
       white-space: nowrap;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 600px) {
       .badge { display: inline-flex; }
     }
 
@@ -791,7 +849,19 @@
   <div class="container">
     <header>
       <div class="brand-group">
-        <h1>PE Stamp Generator</h1>
+        <h1 class="brand-heading">
+          <span class="brand-select-wrap">
+            <select id="licenseTypeSelect" class="brand-select" aria-label="License type">
+              <option value="pe">PE Stamp Generator</option>
+              <option value="architect">Architect Stamp Generator</option>
+              <option value="landscape_architect">Landscape Architect Stamp Generator</option>
+              <option value="land_surveyor">Land Surveyor Stamp Generator</option>
+            </select>
+            <svg class="brand-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </h1>
         <span id="boardBadge" class="badge">NV · NAC 625.610 (NVBPELS)</span>
       </div>
       <div class="header-right">
@@ -803,7 +873,7 @@
 
     <!-- Up-top Compliance Notice -->
     <div role="note" aria-label="Compliance notice" class="compliance-banner">
-      <strong>For licensed engineers only.</strong> Use your own seal for work under your responsible charge. Check the design and size against your board’s current example. These files contain artwork only. Signing, dating and digital authentication are separate steps.
+      <strong id="complianceLead">For licensed engineers only.</strong> Use your own seal for work under your responsible charge. Check the design and size against your board’s current example. These files contain artwork only. Signing, dating and digital authentication are separate steps.
     </div>
 
     <!-- 1. FIRST: Sticky Mobile-Friendly Live Stamp Preview + Instant Download -->
@@ -843,12 +913,12 @@
       </div>
     </section>
 
-    <!-- 2. SECOND: Engineer Name & State Selection -->
+    <!-- 2. SECOND: Licensee Name & State Selection -->
     <section aria-label="Name and state selection" class="card form-stack">
       <div class="grid-2">
         <div class="field">
           <div class="label-row">
-            <label for="engineerName" class="field-label">Engineer name</label>
+            <label id="licenseeNameLabel" for="engineerName" class="field-label">Engineer name</label>
             <label class="inline-check">
               <input id="autoUppercase" type="checkbox" checked />
               Uppercase name
@@ -939,7 +1009,7 @@
             <option value="EXPIRES" selected>Date label: EXPIRES:</option>
             <option value="RENEWS">Date label: RENEWS:</option>
           </select>
-          <label class="inline-check" style="margin-top:8px">
+          <label id="orStructuralWrap" class="inline-check" style="margin-top:8px">
             <input id="orStructural" type="checkbox" />
             Structural Engineer (Exhibit 1B crest)
           </label>
@@ -1037,15 +1107,15 @@
     <!-- 4. FOURTH: Global Seal Download Counter -->
     <section id="downloadCounterCard" aria-label="Total seals downloaded" class="card counter-card">
       <div id="downloadCounterValue" class="counter-value" aria-live="polite">—</div>
-      <div class="counter-label">Seals Downloaded</div>
-      <div class="counter-sub">Total PNG, PDF, JPEG, and SVG exports across all 51 boards</div>
+      <div id="downloadCounterLabel" class="counter-label">PE Seals Downloaded</div>
+      <div id="downloadCounterSub" class="counter-sub">Total Professional Engineer PNG, PDF, JPEG, and SVG exports across all 51 boards</div>
     </section>
 
     <!-- State Download Map -->
     <section id="stateMapCard" aria-label="Download activity map across all states" class="card map-card">
       <div class="map-header">
         <div class="map-title-group">
-          <div class="map-title">Seal Downloads Across All 51 Jurisdictions</div>
+          <div id="stateMapTitle" class="map-title">PE Seal Downloads Across All 51 Jurisdictions</div>
           <div class="map-subtitle">Pins illustrate download activity by selected licensing board, not visitor locations. Zoom in to separate nearby pins.</div>
         </div>
         <div class="map-controls">
@@ -1061,8 +1131,7 @@
       <div id="stateMap" class="map-canvas" aria-label="Interactive map of US states showing download pins"></div>
 
       <div class="map-footer-bar">
-        <span id="stateMapDetail">Loading state download map…</span>
-        <p class="counter-sub">The global total includes earlier downloads before the map was added. Board counts are recorded separately and may differ; pins are illustrative, not one per export at higher totals.</p>
+        <span id="stateMapDetail"></span>
         <div class="map-legend">
           <span class="legend-item"><span class="legend-dot" style="background:#0f4c81"></span>Downloaded state pins</span>
           <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Your latest pin</span>
@@ -1099,7 +1168,7 @@
 
   <script src="seal-export.js"></script>
   <script src="/vendor/leaflet/leaflet.js"></script>
-  <script src="/state-map.js?v=ux2"></script>
+  <script src="/state-map.js?v=multi2"></script>
   <script>
     (() => {
       const STATE_SPECS = {
@@ -1531,8 +1600,248 @@
       const FONT_SERIF = 'Georgia, "Times New Roman", Times, "Liberation Serif", "DejaVu Serif", serif';
       const FONT_MONO = '"Courier New", Courier, "Liberation Mono", ui-monospace, monospace';
 
-      
+      const LICENSE_TYPES = ["pe", "architect", "landscape_architect", "land_surveyor"];
+      const LICENSE_META = {
+        pe: {
+          optionLabel: "PE Stamp Generator",
+          pageTitle: "PE Stamp Generator | Professional Engineer Seal Artwork",
+          complianceLead: "For licensed engineers only.",
+          previewAria: "Live Professional Engineer stamp preview",
+          nameLabel: "Engineer name",
+          placeholderName: "ENGINEER NAME",
+          filePrefix: "pe-stamp",
+          defaultSlug: "engineer",
+          counterLabel: "PE Seals Downloaded",
+          counterSub: "Total Professional Engineer PNG, PDF, JPEG, and SVG exports across all 51 boards",
+          mapTitle: "PE Seal Downloads Across All 51 Jurisdictions"
+        },
+        architect: {
+          optionLabel: "Architect Stamp Generator",
+          pageTitle: "Architect Stamp Generator | Registered Architect Seal Artwork",
+          complianceLead: "For licensed architects only.",
+          previewAria: "Live Registered Architect stamp preview",
+          nameLabel: "Architect name",
+          placeholderName: "ARCHITECT NAME",
+          filePrefix: "architect-stamp",
+          defaultSlug: "architect",
+          counterLabel: "Architect Seals Downloaded",
+          counterSub: "Total Registered Architect PNG, PDF, JPEG, and SVG exports across all 51 boards",
+          mapTitle: "Architect Seal Downloads Across All 51 Jurisdictions"
+        },
+        landscape_architect: {
+          optionLabel: "Landscape Architect Stamp Generator",
+          pageTitle: "Landscape Architect Stamp Generator | Landscape Architect Seal Artwork",
+          complianceLead: "For licensed landscape architects only.",
+          previewAria: "Live Landscape Architect stamp preview",
+          nameLabel: "Landscape architect name",
+          placeholderName: "LICENSEE NAME",
+          filePrefix: "landscape-architect-stamp",
+          defaultSlug: "landscape-architect",
+          counterLabel: "Landscape Architect Seals Downloaded",
+          counterSub: "Total Landscape Architect PNG, PDF, JPEG, and SVG exports across all 51 boards",
+          mapTitle: "Landscape Architect Seal Downloads Across All 51 Jurisdictions"
+        },
+        land_surveyor: {
+          optionLabel: "Land Surveyor Stamp Generator",
+          pageTitle: "Land Surveyor Stamp Generator | Professional Land Surveyor Seal Artwork",
+          complianceLead: "For licensed land surveyors only.",
+          previewAria: "Live Professional Land Surveyor stamp preview",
+          nameLabel: "Land surveyor name",
+          placeholderName: "SURVEYOR NAME",
+          filePrefix: "land-surveyor-stamp",
+          defaultSlug: "land-surveyor",
+          counterLabel: "Land Surveyor Seals Downloaded",
+          counterSub: "Total Professional Land Surveyor PNG, PDF, JPEG, and SVG exports across all 51 boards",
+          mapTitle: "Land Surveyor Seal Downloads Across All 51 Jurisdictions"
+        }
+      };
+
+      const PROFESSION_TEXT = {
+        architect: {
+          licensedTitle: "LICENSED ARCHITECT",
+          registeredTitle: "REGISTERED ARCHITECT",
+          defaultTitle: "REGISTERED ARCHITECT",
+          titleCase: "Registered Architect",
+          boardScope: "Architect seal preset",
+          roleNoun: "Registered Architect"
+        },
+        landscape_architect: {
+          licensedTitle: "LICENSED LANDSCAPE ARCHITECT",
+          registeredTitle: "REGISTERED LANDSCAPE ARCHITECT",
+          defaultTitle: "LANDSCAPE ARCHITECT",
+          titleCase: "Landscape Architect",
+          boardScope: "Landscape Architect seal preset",
+          roleNoun: "Landscape Architect"
+        },
+        land_surveyor: {
+          licensedTitle: "LICENSED LAND SURVEYOR",
+          registeredTitle: "REGISTERED LAND SURVEYOR",
+          defaultTitle: "PROFESSIONAL LAND SURVEYOR",
+          titleCase: "Professional Land Surveyor",
+          boardScope: "Land Surveyor seal preset",
+          roleNoun: "Professional Land Surveyor"
+        }
+      };
+
+      const PROFESSION_LINKS = {
+        architect: {
+          CA: { label: "16 CCR § 136 (CAB)", scope: "CAB seal rule", reviewed: "Dec 26, 2026", url: "https://www.cab.ca.gov/" },
+          NV: { label: "NAC 623.750 (NSBAIDRD)", scope: "Architect seal rule", reviewed: "Dec 26, 2026", url: "https://nsbaidrd.org/" },
+          OR: { label: "OAR 806-010-0045", scope: "ORBAE seal rule", reviewed: "Dec 26, 2026", url: "https://www.oregon.gov/orbae/Pages/index.aspx" },
+          TX: { label: "22 TAC § 1.102 (TBAEW)", scope: "TBAEW seal design", reviewed: "Dec 26, 2026", url: "https://www.tbae.texas.gov/" },
+          WA: { label: "WAC 308-12-081", scope: "WA Architect Board", reviewed: "Dec 26, 2026", url: "https://dol.wa.gov/professional-licenses/architects" }
+        },
+        landscape_architect: {
+          CA: { label: "16 CCR § 2606 (LATC)", scope: "LATC seal rule", reviewed: "Dec 26, 2026", url: "https://www.latc.ca.gov/" },
+          NV: { label: "NAC 623A.490 (NSBLA)", scope: "NSBLA seal rule", reviewed: "Dec 26, 2026", url: "https://nsbla.nv.gov/" },
+          OR: { label: "OAR 804-030-0000", scope: "OSLAB seal rule", reviewed: "Dec 26, 2026", url: "https://www.oregon.gov/oslab/Pages/index.aspx" },
+          TX: { label: "22 TAC § 3.102 (TBAEW)", scope: "TBAEW seal design", reviewed: "Dec 26, 2026", url: "https://www.tbae.texas.gov/" },
+          WA: { label: "WAC 308-13-150", scope: "WA Landscape Architects", reviewed: "Dec 26, 2026", url: "https://dol.wa.gov/professional-licenses/landscape-architects" }
+        },
+        land_surveyor: {}
+      };
+
+      const PROFESSION_OVERRIDES = {
+        architect: {
+          AL: { rule: "Ala. Admin. Code r. 100-X-5-.01", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["No. {NUMBER}"] },
+          AK: { rule: "12 AAC 36.180(a)", layout: "alaska", usesDiscipline: false, roleTitle: "REGISTERED ARCHITECT", numPrefix: "A-", note: "Alaska (12 AAC 36.180(a)): 1-3/4\" AELS North Star seal with REGISTERED ARCHITECT, open middle signature band, and No. A-[number]." },
+          AZ: { rule: "A.A.C. R4-30-303 App. A", layout: "arizona", usesDiscipline: false, topArcTitle: "Registered Architect", note: "Arizona (R4-30-303 Appendix A): 1-1/2\" three concentric circles, Registered Architect, ARIZONA, U.S.A., CERTIFICATE NO., dotted signature curve, and Date Signed." },
+          AR: { rule: "ASBALAID Rules Ch. 11", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "dotted", innerRatio: 0.65, sideMark: "star", outerTop: "STATE OF ARKANSAS", outerBottom: "REGISTERED ARCHITECT", centerLines: ["{NAME}", "No. {NUMBER}"] },
+          CA: { rule: "16 CCR § 136 (CAB)", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "none", outerTop: "LICENSED ARCHITECT", outerBottom: "STATE OF CALIFORNIA", usesDiscipline: false, usesExp: true, centerLines: ["{NAME}", "No. C-{NUMBER}", "EXP_LINE"], note: "California (16 CCR § 136): 1\" to 2\" circular seal with LICENSED ARCHITECT, STATE OF CALIFORNIA, Name, No. C-[license], and renewal/expiration date." },
+          FL: { rule: "Fla. Admin. Code R. 61G1-16.001", layout: "florida", roleTitle: "REGISTERED ARCHITECT", note: "Florida (61G1-16.001): Circular milled/dotted seal with Name on upper arc, LICENSE / No [number] / STATE OF / FLORIDA inside, and REGISTERED ARCHITECT on lower arc." },
+          GA: { rule: "Ga. Comp. R. & Regs. r. 50-3-.01", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["RA{NUMBER}"] },
+          HI: { rule: "HAR § 16-115-8", usesDiscipline: false, centerLines: ["LICENSED", "PROFESSIONAL", "ARCHITECT", "No. {NUMBER}"] },
+          LA: { rule: "LAC 46:I.1301 (LSBAE)", layout: "louisiana", roleTitle: "REGISTERED ARCHITECT", note: "Louisiana (LAC 46:I.1301): Radial-tick rim, STATE OF LOUISIANA flanked by stars, pelican emblem, Name, License No., and REGISTERED ARCHITECT." },
+          MN: { rule: "Minn. R. 1800.4200 & 1800.4300", layout: "minnesota", certTitle: "Licensed Architect", note: "Minnesota (Minn. R. 1800.4200): 3 × 1.68 in AELSLAGID certification block for a Licensed Architect. Sign and date the completed certification." },
+          MS: { rule: "Miss. Arch. Rule 4.3", innerTop: "REGISTERED", centerLines: ["ARCHITECT", "{NUMBER}"] },
+          MO: { rule: "20 CSR 2030-3.060", centerLines: ["{NAME}", "A-{NUMBER}"] },
+          NE: { rule: "110 NAC Ch. 6", layout: "nebraska", usesDiscipline: false, topArcTitle: "REGISTERED ARCHITECT", numPrefix: "A-", note: "Nebraska (110 NAC Ch. 6): Twisted rope outer border, beaded inner circle, REGISTERED ARCHITECT top, STATE OF NEBRASKA bottom, Name, and A-[number]." },
+          NV: { rule: "NAC 623.750 (NSBAIDRD)", dia: "1.875", sizes: [1.75, 1.875, 2], layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.66, sideMark: "star", outerTop: "STATE OF NEVADA", outerBottom: "REGISTERED ARCHITECT", usesDiscipline: false, usesExp: true, centerLines: ["{NAME}", "No. {NUMBER}", "EXP_LINE"], note: "Nevada (NAC 623.750): Circular Registered Architect seal with STATE OF NEVADA, REGISTERED ARCHITECT, Name, registration number, and expiration line." },
+          NJ: { rule: "N.J.A.C. 13:27-8.6", layout: "new_jersey", roleTitle: "REGISTERED ARCHITECT", note: "New Jersey (N.J.A.C. 13:27-8.6): Double dotted circular seal with STATE OF NEW JERSEY, REGISTERED ARCHITECT, Name, LICENSED, and No. [number]." },
+          NM: { rule: "NMAC 16.30.3.10", dia: "1.75", sizes: [1.5, 1.75, 2], layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "REGISTERED ARCHITECT", outerBottom: "STATE OF NEW MEXICO", centerLines: ["{NAME}", "No. {NUMBER}"] },
+          NY: { rule: "8 NYCRR § 69.5", outerBottom: "REGISTERED ARCHITECT", note: "New York (8 NYCRR § 69.5): Double solid outer ring, solid inner circle, raised side stars, NYSED Coat of Arms, Name above, REGISTERED ARCHITECT below, and bare license number." },
+          NC: { rule: "21 NCAC 02 .0206", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["SEAL", "{NUMBER}"] },
+          OH: { rule: "Ohio Admin. Code 4703-3-01", centerLines: ["{NAME}", "ARC.{NUMBER}"] },
+          OR: { rule: "OAR 806-010-0045 (ORBAE)", dia: "1.75", sizes: [1.5, 1.75, 2], layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "REGISTERED ARCHITECT", outerBottom: "STATE OF OREGON", usesExp: false, centerLines: ["{NAME}", "{NUMBER}"], note: "Oregon (OAR 806-010-0045): Circular ORBAE seal with REGISTERED ARCHITECT, STATE OF OREGON, registrant Name, and registration number." },
+          PA: { rule: "49 Pa. Code § 9.141", dia: "1.75", layout: "standard", outerBorder: "hatched_rope", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "COMMONWEALTH OF PENNSYLVANIA", outerBottom: "REGISTERED ARCHITECT", centerLines: ["{NAME}", "NO. {NUMBER}"], note: "Pennsylvania (49 Pa. Code § 9.141): Circular Commonwealth of Pennsylvania Registered Architect seal with Name and registration number." },
+          RI: { rule: "430-RICR-00-00-1", layout: "rhode_island", usesDiscipline: false, roleTitle: "REGISTERED ARCHITECT", note: "Rhode Island (430-RICR-00-00-1): Square double-border anchor seal with Name, No. [number], STATE OF RHODE ISLAND, and REGISTERED ARCHITECT." },
+          TN: { rule: "T.C.A. § 62-2-306 · Rule 0120-02-.08", innerTop: "REGISTERED ARCHITECT" },
+          TX: { rule: "22 TAC § 1.102 (TBAEW)", layout: "texas", roleTitle: "REGISTERED ARCHITECT", credentialWord: "REGISTERED", note: "Texas (22 TAC § 1.102): 1-1/2\" to 2\" circular Lone Star seal with STATE OF TEXAS top, REGISTERED ARCHITECT bottom, Name in horizontal dotted band, and registration number." },
+          VA: { rule: "18VAC10-20-760(E)", layout: "virginia", roleTitle: "ARCHITECT", note: "Virginia (18VAC10-20-760 E): 2\" diamond-chain outer border, COMMONWEALTH OF VIRGINIA upper arc, Name and Lic. No. centered, and ARCHITECT lower arc." },
+          WA: { rule: "WAC 308-12-081", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "none", outerTop: "STATE OF WASHINGTON", outerBottom: "REGISTERED ARCHITECT", centerLines: ["{NAME}", "{NUMBER}"], noBuiltInEmblem: true, note: "Washington (WAC 308-12-081): Circular Registered Architect seal with STATE OF WASHINGTON, REGISTERED ARCHITECT, Name, and license number." },
+          WY: { rule: "Wyo. Arch. Rules Ch. 5", outerTop: "Registered Architect", preserveTopCase: true }
+        },
+        landscape_architect: {
+          AL: { rule: "Ala. Landscape Arch. Rules", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["No. {NUMBER}", "LANDSCAPE"] },
+          AK: { rule: "12 AAC 36.180(d)", layout: "alaska", usesDiscipline: false, roleTitle: "REGISTERED LANDSCAPE ARCHITECT", numPrefix: "LA-", note: "Alaska (12 AAC 36.180(d)): 1-3/4\" AELS North Star seal with REGISTERED LANDSCAPE ARCHITECT, open signature band, and No. LA-[number]." },
+          AZ: { rule: "A.A.C. R4-30-303 App. A", layout: "arizona", usesDiscipline: false, topArcTitle: "Registered Landscape Architect", note: "Arizona (R4-30-303 Appendix A): 1-1/2\" three concentric circles, Registered Landscape Architect, ARIZONA, U.S.A., CERTIFICATE NO., dotted signature curve, and Date Signed." },
+          AR: { rule: "ASBALAID Rules Ch. 11", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "dotted", innerRatio: 0.65, sideMark: "star", outerTop: "STATE OF ARKANSAS", outerBottom: "LANDSCAPE ARCHITECT", centerLines: ["{NAME}", "No. {NUMBER}"] },
+          CA: { rule: "16 CCR § 2606 (LATC)", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "none", outerTop: "LICENSED LANDSCAPE ARCHITECT", outerBottom: "STATE OF CALIFORNIA", usesDiscipline: false, usesExp: true, centerLines: ["{NAME}", "No. {NUMBER}", "EXP_LINE"], note: "California (16 CCR § 2606): 1\" to 2\" circular LATC seal with LICENSED LANDSCAPE ARCHITECT, STATE OF CALIFORNIA, Name, license number, and renewal/expiration date." },
+          FL: { rule: "Fla. Admin. Code R. 61G10-15.005", layout: "florida", roleTitle: "REGISTERED LANDSCAPE ARCHITECT", note: "Florida (61G10-15.005): Circular milled/dotted seal with Name on upper arc, LICENSE / No [number] / STATE OF / FLORIDA inside, and REGISTERED LANDSCAPE ARCHITECT on lower arc." },
+          GA: { rule: "Ga. Comp. R. & Regs. r. 310-6-.01", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["LA{NUMBER}", "LANDSCAPE"] },
+          HI: { rule: "HAR § 16-115-8", usesDiscipline: false, centerLines: ["LICENSED", "LANDSCAPE", "ARCHITECT", "No. {NUMBER}"] },
+          LA: { rule: "LAC 46:I.1301 (LHSC)", layout: "louisiana", roleTitle: "LANDSCAPE ARCHITECT", note: "Louisiana: Radial-tick rim, STATE OF LOUISIANA flanked by stars, pelican emblem, Name, License No., and LANDSCAPE ARCHITECT." },
+          MN: { rule: "Minn. R. 1800.4200 & 1800.4300", layout: "minnesota", certTitle: "Licensed Landscape Architect", note: "Minnesota (Minn. R. 1800.4200): 3 × 1.68 in AELSLAGID certification block for a Licensed Landscape Architect. Sign and date the completed certification." },
+          MS: { rule: "Miss. Landscape Arch. Rules", innerTop: "REGISTERED LANDSCAPE", centerLines: ["ARCHITECT", "{NUMBER}"] },
+          MO: { rule: "20 CSR 2030-3.060", centerLines: ["{NAME}", "LA-{NUMBER}"] },
+          NE: { rule: "Neb. Rev. Stat. § 81-8,198", layout: "nebraska", usesDiscipline: false, topArcTitle: "PROFESSIONAL LANDSCAPE ARCHITECT", numPrefix: "LA-", note: "Nebraska (§ 81-8,198): Rope outer border, beaded inner circle, PROFESSIONAL LANDSCAPE ARCHITECT top, STATE OF NEBRASKA bottom, Name, and LA-[number]." },
+          NV: { rule: "NAC 623A.490 (NSBLA)", dia: "1.875", sizes: [1.75, 1.875, 2], layout: "standard", outerBorder: "milled", innerRing: "dotted", innerRatio: 0.66, sideMark: "star", outerTop: "STATE OF NEVADA", outerBottom: "LANDSCAPE ARCHITECT", usesDiscipline: false, usesExp: true, centerLines: ["{NAME}", "No. {NUMBER}", "EXP_LINE"], note: "Nevada (NAC 623A.490): Circular Landscape Architect seal with STATE OF NEVADA, LANDSCAPE ARCHITECT, Name, certificate number, and expiration line." },
+          NJ: { rule: "N.J.A.C. 13:27-8.6", layout: "new_jersey", roleTitle: "LICENSED LANDSCAPE ARCHITECT", note: "New Jersey (N.J.A.C. 13:27-8.6): Double dotted circular seal with STATE OF NEW JERSEY, LICENSED LANDSCAPE ARCHITECT, Name, LICENSED, and No. [number]." },
+          NM: { rule: "NMAC 16.44.3.9", dia: "1.75", sizes: [1.5, 1.75, 2], layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "REGISTERED LANDSCAPE ARCHITECT", outerBottom: "STATE OF NEW MEXICO", centerLines: ["{NAME}", "No. {NUMBER}"] },
+          NY: { rule: "8 NYCRR § 79-1.5", outerBottom: "REGISTERED LANDSCAPE ARCHITECT", note: "New York (8 NYCRR § 79-1.5): Double solid outer ring, solid inner circle, raised side stars, NYSED Coat of Arms, Name above, REGISTERED LANDSCAPE ARCHITECT below, and bare license number." },
+          NC: { rule: "21 NCAC 26 .0207", innerTop: "LANDSCAPE", innerBottom: "ARCHITECT", centerLines: ["SEAL", "{NUMBER}"] },
+          OH: { rule: "Ohio Admin. Code 4703:1-1-04", centerLines: ["{NAME}", "LA.{NUMBER}"] },
+          OR: { rule: "OAR 804-030-0000 (OSLAB)", dia: "1.75", sizes: [1.5, 1.75, 2], layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "REGISTERED LANDSCAPE ARCHITECT", outerBottom: "STATE OF OREGON", usesExp: false, centerLines: ["{NAME}", "{NUMBER}"], note: "Oregon (OAR 804-030-0000): Circular OSLAB seal with REGISTERED LANDSCAPE ARCHITECT, STATE OF OREGON, registrant Name, and registration number." },
+          PA: { rule: "49 Pa. Code § 15.53", dia: "1.75", layout: "standard", outerBorder: "hatched_rope", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "COMMONWEALTH OF PENNSYLVANIA", outerBottom: "REGISTERED LANDSCAPE ARCHITECT", centerLines: ["{NAME}", "NO. {NUMBER}"], note: "Pennsylvania (49 Pa. Code § 15.53): Circular Commonwealth of Pennsylvania Registered Landscape Architect seal with Name and registration number." },
+          RI: { rule: "430-RICR-00-00-1", layout: "rhode_island", usesDiscipline: false, roleTitle: "LANDSCAPE ARCHITECT", note: "Rhode Island (430-RICR-00-00-1): Square double-border anchor seal with Name, No. [number], STATE OF RHODE ISLAND, and LANDSCAPE ARCHITECT." },
+          TN: { rule: "T.C.A. § 62-2-306 · Rule 0120-02-.08", innerTop: "LANDSCAPE ARCHITECT" },
+          TX: { rule: "22 TAC § 3.102 (TBAEW)", layout: "texas", roleTitle: "LANDSCAPE ARCHITECT", credentialWord: "REGISTERED", note: "Texas (22 TAC § 3.102): 1-1/2\" to 2\" circular Lone Star seal with STATE OF TEXAS top, LANDSCAPE ARCHITECT bottom, Name in horizontal dotted band, and registration number." },
+          VA: { rule: "18VAC10-20-760(H)", layout: "virginia", roleTitle: "CERTIFIED LANDSCAPE ARCHITECT", note: "Virginia (18VAC10-20-760 H): 2\" diamond-chain outer border, COMMONWEALTH OF VIRGINIA upper arc, Name and Lic. No. centered, and CERTIFIED LANDSCAPE ARCHITECT lower arc." },
+          WA: { rule: "WAC 308-13-150", dia: "1.75", layout: "standard", outerBorder: "solid_double", innerRing: "solid", innerRatio: 0.66, sideMark: "none", outerTop: "STATE OF WASHINGTON", outerBottom: "REGISTERED LANDSCAPE ARCHITECT", centerLines: ["{NAME}", "{NUMBER}"], noBuiltInEmblem: true, note: "Washington (WAC 308-13-150): Circular Registered Landscape Architect seal with STATE OF WASHINGTON, REGISTERED LANDSCAPE ARCHITECT, Name, and license number." },
+          WY: { rule: "Wyo. Landscape Arch. Rules", outerTop: "Landscape Architect", preserveTopCase: true }
+        },
+        land_surveyor: {
+          AL: { rule: "Ala. Admin. Code r. 330-X-11-.02", innerTop: "LICENSED", innerBottom: "LAND SURVEYOR", centerLines: ["No. {NUMBER}", "PROFESSIONAL"] },
+          AK: { rule: "12 AAC 36.180(c)", layout: "alaska", usesDiscipline: false, roleTitle: "REGISTERED LAND SURVEYOR", numPrefix: "LS-", note: "Alaska (12 AAC 36.180(c)): 1-3/4\" AELS North Star seal with REGISTERED LAND SURVEYOR, open middle signature band, and No. LS-[number]." },
+          AZ: { rule: "A.A.C. R4-30-303 App. A", layout: "arizona", usesDiscipline: false, topArcTitle: "Registered Land Surveyor", note: "Arizona (R4-30-303 Appendix A): 1-1/2\" three concentric circles, Registered Land Surveyor, ARIZONA, U.S.A., CERTIFICATE NO., dotted signature curve, and Date Signed." },
+          AR: { rule: "17 CAR § 285-602", layout: "arkansas", roleWord: "SURVEYOR", note: "Arkansas (17 CAR § 285-602): Concentric circular seal with STATE OF ARKANSAS outline, LICENSED / PROFESSIONAL / SURVEYOR, Name, and No.[number]." },
+          CA: { rule: "16 CCR § 411 (BPELSG)", usesDiscipline: false, outerTop: "PROFESSIONAL LAND SURVEYOR", outerBottom: "STATE OF CALIFORNIA", centerLines: ["{NAME}", "No. L {NUMBER}"], note: "California (16 CCR § 411): 1-1/2\" to 2\" circular BPELSG seal with PROFESSIONAL LAND SURVEYOR, STATE OF CALIFORNIA, Name, and No. L [license]." },
+          FL: { rule: "Fla. Admin. Code R. 5J-17.061", layout: "florida", roleTitle: "PROFESSIONAL SURVEYOR AND MAPPER", note: "Florida (5J-17.061): Circular milled/dotted seal with Name on upper arc, LICENSE / No [number] / STATE OF / FLORIDA inside, and PROFESSIONAL SURVEYOR AND MAPPER on lower arc." },
+          GA: { rule: "Ga. Comp. R. & Regs. r. 180-12-.01", innerTop: "REGISTERED", innerBottom: "LAND SURVEYOR", centerLines: ["LS{NUMBER}"] },
+          HI: { rule: "HAR § 16-115-8", usesDiscipline: false, centerLines: ["LICENSED", "PROFESSIONAL", "SURVEYOR", "No. {NUMBER}"] },
+          LA: { rule: "LAC 46:LXI.2701", layout: "louisiana", roleTitle: "PROFESSIONAL LAND SURVEYOR", note: "Louisiana (LAC 46:LXI.2701): 1-5/8\" or 2\" radial-tick rim, STATE OF LOUISIANA flanked by stars, pelican emblem, Name, License No., and PROFESSIONAL LAND SURVEYOR." },
+          MN: { rule: "Minn. R. 1800.4200 & 1800.4300", layout: "minnesota", certTitle: "Licensed Land Surveyor", note: "Minnesota (Minn. R. 1800.4200): 3 × 1.68 in AELSLAGID certification block for a Licensed Land Surveyor. Sign and date the completed certification." },
+          MS: { rule: "Miss. Board Rule 6.2.2", innerTop: "PROFESSIONAL", centerLines: ["LAND SURVEYOR", "{NUMBER}"] },
+          MO: { rule: "20 CSR 2030-3.060", centerLines: ["{NAME}", "PLS-{NUMBER}"] },
+          NE: { rule: "234 NAC Ch. 7", layout: "nebraska", usesDiscipline: false, topArcTitle: "REGISTERED LAND SURVEYOR", numPrefix: "LS-", note: "Nebraska (234 NAC Ch. 7): Twisted rope outer border, beaded inner circle, REGISTERED LAND SURVEYOR top, STATE OF NEBRASKA bottom, Name, and LS-[number]." },
+          NV: { rule: "NAC 625.610 (NVBPELS)", layout: "nevada", usesDiscipline: false, usesExp: true, outerArcTitle: "PROFESSIONAL LAND SURVEYOR-STATE OF NEVADA", bottomLabel: "LAND SURVEYOR", note: "Nevada (NAC 625.610): Approximately 1.7\" NVBPELS seal with PROFESSIONAL LAND SURVEYOR-STATE OF NEVADA, No. [number], Name, Exp: line, and LAND SURVEYOR." },
+          NJ: { rule: "N.J.A.C. 13:40-8.1", layout: "new_jersey", roleTitle: "PROFESSIONAL LAND SURVEYOR", note: "New Jersey (N.J.A.C. 13:40-8.1): 1.5\" double dotted circular seal with STATE OF NEW JERSEY, PROFESSIONAL LAND SURVEYOR, Name, LICENSED, and No. [number]." },
+          NM: { rule: "NMAC 16.39.5.8", layout: "new_mexico", roleTitle: "PROFESSIONAL SURVEYOR", note: "New Mexico (NMAC 16.39.5.8): Three concentric solid circles (1-1/2\", 1\", 1/2\"), Name & PROFESSIONAL SURVEYOR in outer ring, NEW MEXICO in middle ring, and license number centered." },
+          NY: { rule: "8 NYCRR § 68.13", outerBottom: "LICENSED LAND SURVEYOR", note: "New York (8 NYCRR § 68.13): Double solid outer ring, solid inner circle, raised side stars, NYSED Coat of Arms, Name above, LICENSED LAND SURVEYOR below, and bare license number." },
+          NC: { rule: "21 NCAC 56 .1102", innerTop: "PROFESSIONAL", innerBottom: "LAND SURVEYOR", centerLines: ["SEAL", "L-{NUMBER}"] },
+          OH: { rule: "Ohio Admin. Code 4733-23-01", centerLines: ["{NAME}", "S-{NUMBER}"] },
+          OR: { rule: "OAR 820-025-0005 Ex. 2", layout: "oregon", usesExp: true, upperOuterTitle: "REGISTERED", upperInnerTitle: "PROFESSIONAL LAND SURVEYOR", note: "Oregon (OAR 820-025-0005 Exhibit 2): Minimum 2\" OSBEELS split-arch seal with REGISTERED / PROFESSIONAL LAND SURVEYOR, certificate number, OREGON, registration date, Name, and EXPIRES:/RENEWS: below." },
+          PA: { rule: "49 Pa. Code § 37.58 Design B", layout: "pennsylvania", keystoneRole: "LAND SURVEYOR", note: "Pennsylvania (49 Pa. Code § 37.58 Design B): 1-3/4\" rope border, double inner circle, COMMONWEALTH OF PENNSYLVANIA, stepped keystone with Name banner, REGISTERED / PROFESSIONAL above, and LAND SURVEYOR / NO. [number] below." },
+          RI: { rule: "430-RICR-00-00-1", layout: "rhode_island", usesDiscipline: false, roleTitle: "PROFESSIONAL LAND SURVEYOR", note: "Rhode Island (430-RICR-00-00-1): Square double-border anchor seal with Name, No. [number], STATE OF RHODE ISLAND, and PROFESSIONAL LAND SURVEYOR." },
+          TN: { rule: "Rule 0820-01-.10", innerTop: "LAND SURVEYOR" },
+          TX: { rule: "22 TAC § 138.31 (TBPELS)", layout: "texas", roleTitle: "PROFESSIONAL LAND SURVEYOR", credentialWord: "REGISTERED", note: "Texas (22 TAC § 138.31): Maximum 2\" Lone Star seal with STATE OF TEXAS top, REGISTERED inner bottom, PROFESSIONAL LAND SURVEYOR outer bottom, Name in horizontal dotted band, and registration number." },
+          VA: { rule: "18VAC10-20-760(G)", layout: "virginia", roleTitle: "LAND SURVEYOR", note: "Virginia (18VAC10-20-760 G): 2\" diamond-chain outer border, COMMONWEALTH OF VIRGINIA upper arc, Name and Lic. No. centered, and LAND SURVEYOR lower arc." },
+          WA: { rule: "WAC 196-23-010 (BRPELS)", layout: "washington", roleTitle: "PROFESSIONAL LAND SURVEYOR", note: "Washington (WAC 196-23-010): Solid gear-toothed outer rim, Roman serif lettering, George Washington portrait, bare certificate number, REGISTERED, and PROFESSIONAL LAND SURVEYOR." },
+          WY: { rule: "037-5 Wyo. Code R. § 5-1", outerTop: "Professional Land Surveyor", preserveTopCase: true }
+        }
+      };
+
+      function replaceProfessionText(str, prof) {
+        if (!str) return str;
+        return str
+          .replace(/LICENSED PROFESSIONAL ENGINEER/g, prof.licensedTitle)
+          .replace(/REGISTERED PROFESSIONAL ENGINEER/g, prof.registeredTitle)
+          .replace(/PROFESSIONAL ENGINEER/g, prof.defaultTitle)
+          .replace(/REGISTERED ENGINEER/g, prof.registeredTitle)
+          .replace(/Professional Engineer/g, prof.titleCase);
+      }
+
+      function buildProfessionSpecs(type) {
+        const prof = PROFESSION_TEXT[type];
+        const overrides = PROFESSION_OVERRIDES[type] || {};
+        const out = {};
+        for (const [code, base] of Object.entries(STATE_SPECS)) {
+          const custom = overrides[code] || {};
+          const merged = {
+            ...base,
+            usesDiscipline: false,
+            disciplineOptional: false,
+            outerTop: replaceProfessionText(base.outerTop, prof),
+            outerBottom: replaceProfessionText(base.outerBottom, prof),
+            innerTop: replaceProfessionText(base.innerTop, prof),
+            innerBottom: replaceProfessionText(base.innerBottom, prof),
+            centerLines: Array.isArray(base.centerLines)
+              ? base.centerLines
+                  .filter((line) => line !== "{DISCIPLINE}")
+                  .map((line) => replaceProfessionText(line, prof))
+              : undefined,
+            ...custom
+          };
+          if (!custom.note) {
+            merged.note = `${base.name} ${prof.roleNoun} seal preset (${merged.dia}" default diameter). Compare exact wording, border style, and license prefix against your ${base.name} board's current ${prof.roleNoun.toLowerCase()} rules before sealing documents.`;
+          }
+          if (!custom.rule && type !== "land_surveyor") {
+            merged.rule = `${base.name} ${prof.boardScope}`;
+          }
+          out[code] = merged;
+        }
+        return out;
+      }
+
+      const SPECS_BY_TYPE = {
+        pe: STATE_SPECS,
+        architect: buildProfessionSpecs("architect"),
+        landscape_architect: buildProfessionSpecs("landscape_architect"),
+        land_surveyor: buildProfessionSpecs("land_surveyor")
+      };
+
       const state = {
+        licenseType: "pe",
         name: "",
         autoUppercase: true,
         stateCode: "NV",
@@ -1556,6 +1865,9 @@
       };
 
       const el = {
+        licenseTypeSelect: document.getElementById("licenseTypeSelect"),
+        complianceLead: document.getElementById("complianceLead"),
+        licenseeNameLabel: document.getElementById("licenseeNameLabel"),
         engineerName: document.getElementById("engineerName"),
         autoUppercase: document.getElementById("autoUppercase"),
         stateSelect: document.getElementById("stateSelect"),
@@ -1570,6 +1882,7 @@
         expDate: document.getElementById("expDate"),
         orOptionsWrap: document.getElementById("orOptionsWrap"),
         orExpLabel: document.getElementById("orExpLabel"),
+        orStructuralWrap: document.getElementById("orStructuralWrap"),
         orStructural: document.getElementById("orStructural"),
         waOptionsWrap: document.getElementById("waOptionsWrap"),
         waStructural: document.getElementById("waStructural"),
@@ -1599,6 +1912,9 @@
         emblemResetBtn: document.getElementById("emblemResetBtn"),
         exportStatus: document.getElementById("exportStatus"),
         downloadCounterValue: document.getElementById("downloadCounterValue"),
+        downloadCounterLabel: document.getElementById("downloadCounterLabel"),
+        downloadCounterSub: document.getElementById("downloadCounterSub"),
+        stateMapTitle: document.getElementById("stateMapTitle"),
         downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         downloadJpgBtn: document.getElementById("downloadJpgBtn"),
         downloadPngBtn: document.getElementById("downloadPngBtn"),
@@ -1643,6 +1959,11 @@
         WA: "George Washington portrait"
       };
 
+      function optionalEmblemFor(code, spec = getSpec(code)) {
+        if (spec.noBuiltInEmblem) return "";
+        return OPTIONAL_EMBLEMS[code] || "";
+      }
+
       function addOption(select, value, label) {
         const option = document.createElement("option");
         option.value = String(value);
@@ -1680,13 +2001,24 @@
         return SIZES[code] || [Number(STATE_SPECS[code].dia)];
       }
 
+      function activeSizes(code = state.stateCode) {
+        if (state.licenseType === "pe") return sizes(code);
+        const spec = getSpec(code);
+        if (Array.isArray(spec.sizes) && spec.sizes.length) return spec.sizes;
+        if (spec.layout === "minnesota") return [2];
+        const base = sizes(code);
+        const def = Number(spec.dia);
+        return base.includes(def) ? base : [...new Set([def, ...base])].sort((a, b) => a - b);
+      }
+
       function usesDiscipline() {
-        return state.stateCode === "RI" ? Number(licenseDigits()) >= 6366 : getSpec().usesDiscipline;
+        if (state.licenseType !== "pe") return false;
+        return state.stateCode === "RI" ? Number(licenseDigits()) >= 6366 : Boolean(getSpec().usesDiscipline);
       }
 
       function licenseDigits() {
         const input = state.licenseNumber.trim();
-        if (state.stateCode === "CT") return input.replace(/^PEN[.\s-]*/i, "").replace(/^0+(?=\d)/, "");
+        if (state.stateCode === "CT") return input.replace(/^(?:PEN|ARI|LAR|LS)[.\s-]*/i, "").replace(/^0+(?=\d)/, "");
         if (state.stateCode === "WI") return input.replace(/-\d+$/, "");
         return stripNumberPrefixes(input);
       }
@@ -1707,7 +2039,7 @@
       let lastNameMeasureKey = "";
       function nameMeasureKey() {
         return [
-          state.stateCode, state.name, state.autoUppercase, state.diameter,
+          state.licenseType, state.stateCode, state.name, state.autoUppercase, state.diameter,
           state.licenseNumber, state.discipline, state.city, state.region,
           state.registration, state.orStructural, state.waStructural
         ].join("\u001f");
@@ -1726,26 +2058,32 @@
 
       function exportIssue() {
         const code = state.stateCode;
+        const spec = getSpec();
         const number = licenseDigits();
-        if (!sizes(code).includes(state.diameter) || ![300,600,1200].includes(state.dpi))
+        if (!activeSizes(code).includes(state.diameter) || ![300,600,1200].includes(state.dpi))
           return "Select an available size and resolution.";
         const missingName = !/\p{L}/u.test(state.name);
         const missingNumber = !number || !/\d/.test(number);
         if (missingName && missingNumber) return "Enter your licensed name and license number.";
         if (missingName) return "Enter your licensed name.";
         if (missingNumber) return "Enter your license number.";
-        if (/^(?:DR|COL)\.?\s/i.test(state.name.trim()) || /\b(?:P\.?E\.?|P\.?S\.?E\.?|S\.?E\.?)\s*$/i.test(state.name))
+        if (/^(?:DR|COL)\.?\s/i.test(state.name.trim()) || /\b(?:P\.?E\.?|P\.?S\.?E\.?|S\.?E\.?|R\.?A\.?|A\.?I\.?A\.?|P\.?L\.?A\.?|R\.?L\.?A\.?|A\.?S\.?L\.?A\.?|P\.?L\.?S\.?|R\.?P\.?L\.?S\.?|P\.?S\.?M\.?)\s*$/i.test(state.name))
           return "Remove the professional title from the name field.";
-        if (code === "MI" && !/^\d{10}$/.test(state.licenseNumber.trim())) return "Enter all 10 digits, including leading zeros.";
+        if (state.licenseType === "pe" && code === "MI" && !/^\d{10}$/.test(state.licenseNumber.trim()))
+          return "Enter all 10 digits, including leading zeros.";
         if (["TX","AK","RI","CT","WI","HI"].includes(code) && !/^\d+$/.test(number))
           return "Enter only the numeric part of the license.";
-        if (code === "AK" && !/^\d+$/.test(state.licenseNumber.trim())) return "Enter digits only and select the branch separately.";
-        if (usesDiscipline() && (!getSpec().disciplineOptional || code === "RI") && !/\p{L}/u.test(state.discipline))
+        if (state.licenseType === "pe" && code === "AK" && !/^\d+$/.test(state.licenseNumber.trim()))
+          return "Enter digits only and select the branch separately.";
+        if (usesDiscipline() && (!spec.disciplineOptional || code === "RI") && !/\p{L}/u.test(state.discipline))
           return "Choose the discipline on the license.";
-        if (BRANCHES[code] && !BRANCHES[code].includes(state.discipline)) return "Select an available branch.";
-        if (code === "OR" && !state.registration) return "Enter the original registration date.";
-        if (getSpec().usesExp && el.expDate.validity.badInput) return "Complete or clear the expiration date.";
-        if (code === "WI" && (!state.city.trim() || state.city.includes(",") || !/^[a-z]{2}$/i.test(state.region.trim())))
+        if (usesDiscipline() && BRANCHES[code] && !BRANCHES[code].includes(state.discipline))
+          return "Select an available branch.";
+        if (spec.layout === "oregon" && !state.registration)
+          return "Enter the original registration date.";
+        if (spec.usesExp && el.expDate.validity.badInput)
+          return "Complete or clear the expiration date.";
+        if (spec.usesCity && (!state.city.trim() || state.city.includes(",") || !/^[a-z]{2}$/i.test(state.region.trim())))
           return "Enter the city and two-letter state in separate fields.";
         if (EMBLEMS[code] && !state.emblem) return "Add the authorized " + EMBLEMS[code] + " to export.";
         const legibility = nameLegibilityIssue();
@@ -1782,8 +2120,26 @@
         return (Math.round(inches * 25.4 * 10) / 10).toFixed(1);
       }
 
-      function getSpec() {
-        return STATE_SPECS[state.stateCode] || STATE_SPECS.NV;
+      function getSpec(code = state.stateCode) {
+        const table = SPECS_BY_TYPE[state.licenseType] || STATE_SPECS;
+        return table[code] || table.NV;
+      }
+
+      function getBoardLink(code = state.stateCode) {
+        const override = PROFESSION_LINKS[state.licenseType]?.[code];
+        if (override) return override;
+        const base = BOARD_LINKS[code];
+        if (state.licenseType === "pe") return base;
+        return {
+          label: getSpec(code).rule,
+          scope: PROFESSION_TEXT[state.licenseType].boardScope,
+          reviewed: base.reviewed,
+          url: base.url
+        };
+      }
+
+      function placeholderName() {
+        return (LICENSE_META[state.licenseType] || LICENSE_META.pe).placeholderName;
       }
 
       function fmt(str, preserveCase = false) {
@@ -1793,19 +2149,24 @@
       }
 
       function stripNumberPrefixes(raw) {
-        return (raw || "").trim().replace(/^(?:NO\.?\s*|LIC\.?\s*NO\.?\s*|P\.?\s*E\.?[-\s]*|E-)/i, "");
+        const trimmed = (raw || "").trim();
+        if (state.licenseType === "pe") {
+          return trimmed.replace(/^(?:NO\.?\s*|LIC\.?\s*NO\.?\s*|P\.?\s*E\.?[-\s]*|E-)/i, "");
+        }
+        return trimmed.replace(/^(?:NO\.?\s*|LIC\.?\s*NO\.?\s*|ARC\.|LA\.|P\.?\s*L\.?\s*S\.?[-\s]*|R\.?\s*P\.?\s*L\.?\s*S\.?[-\s]*|R\.?\s*A\.?[-\s]*|L\.?\s*A\.?[-\s]*|L\.?\s*S\.?[-\s]*|[ACELS]-\s*|L\s+(?=\d))/i, "");
       }
 
       function resolveTemplate(tpl, spec) {
         if (!tpl) return "";
-        const rawName = fmt(state.name) || "ENGINEER NAME";
+        const rawName = fmt(state.name) || placeholderName();
         const code = state.stateCode;
         const rawNum = fmt(state.licenseNumber) || "—";
         const bare = fmt(licenseDigits()) || "—";
         const disc = fmt(state.discipline);
+        const prefixed = /^(?:PE|RA|LA|LS|PLS-|A-|LA-|LS-|E-|S-|L-|ARC\.|LA\.|No\.\s*(?:C-|L\s))/i.test(tpl);
         const tokens = {
           NAME: rawName,
-          NUMBER: /^(PE|E-)/.test(tpl) || ["CT","WI","HI"].includes(code) ? bare : rawNum,
+          NUMBER: prefixed || ["CT","WI","HI"].includes(code) ? bare : rawNum,
           DISCIPLINE: disc, CITY: fmt(state.city) || "CITY", REGION: state.region.trim().toUpperCase() || "ST",
           BRANCH_ABBR: BRANCH_ABBR_MAP[disc.toUpperCase()] || "?"
         };
@@ -1815,7 +2176,7 @@
       function getExportDimensions() {
         const spec = getSpec();
         const block = spec.layout === "minnesota";
-        const oregonTopExtra = spec.layout === "oregon" && state.orStructural ? 96 : 0;
+        const oregonTopExtra = spec.layout === "oregon" && state.licenseType === "pe" && state.orStructural ? 96 : 0;
         const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const inchesW = block ? 3 : state.diameter;
         const logicalHeight = block ? 560 : 1000 + oregonTopExtra + oregonExtra + (state.showSigLine ? 180 : 0);
@@ -2387,18 +2748,19 @@
       }
 
       // ================================================================
-      // 1. NEVADA (Official NVBPELS NAC 625.610 — Verified against image001.png)
+      // 1. NEVADA (Official NVBPELS NAC 625.610 — PE & PLS)
       // ================================================================
       function drawNevadaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         // Outer hatched rope ring enclosed between two thin concentric circles
         drawHatchedRopeRing(ctx, cx, cy, 466, 428, 72, ink);
 
         // Inner hollow beaded ring (contiguous small open circles)
         drawHollowBeadedCircle(ctx, cx, cy, 310, 80, 10.4, ink);
 
-        // Outer ring upper & side arc (~245 deg): "PROFESSIONAL ENGINEER-STATE OF NEVADA" (no stars!)
+        // Outer ring upper & side arc (~245 deg)
         ctx.fillStyle = ink;
-        drawArcText(ctx, "PROFESSIONAL ENGINEER-STATE OF NEVADA", cx, cy, 369, {
+        drawArcText(ctx, spec.outerArcTitle || "PROFESSIONAL ENGINEER-STATE OF NEVADA", cx, cy, 369, {
           isBottom: false,
           maxFontSize: 66,
           minFontSize: 34,
@@ -2423,7 +2785,7 @@
         });
 
         // Center Field — Upper Area: Name (split cleanly onto 2 lines like "JOHN S." / "DOE")
-        const rawName = fmt(state.name) || "ENGINEER NAME";
+        const rawName = fmt(state.name) || placeholderName();
         const nameLines = rawName.includes(" ") ? splitIntoTwoLines(rawName) : [rawName];
         if (nameLines.length === 2) {
           drawCenteredText(ctx, nameLines[0], cx, 334, 400, 67, 26, "700", ink, 0.86, FONT_SANS, true);
@@ -2459,8 +2821,8 @@
         }
         ctx.restore();
 
-        // Center Field — Bottom Area: Discipline (supports "CIVIL" or 2-line "CIVIL / STRUCTURAL")
-        const disc = fmt(state.discipline) || "DISCIPLINE";
+        // Center Field — Bottom Area: Discipline or fixed profession label
+        const disc = spec.bottomLabel || fmt(state.discipline) || "DISCIPLINE";
         if (disc.includes("/")) {
           const parts = disc.split("/").map((p) => p.trim()).filter(Boolean);
           const l1 = (parts[0] || "") + " /";
@@ -2473,9 +2835,10 @@
       }
 
       // ================================================================
-      // 2. TEXAS (Official TBPELS 22 TAC § 137.31 — Verified against engseal.jpg)
+      // 2. TEXAS (Official TBPELS / TBAEW Lone Star Seal)
       // ================================================================
       function drawTexasSeal(ctx, cx, cy, ink, transparentBg) {
+        const spec = getSpec();
         // Curved rope strands with a small break between adjacent turns.
         ctx.save();
         ctx.strokeStyle = ink;
@@ -2521,16 +2884,18 @@
           ctx.fill();
         }
 
+        const roleTitle = spec.roleTitle || "PROFESSIONAL ENGINEER";
+        const credWord = spec.credentialWord || "LICENSED";
         drawArcText(ctx, "STATE OF TEXAS", cx, cy, 384, {
           isBottom: false, maxFontSize: 74, minFontSize: 34, maxSpanDeg: 98,
           trackingRatio: 0.055, fontWeight: "500", condenseX: 0.77
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 388, {
-          isBottom: true, maxFontSize: 72, minFontSize: 32, maxSpanDeg: 142,
+        drawArcText(ctx, roleTitle, cx, cy, 388, {
+          isBottom: true, maxFontSize: 72, minFontSize: 30, maxSpanDeg: roleTitle.length > 21 ? 158 : 142,
           trackingRatio: 0.045, fontWeight: "500", condenseX: 0.77
         });
-        drawArcText(ctx, "LICENSED", cx, cy, 282, {
-          isBottom: true, maxFontSize: 60, minFontSize: 30, maxSpanDeg: 74,
+        drawArcText(ctx, credWord, cx, cy, 282, {
+          isBottom: true, maxFontSize: 60, minFontSize: 28, maxSpanDeg: credWord.length > 8 ? 88 : 74,
           trackingRatio: 0.06, fontWeight: "500", condenseX: 0.77
         });
 
@@ -2543,7 +2908,7 @@
           ctx.fill();
         });
 
-        const rawName = fmt(state.name) || "ENGINEER NAME";
+        const rawName = fmt(state.name) || placeholderName();
         drawCenteredText(ctx, rawName, cx, cy, 730, 74, 26, "500", ink, 0.84, FONT_SANS, true);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
@@ -2551,9 +2916,10 @@
       }
 
       // ================================================================
-      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Exhibit 1A / 1B Split-Arch)
+      // 3. OREGON (Official OSBEELS OAR 820-025-0005 Split-Arch)
       // ================================================================
       function drawOregonSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
@@ -2568,7 +2934,7 @@
         const aIn = Math.asin(gapY / R_in);
 
         // Exhibit 1B Structural Engineer concentric arched crest atop upper arch
-        if (state.orStructural) {
+        if (state.licenseType === "pe" && state.orStructural) {
           const R_crest = 548;
           const aL = (-131 * Math.PI) / 180;
           const aR = (-49 * Math.PI) / 180;
@@ -2603,16 +2969,23 @@
 
         const bandR = (R_out + R_in) / 2;
 
-        // Upper outer arch: REGISTERED PROFESSIONAL (regular sans-serif)
-        drawArcText(ctx, "REGISTERED PROFESSIONAL", cx, cy, bandR, {
+        // Upper outer arch
+        drawArcText(ctx, spec.upperOuterTitle || "REGISTERED PROFESSIONAL", cx, cy, bandR, {
           isBottom: false, maxFontSize: 66, minFontSize: 28, maxSpanDeg: 158,
           trackingRatio: 0.04, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.96
         });
 
-        // Upper inner arc: ENGINEER (curved clockwise, letter-spaced)
-        drawArcText(ctx, "ENGINEER", cx, cy, 258, {
-          isBottom: false, maxFontSize: 60, minFontSize: 26, maxSpanDeg: 118,
-          trackingRatio: 0.28, fontStack: FONT_SANS_REG, fontWeight: "400", condenseX: 0.98
+        // Upper inner arc
+        const innerRole = spec.upperInnerTitle || "ENGINEER";
+        drawArcText(ctx, innerRole, cx, cy, 258, {
+          isBottom: false,
+          maxFontSize: innerRole === "ENGINEER" ? 60 : 42,
+          minFontSize: innerRole === "ENGINEER" ? 26 : 20,
+          maxSpanDeg: innerRole === "ENGINEER" ? 118 : 146,
+          trackingRatio: innerRole === "ENGINEER" ? 0.28 : 0.04,
+          fontStack: FONT_SANS_REG,
+          fontWeight: "400",
+          condenseX: innerRole === "ENGINEER" ? 0.98 : 0.90
         });
 
         // Upper center horizontal: Certificate Number (letters acceptable per Exhibit 1A)
@@ -2640,9 +3013,10 @@
       }
 
       // ================================================================
-      // 4. FLORIDA (Official FBPE Rule 61G15-23.002)
+      // 4. FLORIDA (Official Florida DBPR / FBPE / FDACS Seal)
       // ================================================================
       function drawFloridaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.lineWidth = 9;
@@ -2658,15 +3032,16 @@
         ctx.restore();
         drawDottedCircle(ctx, cx, cy, 327, 72, 6.6, ink);
 
-        const rawName = fmt(state.name) || "ENGINEER NAME";
+        const rawName = fmt(state.name) || placeholderName();
+        const roleTitle = spec.roleTitle || "PROFESSIONAL ENGINEER";
         ctx.fillStyle = ink;
         drawArcText(ctx, rawName, cx, cy, 380, {
           nameFit: true,
           isBottom: false, maxFontSize: 76, minFontSize: 26, maxSpanDeg: 132,
           trackingRatio: 0.06, fontWeight: "900", condenseX: 1
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 380, {
-          isBottom: true, maxFontSize: 76, minFontSize: 24, maxSpanDeg: 180,
+        drawArcText(ctx, roleTitle, cx, cy, 380, {
+          isBottom: true, maxFontSize: 76, minFontSize: 22, maxSpanDeg: roleTitle.length > 21 ? 196 : 180,
           trackingRatio: 0.05, fontWeight: "900", condenseX: 1
         });
 
@@ -2696,9 +3071,10 @@
       }
 
       // ================================================================
-      // 5. PENNSYLVANIA (Official 49 Pa. Code § 37.58 Design A — Keystone)
+      // 5. PENNSYLVANIA (Official 49 Pa. Code § 37.58 Design A / B — Keystone)
       // ================================================================
       function drawPennsylvaniaSeal(ctx, cx, cy, ink, transparentBg) {
+        const spec = getSpec();
         drawHatchedRopeRing(ctx, cx, cy, 464, 428, 76, ink);
 
         ctx.strokeStyle = ink;
@@ -2722,7 +3098,7 @@
           trackingRatio: 0.07, fontWeight: "700", condenseX: 0.82
         });
 
-        // Stepped keystone silhouette matching 49 Pa. Code § 37.58 Design A
+        // Stepped keystone silhouette matching 49 Pa. Code § 37.58 Design A / B
         const barTop = 440, barBot = 560;
         ctx.save();
         if (!transparentBg) {
@@ -2767,8 +3143,8 @@
 
         drawCenteredText(ctx, "REGISTERED", cx, 290, 266, 36, 20, "700", ink, 0.80);
         drawCenteredText(ctx, "PROFESSIONAL", cx, 382, 376, 46, 22, "700", ink, 0.80);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 740, 62, 24, "700", ink, 0.86, FONT_SANS, true);
-        drawCenteredText(ctx, "ENGINEER", cx, 618, 292, 42, 22, "700", ink, 0.82);
+        drawCenteredText(ctx, fmt(state.name) || placeholderName(), cx, cy, 740, 62, 24, "700", ink, 0.86, FONT_SANS, true);
+        drawCenteredText(ctx, spec.keystoneRole || "ENGINEER", cx, 618, 292, 42, 20, "700", ink, 0.82);
         const paNum = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `NO. ${paNum}`, cx, 694, 246, 42, 20, "700", ink, 0.84);
       }
@@ -2777,6 +3153,7 @@
       // 6. ALASKA (Official 12 AAC 36.180 — North Star + 49TH + Open Band)
       // ================================================================
       function drawAlaskaSeal(ctx, cx, cy, ink, transparentBg) {
+        const spec = getSpec();
         drawRopeBorder(ctx, cx, cy, 456, 64, ink);
 
         const dotR = 7.6;
@@ -2806,11 +3183,12 @@
           ctx.fill();
         }
 
+        const akRole = spec.roleTitle || (state.discipline === "STRUCTURAL" ? "REGISTERED STRUCTURAL ENGINEER" : "REGISTERED PROFESSIONAL ENGINEER");
         drawArcText(ctx, "STATE OF ALASKA", cx, cy, 384, {
           isBottom: false, maxFontSize: 66, minFontSize: 32, maxSpanDeg: 108,
           trackingRatio: 0.055, fontWeight: "700", condenseX: 0.76
         });
-        drawArcText(ctx, state.discipline === "STRUCTURAL" ? "REGISTERED STRUCTURAL ENGINEER" : "REGISTERED PROFESSIONAL ENGINEER", cx, cy, 388, {
+        drawArcText(ctx, akRole, cx, cy, 388, {
           isBottom: true, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 158,
           trackingRatio: 0.04, fontWeight: "700", condenseX: 0.72
         });
@@ -2828,10 +3206,15 @@
         drawCenteredText(ctx, "49TH", cx - 120, 348, 160, 56, 26, "700", ink, 0.84);
 
         // Open middle band is intentionally left blank for signature/date per 12 AAC 36.185(d)
-        // Name + No. [branch-number] in lower compartment
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 626, 480, 52, 24, "700", ink, 0.84, FONT_SANS, true);
-        const branch = ALASKA_BRANCHES[state.discipline] || "XX";
-        const num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "—");
+        // Name + No. [prefix-number] in lower compartment
+        drawCenteredText(ctx, fmt(state.name) || placeholderName(), cx, 626, 480, 52, 24, "700", ink, 0.84, FONT_SANS, true);
+        let num;
+        if (state.licenseType === "pe") {
+          const branch = ALASKA_BRANCHES[state.discipline] || "XX";
+          num = (branch === "SE" ? "" : branch + "-") + (licenseDigits() || "—");
+        } else {
+          num = (spec.numPrefix || "") + (licenseDigits() || "—");
+        }
         drawCenteredText(ctx, `No. ${num}`, cx, 704, 380, 48, 24, "700", ink, 0.86);
       }
 
@@ -2839,6 +3222,7 @@
       // 7. ARKANSAS (Official 17 CAR § 285-602)
       // ================================================================
       function drawArkansasSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.strokeStyle = ink;
         ctx.lineWidth = 4.2;
         for (const radius of [464, 442]) {
@@ -2853,7 +3237,7 @@
           isBottom: false, maxFontSize: 60, minFontSize: 28, maxSpanDeg: 86,
           trackingRatio: 0.07, fontWeight: "700", condenseX: 0.84
         });
-        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 386, {
+        drawArcText(ctx, fmt(state.name) || placeholderName(), cx, cy, 386, {
           nameFit: true,
           isBottom: true, maxFontSize: 56, minFontSize: 24, maxSpanDeg: 146,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
@@ -2888,7 +3272,7 @@
 
         drawCenteredText(ctx, "LICENSED", cx, 470, 440, 42, 22, "700", ink, 0.86);
         drawCenteredText(ctx, "PROFESSIONAL", cx, 524, 480, 44, 22, "700", ink, 0.82);
-        drawCenteredText(ctx, "ENGINEER", cx, 578, 440, 42, 22, "700", ink, 0.86);
+        drawCenteredText(ctx, spec.roleWord || "ENGINEER", cx, 578, 440, 42, 22, "700", ink, 0.86);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `No.${num}`, cx, 696, 340, 46, 24, "700", ink, 0.88);
@@ -2898,6 +3282,7 @@
       // 8. ARIZONA (Official A.A.C. R4-30-303 Appendix A)
       // ================================================================
       function drawArizonaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
         ctx.lineWidth = 6;
@@ -2915,7 +3300,8 @@
 
         const disc = fmt(state.discipline) || "DISCIPLINE";
         const discTitle = disc.charAt(0).toUpperCase() + disc.slice(1).toLowerCase();
-        drawArcText(ctx, `Registered Professional Engineer (${discTitle})`, cx, cy, 395, {
+        const azTop = spec.topArcTitle || `Registered Professional Engineer (${discTitle})`;
+        drawArcText(ctx, azTop, cx, cy, 395, {
           isBottom: false, maxFontSize: 42, minFontSize: 22, maxSpanDeg: 172,
           trackingRatio: 0.04, fontWeight: "700", condenseX: 0.82
         });
@@ -2930,7 +3316,7 @@
         });
 
         drawCenteredText(ctx, stripNumberPrefixes(fmt(state.licenseNumber)) || "—", cx, 356, 420, 56, 26, "700", ink, 0.88);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 468, 560, 58, 24, "700", ink, 0.84, FONT_SANS, true);
+        drawCenteredText(ctx, fmt(state.name) || placeholderName(), cx, 468, 560, 58, 24, "700", ink, 0.84, FONT_SANS, true);
 
         // Dotted signature curve across lower portion per Appendix A
         ctx.save();
@@ -2947,9 +3333,10 @@
       }
 
       // ================================================================
-      // 9. VIRGINIA (Official 18VAC10-20-760 F — Diamond-Chain Border)
+      // 9. VIRGINIA (Official 18VAC10-20-760 — Diamond-Chain Border)
       // ================================================================
       function drawVirginiaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
@@ -2975,18 +3362,19 @@
         }
         ctx.restore();
 
-        // No inner circle, no side stars per 18VAC10-20-760 F
+        const vaRole = spec.roleTitle || "PROFESSIONAL ENGINEER";
+        // No inner circle, no side stars per 18VAC10-20-760
         ctx.fillStyle = ink;
         drawArcText(ctx, "COMMONWEALTH OF VIRGINIA", cx, cy, 366, {
           isBottom: false, maxFontSize: 54, minFontSize: 28, maxSpanDeg: 158,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.78
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 368, {
-          isBottom: true, maxFontSize: 54, minFontSize: 28, maxSpanDeg: 146,
+        drawArcText(ctx, vaRole, cx, cy, 368, {
+          isBottom: true, maxFontSize: 54, minFontSize: 24, maxSpanDeg: vaRole.length > 22 ? 168 : 146,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
 
-        const vaName = fmt(state.name) || "ENGINEER NAME";
+        const vaName = fmt(state.name) || placeholderName();
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         if (vaName.length > 20 && vaName.includes(" ")) {
           const parts = splitIntoTwoLines(vaName);
@@ -3014,6 +3402,9 @@
       }
 
       function drawWashingtonSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
+        const isWaSe = state.licenseType === "pe" && state.waStructural;
+        const waRole = spec.roleTitle || "PROFESSIONAL ENGINEER";
         drawSolidGearRim(ctx, cx, cy, 468, 445, 428, 52, ink);
         ctx.save();
         ctx.strokeStyle = ink;
@@ -3023,14 +3414,14 @@
         ctx.arc(cx, cy, 330, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Outer annular band: Licensee Name (top) & PROFESSIONAL ENGINEER (bottom) in Roman serif
-        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 378, {
+        // Outer annular band: Licensee Name (top) & role title (bottom) in Roman serif
+        drawArcText(ctx, fmt(state.name) || placeholderName(), cx, cy, 378, {
           nameArc: "outer",
           isBottom: false, maxFontSize: 64, minFontSize: 26, maxSpanDeg: 148,
           trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "600", condenseX: 0.95
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 382, {
-          isBottom: true, maxFontSize: 60, minFontSize: 26, maxSpanDeg: 174,
+        drawArcText(ctx, waRole, cx, cy, 382, {
+          isBottom: true, maxFontSize: 60, minFontSize: 24, maxSpanDeg: waRole.length > 21 ? 186 : 174,
           trackingRatio: 0.04, fontStack: FONT_SERIF, fontWeight: "700", condenseX: 0.95
         });
 
@@ -3046,26 +3437,28 @@
 
         // Bare certificate number in heavy sans-serif directly beneath the bust
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
-        drawCenteredText(ctx, num, cx, state.waStructural ? 688 : 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
+        drawCenteredText(ctx, num, cx, isWaSe ? 688 : 698, 300, 56, 24, "900", ink, 0.94, FONT_SANS_HEAVY);
 
-        // Inner circle bottom arc: REGISTERED (PE) or STRUCTURAL ENGINEER (SE) in Roman serif
-        drawArcText(ctx, state.waStructural ? "STRUCTURAL ENGINEER" : "REGISTERED", cx, cy, 286, {
+        // Inner circle bottom arc: REGISTERED or STRUCTURAL ENGINEER (SE) in Roman serif
+        drawArcText(ctx, isWaSe ? "STRUCTURAL ENGINEER" : "REGISTERED", cx, cy, 286, {
           isBottom: true,
-          maxFontSize: state.waStructural ? 42 : 52,
+          maxFontSize: isWaSe ? 42 : 52,
           minFontSize: 22,
-          maxSpanDeg: state.waStructural ? 174 : 104,
-          trackingRatio: state.waStructural ? 0.03 : 0.05,
+          maxSpanDeg: isWaSe ? 174 : 104,
+          trackingRatio: isWaSe ? 0.03 : 0.05,
           fontStack: FONT_SERIF,
-          fontWeight: state.waStructural ? "700" : "600",
-          condenseX: state.waStructural ? 0.90 : 0.96
+          fontWeight: isWaSe ? "700" : "600",
+          condenseX: isWaSe ? 0.90 : 0.96
         });
         ctx.restore();
       }
 
       // ================================================================
-      // 11. LOUISIANA (Official LAC 46:LXI.2701 — Radial Ticks + Pelican)
+      // 11. LOUISIANA (Official Radial Ticks + Pelican)
       // ================================================================
       function drawLouisianaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
+        const laRole = spec.roleTitle || "PROFESSIONAL ENGINEER";
         drawMilledRim(ctx, cx, cy, 464, 434, 116, ink);
         ctx.save();
         ctx.strokeStyle = ink;
@@ -3075,8 +3468,8 @@
           isBottom: false, maxFontSize: 58, minFontSize: 26, maxSpanDeg: 86,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 382, {
-          isBottom: true, maxFontSize: 58, minFontSize: 26, maxSpanDeg: 112,
+        drawArcText(ctx, laRole, cx, cy, 382, {
+          isBottom: true, maxFontSize: 58, minFontSize: 24, maxSpanDeg: laRole.length > 21 ? 136 : 112,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
 
@@ -3090,16 +3483,17 @@
         });
 
         drawEmblem(ctx, cx, 326, ink, 224, 190);
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG, true);
+        drawCenteredText(ctx, fmt(state.name) || placeholderName(), cx, 492, 620, 62, 26, "700", ink, 0.88, FONT_SANS_REG, true);
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
         drawCenteredText(ctx, `License No. ${num}`, cx, 570, 540, 50, 24, "400", ink, 0.90, FONT_SANS_REG);
         ctx.restore();
       }
 
       // ================================================================
-      // 12. NEW MEXICO (Official NMAC 16.39.3.12 — 3 Concentric Circles)
+      // 12. NEW MEXICO (Official NMAC 16.39.3.12 / 16.39.5.8 — 3 Concentric Circles)
       // ================================================================
       function drawNewMexicoSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
         ctx.lineWidth = 7;
@@ -3115,12 +3509,12 @@
         ctx.arc(cx, cy, 463.5 / 3, 0, Math.PI * 2); // 0.5 / 1.5 = 0.3333
         ctx.stroke();
 
-        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 384, {
+        drawArcText(ctx, fmt(state.name) || placeholderName(), cx, cy, 384, {
           nameArc: "outer",
           isBottom: false, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 148,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 384, {
+        drawArcText(ctx, spec.roleTitle || "PROFESSIONAL ENGINEER", cx, cy, 384, {
           isBottom: true, maxFontSize: 50, minFontSize: 24, maxSpanDeg: 152,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
@@ -3132,15 +3526,17 @@
       }
 
       // ================================================================
-      // 13. NEBRASKA (Official 110 NAC Ch. 6 — Discipline in Top Arc + 2 Center Stars)
+      // 13. NEBRASKA (Official 110 NAC Ch. 6 / 234 NAC Ch. 7)
       // ================================================================
       function drawNebraskaSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         drawRopeBorder(ctx, cx, cy, 456, 64, ink);
         drawHollowBeadedCircle(ctx, cx, cy, 310, 82, 8.8, ink);
 
         const disc = fmt(state.discipline) || "DISCIPLINE";
+        const topTitle = spec.topArcTitle || `PROFESSIONAL ${disc} ENGINEER`;
         ctx.fillStyle = ink;
-        drawArcText(ctx, `PROFESSIONAL ${disc} ENGINEER`, cx, cy, 370, {
+        drawArcText(ctx, topTitle, cx, cy, 370, {
           isBottom: false, maxFontSize: 54, minFontSize: 24, maxSpanDeg: 178,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.78
         });
@@ -3154,7 +3550,7 @@
         drawStarPath(ctx, cx, 674, 26, 10.5);
         ctx.fill();
 
-        const rawName = fmt(state.name) || "ENGINEER NAME";
+        const rawName = fmt(state.name) || placeholderName();
         const lines = rawName.includes(" ") ? splitIntoTwoLines(rawName) : [rawName];
         if (lines.length === 2) {
           drawCenteredText(ctx, lines[0], cx, 434, 480, 56, 24, "700", ink, 0.84, FONT_SANS, true);
@@ -3163,13 +3559,16 @@
           drawCenteredText(ctx, lines[0], cx, 468, 520, 60, 24, "700", ink, 0.84, FONT_SANS, true);
         }
         const bare = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
-        drawCenteredText(ctx, `E-${bare}`, cx, 578, 420, 54, 24, "700", ink, 0.88);
+        const numPrefix = spec.numPrefix || "E-";
+        drawCenteredText(ctx, `${numPrefix}${bare}`, cx, 578, 420, 54, 24, "700", ink, 0.88);
       }
 
       // ================================================================
-      // 14. NEW JERSEY (Official N.J.A.C. 13:40-8.1 — Double Dotted + Flanked LICENSED)
+      // 14. NEW JERSEY (Official N.J.A.C. 13:40-8.1 / 13:27-8.6)
       // ================================================================
       function drawNewJerseySeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
+        const njRole = spec.roleTitle || "PROFESSIONAL ENGINEER";
         drawDottedCircle(ctx, cx, cy, 456, 92, 8.2, ink);
         drawDottedCircle(ctx, cx, cy, 314, 68, 6.8, ink);
 
@@ -3178,11 +3577,11 @@
           isBottom: false, maxFontSize: 54, minFontSize: 26, maxSpanDeg: 140,
           trackingRatio: 0.055, fontWeight: "700", condenseX: 0.80
         });
-        drawArcText(ctx, "PROFESSIONAL ENGINEER", cx, cy, 386, {
-          isBottom: true, maxFontSize: 52, minFontSize: 24, maxSpanDeg: 148,
+        drawArcText(ctx, njRole, cx, cy, 386, {
+          isBottom: true, maxFontSize: 52, minFontSize: 22, maxSpanDeg: njRole.length > 21 ? 166 : 148,
           trackingRatio: 0.05, fontWeight: "700", condenseX: 0.80
         });
-        drawArcText(ctx, fmt(state.name) || "ENGINEER NAME", cx, cy, 260, {
+        drawArcText(ctx, fmt(state.name) || placeholderName(), cx, cy, 260, {
           nameArc: "inner",
           isBottom: false, maxFontSize: 46, minFontSize: 22, maxSpanDeg: 136,
           trackingRatio: 0.06, fontWeight: "700", condenseX: 0.84
@@ -3207,6 +3606,7 @@
       // 15. RHODE ISLAND (Official Square Double Border + Anchor Emblem)
       // ================================================================
       function drawRhodeIslandSeal(ctx, cx, cy, ink) {
+        const spec = getSpec();
         ctx.save();
         ctx.strokeStyle = ink;
         ctx.fillStyle = ink;
@@ -3216,7 +3616,7 @@
         ctx.strokeRect(72, 72, 856, 856);
         ctx.restore();
 
-        drawCenteredText(ctx, fmt(state.name) || "ENGINEER NAME", cx, 178, 780, 68, 28, "700", ink, 0.86, FONT_SANS, true);
+        drawCenteredText(ctx, fmt(state.name) || placeholderName(), cx, 178, 780, 68, 28, "700", ink, 0.86, FONT_SANS, true);
         drawAnchor(ctx, cx, 412, ink);
 
         const num = stripNumberPrefixes(fmt(state.licenseNumber)) || "—";
@@ -3225,7 +3625,7 @@
 
         drawCenteredText(ctx, "STATE OF RHODE ISLAND", cx, 560, 760, 42, 22, "700", ink, 0.84);
         drawCenteredText(ctx, "REGISTERED", cx, 648, 740, 52, 24, "700", ink, 0.88);
-        drawCenteredText(ctx, "PROFESSIONAL ENGINEER", cx, 726, 780, 54, 24, "700", ink, 0.82);
+        drawCenteredText(ctx, spec.roleTitle || "PROFESSIONAL ENGINEER", cx, 726, 780, 54, 24, "700", ink, 0.82);
 
         const disc = usesDiscipline() ? fmt(state.discipline) : "";
         if (disc) {
@@ -3237,6 +3637,8 @@
       // 16. MINNESOTA (Official Minn. R. 1800.4200 Rectangular Certification Block)
       // ================================================================
       function drawMinnesotaSeal(ctx, width, height, ink) {
+        const spec = getSpec();
+        const certTitle = spec.certTitle || "Licensed Professional Engineer";
         function fitLine(text, x, baseline, maxWidth) {
           ctx.save();
           ctx.translate(x, baseline);
@@ -3260,7 +3662,7 @@
         const paraLines = [
           "I hereby certify that this plan, specification, or report",
           "was prepared by me or under my direct supervision",
-          "and that I am a duly Licensed Professional Engineer",
+          `and that I am a duly ${certTitle}`,
           "under the laws of the State of Minnesota."
         ];
         let y = pad + 68;
@@ -3281,7 +3683,7 @@
 
         // Typed/Printed Name
         y += 88;
-        const mnName = fmt(state.name) || "ENGINEER NAME";
+        const mnName = fmt(state.name) || placeholderName();
         ctx.font = `700 36px ${FONT_SANS}`;
         const mnScale = Math.min(1, innerW / (ctx.measureText(mnName).width || 1));
         nameFitReports.push({ text: mnName, fontSize: 36, horizontalScale: mnScale });
@@ -3466,7 +3868,7 @@
 
         // Center content (with built-in or uploaded formal crest emblem)
         const code = state.stateCode;
-        if (EMBLEMS[code] || BUILT_IN_EMBLEMS[code]) {
+        if (!spec.noBuiltInEmblem && (EMBLEMS[code] || BUILT_IN_EMBLEMS[code])) {
           const layout = code === "CT" ? { y: cy - 12, w: 300, h: 235, numY: cy + 158 }
             : code === "MD" ? { y: cy + 10, w: 308, h: 308, numY: cy + 216 }
             : code === "NY" ? { y: cy + 8, w: 300, h: 288, numY: cy + 218 }
@@ -3483,7 +3885,7 @@
         const resolvedEntries = (spec.centerLines || [])
           .map((raw) => ({
             raw,
-            text: raw === "—" || raw === "DATE_LINE" ? raw : resolveTemplate(raw, spec)
+            text: raw === "—" || raw === "DATE_LINE" || raw === "EXP_LINE" ? raw : resolveTemplate(raw, spec)
           }))
           .filter((entry) => Boolean(entry.text));
 
@@ -3495,6 +3897,8 @@
             items.push({ type: "rule", h: 12 });
           } else if (line === "DATE_LINE") {
             items.push({ type: "date_line", h: 42 });
+          } else if (line === "EXP_LINE") {
+            items.push({ type: "exp_line", h: 42 });
           } else if (line.length > 17 && line.includes(" ") && resolvedEntries.length <= 3) {
             const parts = splitIntoTwoLines(line);
             items.push({ type: "text", text: parts[0], h: 52, isName });
@@ -3519,8 +3923,9 @@
             ctx.lineTo(cx + half, midY);
             ctx.lineWidth = 3.2;
             ctx.stroke();
-          } else if (it.type === "date_line") {
-            const label = state.stateCode === "WY" ? "Date" : "DATE";
+          } else if (it.type === "date_line" || it.type === "exp_line") {
+            const isExp = it.type === "exp_line";
+            const label = isExp ? "Exp:" : (state.stateCode === "WY" ? "Date" : "DATE");
             ctx.save();
             ctx.fillStyle = ink;
             ctx.strokeStyle = ink;
@@ -3530,11 +3935,16 @@
             const x1 = cx + Math.min(165, availW * 0.44);
             ctx.fillText(label, x0, midY + 10);
             const lw = ctx.measureText(label).width;
+            const lineStart = x0 + lw + 10;
             ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(x0 + lw + 10, midY + 12);
+            ctx.moveTo(lineStart, midY + 12);
             ctx.lineTo(x1, midY + 12);
             ctx.stroke();
+            const expVal = isExp ? dateText(state.expDate) : "";
+            if (expVal) {
+              drawCenteredText(ctx, expVal, (lineStart + x1) / 2, midY - 4, Math.max(80, x1 - lineStart - 10), 28, 18, "700", ink, 0.88);
+            }
             ctx.restore();
           } else {
             drawCenteredText(ctx, it.text, cx, midY, availW, it.h, 18, "700", ink, 0.86, FONT_SANS, Boolean(it.isName));
@@ -3583,7 +3993,7 @@
         }
 
         const rulerMargin = showRuler ? 0.11 : 0;
-        const oregonTopExtra = spec.layout === "oregon" && state.orStructural ? 96 : 0;
+        const oregonTopExtra = spec.layout === "oregon" && state.licenseType === "pe" && state.orStructural ? 96 : 0;
         const oregonExtra = spec.layout === "oregon" ? 115 : 0;
         const sigExtra = state.showSigLine ? 180 : 0;
         const extraH = oregonTopExtra + oregonExtra + sigExtra;
@@ -3780,9 +4190,9 @@
           ctx.fillText("SAMPLE", 0, canvas.width * 0.05);
           ctx.restore();
         }
-        const badgeRule = state.stateCode === "OR" && state.orStructural
+        const badgeRule = state.licenseType === "pe" && state.stateCode === "OR" && state.orStructural
           ? "OAR 820-025-0005 Ex. 1B"
-          : state.stateCode === "WA" && state.waStructural
+          : state.licenseType === "pe" && state.stateCode === "WA" && state.waStructural
           ? "WAC 196-23-010 (SE)"
           : spec.rule;
         el.boardBadge.textContent = state.stateCode + " · " + badgeRule;
@@ -3794,18 +4204,36 @@
       }
 
       function buildFilename(ext) {
-        const slugName = (state.name || "engineer")
+        const meta = LICENSE_META[state.licenseType] || LICENSE_META.pe;
+        const slugName = (state.name || meta.defaultSlug)
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-+|-+$/g, "") || "engineer";
-        return `pe-stamp-${slugName}-${state.stateCode.toLowerCase()}.${ext}`;
+          .replace(/^-+|-+$/g, "") || meta.defaultSlug;
+        return `${meta.filePrefix}-${slugName}-${state.stateCode.toLowerCase()}.${ext}`;
       }
 
       let downloadCount = 0;
+      const downloadCounts = { pe: 0, architect: 0, landscape_architect: 0, land_surveyor: 0 };
+      const downloadCountsLoaded = { pe: false, architect: false, landscape_architect: false, land_surveyor: false };
       let counterBumpTimer;
+
+      function currentCounterType() {
+        const t = typeof state !== "undefined" && state && state.licenseType;
+        return t && Object.prototype.hasOwnProperty.call(downloadCounts, t) ? t : "pe";
+      }
+
+      function counterEndpoint(type) {
+        return type && type !== "pe" ? "/api/downloads?type=" + encodeURIComponent(type) : "/api/downloads";
+      }
 
       function renderDownloadCount(animate = false) {
         if (!el.downloadCounterValue) return;
+        const type = currentCounterType();
+        downloadCount = downloadCounts[type];
+        if (!downloadCountsLoaded[type] && downloadCount === 0 && !animate) {
+          el.downloadCounterValue.textContent = "—";
+          return;
+        }
         el.downloadCounterValue.textContent = downloadCount.toLocaleString("en-US");
         if (animate) {
           el.downloadCounterValue.classList.add("is-bumping");
@@ -3817,16 +4245,22 @@
       }
 
       async function loadDownloadCount() {
+        const type = currentCounterType();
+        renderDownloadCount(false);
         if (typeof fetch !== "function") return;
         try {
-          const response = await fetch("/api/downloads", {
+          const response = await fetch(counterEndpoint(type), {
             method: "GET", cache: "no-store", credentials: "omit"
           });
           if (!response.ok) return;
           const data = await response.json();
           if (Number.isFinite(data.count) && data.count >= 0) {
-            downloadCount = Math.max(downloadCount, Math.trunc(data.count));
-            renderDownloadCount();
+            downloadCounts[type] = Math.max(downloadCounts[type], Math.trunc(data.count));
+            downloadCountsLoaded[type] = true;
+            if (currentCounterType() === type) {
+              downloadCount = downloadCounts[type];
+              renderDownloadCount(false);
+            }
           }
         } catch {
           // The counter must never prevent local seal generation.
@@ -3834,18 +4268,24 @@
       }
 
       async function incrementDownloadCount() {
-        downloadCount += 1;
+        const type = currentCounterType();
+        downloadCounts[type] += 1;
+        downloadCountsLoaded[type] = true;
+        downloadCount = downloadCounts[type];
         renderDownloadCount(true);
         if (typeof fetch !== "function") return;
         try {
-          const response = await fetch("/api/downloads", {
+          const response = await fetch(counterEndpoint(type), {
             method: "POST", cache: "no-store", credentials: "omit", keepalive: true
           });
           if (!response.ok) return;
           const data = await response.json();
           if (Number.isFinite(data.count) && data.count >= 0) {
-            downloadCount = Math.max(downloadCount, Math.trunc(data.count));
-            renderDownloadCount();
+            downloadCounts[type] = Math.max(downloadCounts[type], Math.trunc(data.count));
+            if (currentCounterType() === type) {
+              downloadCount = downloadCounts[type];
+              renderDownloadCount(false);
+            }
           }
         } catch {
           // Downloads remain available even when the counter is offline.
@@ -3862,7 +4302,8 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
-          window.dispatchEvent(new CustomEvent("seal-downloaded", { detail: { stateCode: stateCode || state.stateCode } }));
+          const type = currentCounterType();
+          window.dispatchEvent(new CustomEvent("seal-downloaded", { detail: { stateCode: stateCode || state.stateCode, licenseType: type } }));
         }
         incrementDownloadCount();
       }
@@ -3907,11 +4348,25 @@
         el.previewCard.classList.toggle("is-pinned", state.pinned);
       }
 
+      function syncLicenseTypeUI() {
+        const meta = LICENSE_META[state.licenseType] || LICENSE_META.pe;
+        if (el.licenseTypeSelect) el.licenseTypeSelect.value = state.licenseType;
+        if (typeof document !== "undefined" && "title" in document) document.title = meta.pageTitle;
+        if (el.complianceLead) el.complianceLead.textContent = meta.complianceLead;
+        if (el.licenseeNameLabel) el.licenseeNameLabel.textContent = meta.nameLabel;
+        if (el.previewCanvas && typeof el.previewCanvas.setAttribute === "function") {
+          el.previewCanvas.setAttribute("aria-label", meta.previewAria);
+        }
+        if (el.downloadCounterLabel) el.downloadCounterLabel.textContent = meta.counterLabel;
+        if (el.downloadCounterSub) el.downloadCounterSub.textContent = meta.counterSub;
+        if (el.stateMapTitle) el.stateMapTitle.textContent = meta.mapTitle;
+      }
+
       function applyState(code) {
         hideToast();
         state.stateCode = code;
         const spec = getSpec();
-        // Retain the engineer's name and display preferences, never another
+        // Retain the licensee's name and display preferences, never another
         // jurisdiction's license, dates, discipline, location or artwork.
         for (const key of ["licenseNumber", "discipline", "city", "region", "registration", "expDate"]) state[key] = "";
         for (const key of ["licenseNumber", "disciplineCustom", "cityInput", "region", "registration", "expDate", "emblemInput"]) el[key].value = "";
@@ -3922,20 +4377,21 @@
         el.orExpLabel.value = "EXPIRES";
         el.waStructural.checked = false;
         state.emblem = null;
-        const emblemName = EMBLEMS[code] || OPTIONAL_EMBLEMS[code];
+        const emblemName = EMBLEMS[code] || optionalEmblemFor(code, spec);
         el.emblemWrap.classList.toggle("hidden", !emblemName);
         el.emblemLabel.textContent = EMBLEMS[code] || (emblemName ? `Custom ${emblemName} (optional)` : "");
         el.emblemResetBtn.classList.add("hidden");
         state.diameter = Number(spec.dia);
         el.diameterSelect.innerHTML = "";
-        const block = code === "MN";
-        for (const size of sizes(code)) {
+        const block = spec.layout === "minnesota";
+        const availableSizes = activeSizes(code);
+        for (const size of availableSizes) {
           const medium = code === "OH" ? (size === 1.625 ? " embosser" : " stamp") : "";
           addOption(el.diameterSelect, size, block ? "3 × 1.68 in certification" :
             size + " in (" + formatMm(size) + " mm)" + medium);
         }
         el.diameterSelect.value = String(state.diameter);
-        el.diameterSelect.disabled = sizes(code).length === 1;
+        el.diameterSelect.disabled = availableSizes.length === 1;
         el.showSigLine.disabled = el.showDimensions.disabled = block;
         el.disciplineWrap.classList.toggle("hidden", !usesDiscipline());
         const optional = spec.disciplineOptional && code !== "RI";
@@ -3943,13 +4399,14 @@
         populateDisciplineOptions(optional);
         el.cityWrap.classList.toggle("hidden", !spec.usesCity);
         el.regionWrap.classList.toggle("hidden", !spec.usesCity);
-        el.registrationWrap.classList.toggle("hidden", code !== "OR");
+        el.registrationWrap.classList.toggle("hidden", spec.layout !== "oregon");
         el.expWrap.classList.toggle("hidden", !spec.usesExp);
-        el.orOptionsWrap.classList.toggle("hidden", code !== "OR");
-        el.waOptionsWrap.classList.toggle("hidden", code !== "WA");
+        el.orOptionsWrap.classList.toggle("hidden", spec.layout !== "oregon");
+        if (el.orStructuralWrap) el.orStructuralWrap.classList.toggle("hidden", state.licenseType !== "pe");
+        el.waOptionsWrap.classList.toggle("hidden", !(code === "WA" && state.licenseType === "pe"));
         el.boardBadge.textContent = code + " · " + spec.rule;
         el.stateNote.textContent = spec.note;
-        const link = BOARD_LINKS[code];
+        const link = getBoardLink(code);
         el.boardSourceLink.href = link.url;
         el.boardSourceLink.textContent = link.label + " ↗";
         el.artLink.classList.toggle("hidden", !link.art);
@@ -3958,7 +4415,32 @@
         renderPreview();
       }
 
+      function applyLicenseType(nextType) {
+        const validType = LICENSE_TYPES.includes(nextType) ? nextType : "pe";
+        state.licenseType = validType;
+        syncLicenseTypeUI();
+        applyState(state.stateCode);
+        loadDownloadCount();
+        if (typeof window !== "undefined") {
+          if (window.location && window.history && typeof window.history.replaceState === "function") {
+            const url = new URL(window.location.href);
+            if (validType === "pe") url.searchParams.delete("type");
+            else url.searchParams.set("type", validType);
+            window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+          if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+            window.dispatchEvent(new CustomEvent("license-type-changed", { detail: { licenseType: validType } }));
+          }
+        }
+      }
+
       // Wire events
+      if (el.licenseTypeSelect) {
+        el.licenseTypeSelect.addEventListener("change", (e) => {
+          applyLicenseType(e.target.value);
+        });
+      }
+
       el.engineerName.addEventListener("input", (e) => {
         hideToast();
         state.name = e.target.value;
@@ -3977,7 +4459,7 @@
       el.licenseNumber.addEventListener("input", (e) => {
         hideToast();
         state.licenseNumber = e.target.value;
-        if (state.stateCode === "RI") {
+        if (state.stateCode === "RI" && state.licenseType === "pe") {
           el.disciplineWrap.classList.toggle("hidden", !usesDiscipline());
           if (!usesDiscipline()) {
             state.discipline = el.disciplineCustom.value = "";
@@ -4184,6 +4666,13 @@
       syncColorSwatches();
       syncFinishButtons();
       syncPinState();
+      const requestedType = typeof window !== "undefined" && window.location
+        ? new URLSearchParams(window.location.search).get("type")
+        : null;
+      if (requestedType && LICENSE_TYPES.includes(requestedType)) {
+        state.licenseType = requestedType;
+      }
+      syncLicenseTypeUI();
       const requestedState = typeof window !== "undefined" && window.location
         ? new URLSearchParams(window.location.search).get("state")?.toUpperCase()
         : null;

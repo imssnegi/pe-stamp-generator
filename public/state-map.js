@@ -186,14 +186,44 @@
   const detailEl = document.getElementById("stateMapDetail");
   const viewAllBtn = document.getElementById("mapViewAllBtn");
   const viewLowerBtn = document.getElementById("mapViewLowerBtn");
+  const licenseSelectEl = document.getElementById("licenseTypeSelect");
 
   if (!mapEl) return;
+
+  const LICENSE_NOUNS = {
+    pe: { label: "PE", singular: "PE seal", plural: "PE seals" },
+    architect: { label: "Architect", singular: "Architect seal", plural: "Architect seals" },
+    landscape_architect: { label: "Landscape Architect", singular: "Landscape Architect seal", plural: "Landscape Architect seals" },
+    land_surveyor: { label: "Land Surveyor", singular: "Land Surveyor seal", plural: "Land Surveyor seals" }
+  };
+
+  function resolveInitialLicenseType() {
+    if (typeof window !== "undefined" && window.location && window.location.search) {
+      const param = new URLSearchParams(window.location.search).get("type");
+      if (param && Object.hasOwn(LICENSE_NOUNS, param)) return param;
+    }
+    const domVal = licenseSelectEl && licenseSelectEl.value;
+    if (domVal && Object.hasOwn(LICENSE_NOUNS, domVal)) return domVal;
+    return "pe";
+  }
+
+  function stateDownloadsUrl(type) {
+    return type && type !== "pe"
+      ? `/api/state-downloads?type=${encodeURIComponent(type)}`
+      : "/api/state-downloads";
+  }
 
   const VIEW_ALL_BOUNDS = [[18.7, -179.2], [71.5, -66.8]];
   const VIEW_LOWER48_BOUNDS = [[24.4, -124.9], [49.5, -66.8]];
   const FIT_OPTIONS = { padding: [8, 8], animate: false };
 
-  const stateCounts = {};
+  let activeLicenseType = resolveInitialLicenseType();
+  const countsByType = {
+    pe: {},
+    architect: {},
+    landscape_architect: {},
+    land_surveyor: {}
+  };
   const stateFeatures = new Map(); // code -> { name, code, polygons, totalArea, center }
   const markersByState = new Map(); // code -> L.Marker[]
   let latestHighlight = null; // { code, index }
@@ -201,6 +231,10 @@
   let geoLayer = null;
   let activeView = "lower48";
   let userPanned = false;
+
+  function activeCounts() {
+    return countsByType[activeLicenseType] || countsByType.pe;
+  }
 
   function showError(message) {
     if (!errorEl) return;
@@ -215,15 +249,14 @@
   }
 
   function updateSummary() {
+    const stateCounts = activeCounts();
     let activeStates = 0;
     let totalPins = 0;
-    let totalStateDownloads = 0;
     const targets = computePinTargets(stateFeatures, stateCounts);
     for (const code of stateFeatures.keys()) {
       const count = stateCounts[code] || 0;
       if (count > 0) {
         activeStates++;
-        totalStateDownloads += count;
       }
       totalPins += targets.get(code) || 0;
     }
@@ -231,20 +264,22 @@
       summaryEl.textContent = `${activeStates} / 51 boards active · ${totalPins.toLocaleString("en-US")} ${totalPins === 1 ? "pin" : "pins"}`;
     }
     if (detailEl && !detailEl.dataset.locked) {
-      detailEl.textContent = activeStates === 0
-        ? "Download any state’s seal above to place the first pin on the map."
-        : `Showing ${totalPins.toLocaleString("en-US")} pins across ${activeStates} ${activeStates === 1 ? "jurisdiction" : "jurisdictions"} (${totalStateDownloads.toLocaleString("en-US")} mapped ${totalStateDownloads === 1 ? "download" : "downloads"}). Click any state or pin for details.`;
+      detailEl.textContent = "";
     }
   }
 
   function formatStateInfo(code) {
+    const stateCounts = activeCounts();
+    const noun = LICENSE_NOUNS[activeLicenseType] || LICENSE_NOUNS.pe;
     const geo = stateFeatures.get(code);
     const name = geo?.name || code;
     const count = stateCounts[code] || 0;
-    return `${name} (${code}): ${count.toLocaleString("en-US")} ${count === 1 ? "download" : "downloads"}`;
+    return `${name} (${code}): ${count.toLocaleString("en-US")} ${noun.label} ${count === 1 ? "download" : "downloads"}`;
   }
 
   function popupHtml(code) {
+    const stateCounts = activeCounts();
+    const noun = LICENSE_NOUNS[activeLicenseType] || LICENSE_NOUNS.pe;
     const geo = stateFeatures.get(code);
     const name = geo?.name || code;
     const count = stateCounts[code] || 0;
@@ -260,7 +295,7 @@
 
     const body = document.createElement("div");
     body.style.color = "#475569";
-    body.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? "seal downloaded" : "seals downloaded"}`;
+    body.textContent = `${count.toLocaleString("en-US")} ${count === 1 ? noun.singular : noun.plural} downloaded`;
 
     wrapper.appendChild(title);
     wrapper.appendChild(body);
@@ -284,6 +319,7 @@
   }
 
   function styleFeature(feature) {
+    const stateCounts = activeCounts();
     const code = feature?.properties?.code;
     const count = stateCounts[code] || 0;
     if (count <= 0) {
@@ -322,6 +358,7 @@
     if (!map || typeof L === "undefined") return;
     if (geoLayer) geoLayer.setStyle(styleFeature);
 
+    const stateCounts = activeCounts();
     const targets = computePinTargets(stateFeatures, stateCounts);
     if (latestHighlight) {
       latestHighlight.index = Math.max(0, (targets.get(latestHighlight.code) || 1) - 1);
@@ -369,42 +406,92 @@
     }
   }
 
-  async function recordStateDownload(stateCode) {
+  function mergeLoadedCounts(type, incoming) {
+    const bucket = countsByType[type];
+    if (!bucket || !incoming || typeof incoming !== "object") return;
+    for (const [code, val] of Object.entries(incoming)) {
+      if (stateFeatures.has(code) && Number.isFinite(val) && val >= 0) {
+        bucket[code] = Math.max(bucket[code] || 0, Math.trunc(val));
+      }
+    }
+  }
+
+  async function loadCountsForType(type) {
+    try {
+      const response = await fetch(stateDownloadsUrl(type), { cache: "no-store", credentials: "omit" });
+      if (!response.ok) {
+        if (activeLicenseType === type) showError("Unable to load saved state download counts.");
+        return;
+      }
+      const countsData = await response.json();
+      mergeLoadedCounts(type, countsData?.counts);
+      if (activeLicenseType === type) {
+        hideError();
+        syncPins();
+      }
+    } catch {
+      if (activeLicenseType === type) showError("Unable to load saved state download counts.");
+    }
+  }
+
+  async function recordStateDownload(stateCode, requestedType) {
     if (!/^[A-Z]{2}$/.test(stateCode) || (stateFeatures.size && !stateFeatures.has(stateCode))) return;
-    const nextCount = (stateCounts[stateCode] || 0) + 1;
-    stateCounts[stateCode] = nextCount;
-    const targetPins = computePinTargets(stateFeatures, stateCounts).get(stateCode) || 1;
-    latestHighlight = { code: stateCode, index: Math.max(0, targetPins - 1) };
-    syncPins();
+    const type = requestedType && Object.hasOwn(LICENSE_NOUNS, requestedType) ? requestedType : activeLicenseType;
+    const bucket = countsByType[type];
+    bucket[stateCode] = (bucket[stateCode] || 0) + 1;
+    if (type === activeLicenseType) {
+      const targetPins = computePinTargets(stateFeatures, bucket).get(stateCode) || 1;
+      latestHighlight = { code: stateCode, index: Math.max(0, targetPins - 1) };
+      syncPins();
+    }
 
     try {
-      const response = await fetch("/api/state-downloads", {
+      const payload = type === "pe" ? { stateCode } : { stateCode, licenseType: type };
+      const response = await fetch(stateDownloadsUrl(type), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stateCode }),
+        body: JSON.stringify(payload),
         cache: "no-store",
         credentials: "omit",
         keepalive: true
       });
       if (!response.ok) {
-        showError("Unable to save the state download count. Your seal download is unaffected.");
+        if (type === activeLicenseType) {
+          showError("Unable to save the state download count. Your seal download is unaffected.");
+        }
         return;
       }
       const data = await response.json();
       if (data?.stateCode === stateCode && Number.isFinite(data.count) && data.count >= 0) {
-        stateCounts[stateCode] = Math.max(stateCounts[stateCode] || 0, Math.trunc(data.count));
-        syncPins();
+        bucket[stateCode] = Math.max(bucket[stateCode] || 0, Math.trunc(data.count));
+        if (type === activeLicenseType) syncPins();
       }
     } catch {
-      showError("Unable to save the state download count. Your seal download is unaffected.");
+      if (type === activeLicenseType) {
+        showError("Unable to save the state download count. Your seal download is unaffected.");
+      }
     }
   }
 
   window.addEventListener("seal-downloaded", event => {
     const code = event?.detail?.stateCode;
+    const type = event?.detail?.licenseType;
     if (typeof code === "string" && code) {
-      recordStateDownload(code);
+      recordStateDownload(code, type);
     }
+  });
+
+  window.addEventListener("license-type-changed", event => {
+    const nextType = event?.detail?.licenseType;
+    if (typeof nextType !== "string" || !Object.hasOwn(LICENSE_NOUNS, nextType)) return;
+    if (nextType === activeLicenseType) return;
+    activeLicenseType = nextType;
+    latestHighlight = null;
+    if (detailEl) delete detailEl.dataset.locked;
+    if (map && typeof map.closePopup === "function") map.closePopup();
+    hideError();
+    syncPins();
+    loadCountsForType(nextType);
   });
 
   function fitActiveView() {
@@ -425,10 +512,11 @@
   if (viewLowerBtn) viewLowerBtn.addEventListener("click", () => setMapView("lower48"));
 
   async function init() {
+    const initType = activeLicenseType;
     try {
       const [geoRes, countsRes] = await Promise.all([
         fetch("/api/us-states.geojson", { credentials: "omit" }),
-        fetch("/api/state-downloads", { cache: "no-store", credentials: "omit" })
+        fetch(stateDownloadsUrl(initType), { cache: "no-store", credentials: "omit" })
       ]);
 
       const geojson = geoRes.ok ? await geoRes.json() : null;
@@ -444,11 +532,7 @@
 
       if (countsRes.ok) {
         const countsData = await countsRes.json();
-        for (const [code, val] of Object.entries(countsData?.counts || {})) {
-          if (stateFeatures.has(code) && Number.isFinite(val) && val >= 0) {
-            stateCounts[code] = Math.max(stateCounts[code] || 0, Math.trunc(val));
-          }
-        }
+        mergeLoadedCounts(initType, countsData?.counts);
       }
       updateSummary();
 

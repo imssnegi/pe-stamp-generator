@@ -195,3 +195,38 @@ test("client counter is optimistic, sends only anonymous increments and never go
   await flush();
   assert.equal(counterValue.textContent, "50");
 });
+
+test("each license type maintains an isolated global download counter in HTTP API and Firestore", async () => {
+  await withServer(createMemoryStore(41), async base => {
+    await assertResponse(await fetch(base + "/api/downloads"), 200, { count: 41 });
+    await assertResponse(await fetch(base + "/api/downloads?type=pe"), 200, { count: 41 });
+    for (const type of ["architect", "landscape_architect", "land_surveyor"]) {
+      await assertResponse(await fetch(`${base}/api/downloads?type=${type}`), 200, { count: 0 });
+    }
+    await assertResponse(await fetch(base + "/api/downloads?type=architect", { method: "POST" }), 200, { count: 1 });
+    await assertResponse(await fetch(base + "/api/downloads?type=architect", { method: "POST" }), 200, { count: 2 });
+    await assertResponse(await fetch(base + "/api/downloads?type=landscape_architect", { method: "POST" }), 200, { count: 1 });
+    await assertResponse(await fetch(base + "/api/downloads?type=land_surveyor", { method: "POST" }), 200, { count: 1 });
+    await assertResponse(await fetch(base + "/api/downloads"), 200, { count: 41 });
+    await assertResponse(await fetch(base + "/api/downloads?type=architect"), 200, { count: 2 });
+    await assertResponse(await fetch(base + "/api/downloads?type=landscape_architect"), 200, { count: 1 });
+    await assertResponse(await fetch(base + "/api/downloads?type=land_surveyor"), 200, { count: 1 });
+    await assertResponse(await fetch(base + "/api/downloads?type=unknown"), 400, { error: "Invalid license type" });
+  });
+
+  const docs = [];
+  const store = createFirestoreStore({
+    projectId: "example-project",
+    databaseId: "example-db",
+    fetchImpl: async (url, options) => {
+      if (url === tokenUrl) return json({ access_token: "mock-token", expires_in: 3600 });
+      docs.push({ url, body: options.body ? JSON.parse(options.body) : null });
+      if (options.method === "GET") return json({ fields: { count: { integerValue: "7" } } });
+      return json({ writeResults: [{ transformResults: [{ integerValue: "8" }] }] });
+    }
+  });
+  assert.equal(await store.getCount("landscape_architect"), 7);
+  assert.equal(await store.incrementCount("land_surveyor"), 8);
+  assert.equal(docs[0].url, restRoot + "/stats/downloads_landscape_architect");
+  assert.equal(docs[1].body.writes[0].transform.document, documentRoot + "/stats/downloads_land_surveyor");
+});

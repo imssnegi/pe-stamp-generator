@@ -44,9 +44,9 @@ function loadApp(overrides = {}) {
   };
   const context = {document, window:{}, Blob, clearTimeout, setTimeout: () => {}, ...overrides};
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const expose = "globalThis.app = {state, el, applyState, STATE_CODES, BOARD_LINKS, EMBLEMS, " +
-    "generateSvgString, getExportDimensions, drawStampToCanvas, exportIssue, renderPreview, " +
-    "sizes, innerRadius, rimRadius, getSpec, emblemRuns, SealExport};";
+  const expose = "globalThis.app = {state, el, applyState, applyLicenseType, LICENSE_TYPES, SPECS_BY_TYPE, " +
+    "STATE_CODES, BOARD_LINKS, EMBLEMS, generateSvgString, getExportDimensions, drawStampToCanvas, " +
+    "exportIssue, renderPreview, sizes, activeSizes, buildFilename, innerRadius, rimRadius, getSpec, emblemRuns, SealExport};";
   vm.runInNewContext(read("seal-export.js") + "\n" + script.replace(/\}\)\(\);\s*$/, expose + "})();"), context);
   return context.app;
 }
@@ -418,4 +418,84 @@ test("copy starts clipboard write during click, and shows success or a useful fa
   fill(unsupported, "NV");
   await unsupported.el.copyPngBtn.fire("click");
   assert.match(unsupported.el.toast.textContent, /not supported.*Download the PNG/);
+});
+
+test("top license dropdown switches UI and renders all 51 jurisdictions for Architect, Landscape Architect, and Land Surveyor", () => {
+  const events = [];
+  const app = loadApp({
+    window: {
+      dispatchEvent(ev) { events.push(ev); }
+    },
+    CustomEvent: class CustomEvent {
+      constructor(type, init) { this.type = type; this.detail = init?.detail; }
+    }
+  });
+  assert.deepEqual([...app.LICENSE_TYPES], ["pe", "architect", "landscape_architect", "land_surveyor"]);
+
+  const expectedByType = {
+    architect: {
+      prefix: "architect-stamp-",
+      compliance: "For licensed architects only.",
+      label: "Architect name",
+      counter: "Architect Seals Downloaded",
+      map: "Architect Seal Downloads Across All 51 Jurisdictions",
+      keyword: /ARCHITECT/i
+    },
+    landscape_architect: {
+      prefix: "landscape-architect-stamp-",
+      compliance: "For licensed landscape architects only.",
+      label: "Landscape architect name",
+      counter: "Landscape Architect Seals Downloaded",
+      map: "Landscape Architect Seal Downloads Across All 51 Jurisdictions",
+      keyword: /ARCHITECT/i
+    },
+    land_surveyor: {
+      prefix: "land-surveyor-stamp-",
+      compliance: "For licensed land surveyors only.",
+      label: "Land surveyor name",
+      counter: "Land Surveyor Seals Downloaded",
+      map: "Land Surveyor Seal Downloads Across All 51 Jurisdictions",
+      keyword: /SURVEYOR/i
+    }
+  };
+
+  const canvas = createCanvas(1, 1);
+  for (const [type, meta] of Object.entries(expectedByType)) {
+    app.el.licenseTypeSelect.fire("change", type);
+    assert.equal(app.state.licenseType, type);
+    assert.equal(app.el.complianceLead.textContent, meta.compliance);
+    assert.equal(app.el.licenseeNameLabel.textContent, meta.label);
+    assert.equal(app.el.downloadCounterLabel.textContent, meta.counter);
+    assert.equal(app.el.stateMapTitle.textContent, meta.map);
+    assert.equal(events.at(-1)?.type, "license-type-changed");
+    assert.equal(events.at(-1)?.detail?.licenseType, type);
+
+    for (const code of app.STATE_CODES) {
+      app.applyState(code);
+      assert.ok(app.el.disciplineWrap.classList.contains("hidden"), `${type}:${code} hides engineering discipline`);
+      assert.ok(app.el.waOptionsWrap.classList.contains("hidden"), `${type}:${code} hides WA SE toggle`);
+      Object.assign(app.state, {
+        name: "JANE ALEXANDRA SAMPLE",
+        licenseNumber: "84219",
+        city: "MILWAUKEE",
+        region: "WI",
+        registration: "2019-06-15"
+      });
+      app.renderPreview();
+      assert.equal(app.exportIssue(), "", `${type}:${code} exportIssue`);
+      assert.ok(app.buildFilename("png").startsWith(meta.prefix), `${type}:${code} filename`);
+
+      const { width, height, inchesW } = app.getExportDimensions();
+      app.drawStampToCanvas(canvas, { width, height, transparentBg: true });
+      const [w, h] = visibleBounds(canvas);
+      assert.ok(w > 0 && h > 0, `${type}:${code} visible pixels`);
+
+      const svg = app.generateSvgString();
+      assert.ok(svg.includes(`width="${inchesW}in"`), `${type}:${code} svg width`);
+      assert.doesNotMatch(svg, /<image|data:image|undefined|NaN|Infinity/, `${type}:${code} clean svg`);
+      const text = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+      assert.doesNotMatch(text, /ENGINEER/i, `${type}:${code} must not contain ENGINEER`);
+      assert.match(text, meta.keyword, `${type}:${code} contains profession title`);
+    }
+  }
 });

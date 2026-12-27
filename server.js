@@ -59,20 +59,59 @@ const indexHtmlPath = path.join(PUBLIC_DIR, "index.html");
 const METADATA_ROOT = "http://metadata.google.internal/computeMetadata/v1";
 const FALLBACK_PROJECT_ID = "tactile-folder-gtpdm";
 const FALLBACK_DATABASE_ID = "pe-stamp-generator-db";
+const LICENSE_TYPES = Object.freeze(["pe", "architect", "landscape_architect", "land_surveyor"]);
+const LICENSE_TYPE_SET = new Set(LICENSE_TYPES);
 
-function createMemoryStore(initialCount = 0, initialStateCounts = {}) {
-  let count = initialCount;
-  const counts = {};
-  for (const [code, value] of Object.entries(initialStateCounts)) {
-    if (STATE_CODE_SET.has(code) && Number.isSafeInteger(value) && value >= 0) counts[code] = value;
+function validateLicenseType(type = "pe") {
+  if (typeof type !== "string" || !LICENSE_TYPE_SET.has(type)) {
+    throw new Error("Invalid license type");
+  }
+  return type;
+}
+
+function downloadsDocPath(type = "pe") {
+  const valid = validateLicenseType(type);
+  return valid === "pe" ? "/stats/downloads" : `/stats/downloads_${valid}`;
+}
+
+function stateDownloadsDocPath(type = "pe") {
+  const valid = validateLicenseType(type);
+  return valid === "pe" ? "/stats/stateDownloads" : `/stats/stateDownloads_${valid}`;
+}
+
+function sanitizeStateMap(input = {}) {
+  const clean = {};
+  for (const [code, value] of Object.entries(input || {})) {
+    if (STATE_CODE_SET.has(code) && Number.isSafeInteger(value) && value >= 0) clean[code] = value;
+  }
+  return clean;
+}
+
+function createMemoryStore(initialCount = 0, initialStateCounts = {}, initialByType = {}) {
+  const totals = Object.create(null);
+  const byState = Object.create(null);
+  for (const type of LICENSE_TYPES) {
+    const seeded = initialByType && typeof initialByType === "object" ? initialByType[type] : undefined;
+    const defaultTotal = type === "pe" ? initialCount : 0;
+    const defaultStates = type === "pe" ? initialStateCounts : {};
+    totals[type] = Number.isSafeInteger(seeded?.count) && seeded.count >= 0 ? seeded.count : defaultTotal;
+    byState[type] = sanitizeStateMap(seeded?.counts ?? defaultStates);
   }
   return {
-    async getCount() { return count; },
-    async incrementCount() { return ++count; },
-    async getStateCounts() { return { ...counts }; },
-    async incrementStateCount(code) {
+    async getCount(type = "pe") {
+      return totals[validateLicenseType(type)];
+    },
+    async incrementCount(type = "pe") {
+      const valid = validateLicenseType(type);
+      return ++totals[valid];
+    },
+    async getStateCounts(type = "pe") {
+      return { ...byState[validateLicenseType(type)] };
+    },
+    async incrementStateCount(code, type = "pe") {
       validateStateCode(code);
-      return counts[code] = (counts[code] || 0) + 1;
+      const valid = validateLicenseType(type);
+      return byState[valid][code] = (byState[valid][code] || 0) + 1;
     }
   };
 }
@@ -154,18 +193,20 @@ function createFirestoreStore({
   }
 
   return {
-    async getCount() {
-      const response = await firestoreRequest("/stats/downloads", "GET");
+    async getCount(type = "pe") {
+      const docPath = downloadsDocPath(type);
+      const response = await firestoreRequest(docPath, "GET");
       if (response.status === 404) return 0;
       if (!response.ok) throw new Error("Firestore read failed");
       const data = await response.json();
       return data.fields?.count == null ? 0 : parseCount(data.fields.count);
     },
-    async incrementCount() {
+    async incrementCount(type = "pe") {
+      const docPath = downloadsDocPath(type);
       const response = await firestoreRequest(":commit", "POST", documentRoot => ({
         writes: [{
           transform: {
-            document: `${documentRoot}/stats/downloads`,
+            document: `${documentRoot}${docPath}`,
             fieldTransforms: [{
               fieldPath: "count",
               increment: { integerValue: "1" }
@@ -177,8 +218,9 @@ function createFirestoreStore({
       const data = await response.json();
       return parseCount(data.writeResults?.[0]?.transformResults?.[0]);
     },
-    async getStateCounts() {
-      const response = await firestoreRequest("/stats/stateDownloads", "GET");
+    async getStateCounts(type = "pe") {
+      const docPath = stateDownloadsDocPath(type);
+      const response = await firestoreRequest(docPath, "GET");
       if (response.status === 404) return {};
       if (!response.ok) throw new Error("Firestore state counts read failed");
       const data = await response.json();
@@ -189,12 +231,13 @@ function createFirestoreStore({
       }
       return counts;
     },
-    async incrementStateCount(code) {
+    async incrementStateCount(code, type = "pe") {
       validateStateCode(code);
+      const docPath = stateDownloadsDocPath(type);
       const response = await firestoreRequest(":commit", "POST", documentRoot => ({
         writes: [{
           transform: {
-            document: `${documentRoot}/stats/stateDownloads`,
+            document: `${documentRoot}${docPath}`,
             fieldTransforms: [{
               fieldPath: `counts.${code}`,
               increment: { integerValue: "1" }
@@ -220,7 +263,7 @@ function sendJson(res, status, value, headers = {}) {
 }
 
 // The state endpoint accepts only a small anonymous JSON payload.
-async function readStateCode(req) {
+async function readStatePayload(req, queryType) {
   let body = "";
   let tooLarge = false;
   req.setEncoding("utf8");
@@ -234,9 +277,18 @@ async function readStateCode(req) {
     }
   }
   if (tooLarge) throw new Error("Payload too large");
-  const { stateCode } = JSON.parse(body);
+  const parsed = JSON.parse(body);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Invalid JSON payload");
+  }
+  const { stateCode, licenseType: bodyType } = parsed;
   validateStateCode(stateCode);
-  return stateCode;
+  if (queryType !== null) validateLicenseType(queryType);
+  if (bodyType !== undefined) {
+    validateLicenseType(bodyType);
+    if (queryType !== null && bodyType !== queryType) throw new Error("Mismatched licenseType");
+  }
+  return { stateCode, licenseType: bodyType ?? queryType ?? "pe" };
 }
 
 async function serveLeaflet(urlPath, res) {
@@ -271,7 +323,8 @@ function createAppServer({ store } = {}) {
     ? createFirestoreStore()
     : createMemoryStore();
   return http.createServer(async (req, res) => {
-    const urlPath = (req.url || "/").split("?")[0];
+    const rawUrl = req.url || "/";
+    const urlPath = rawUrl.split("?")[0];
 
     if (urlPath === "/mcp") { await serveMcp(req, res); return; }
     if (serveDiscovery(req, res, urlPath)) return;
@@ -281,8 +334,19 @@ function createAppServer({ store } = {}) {
         sendJson(res, 405, { error: "Method not allowed" }, { Allow: "GET, POST" });
         return;
       }
+      let queryType = null;
       try {
-        const count = await (req.method === "GET" ? store.getCount() : store.incrementCount());
+        queryType = new URL(rawUrl, "http://localhost").searchParams.get("type");
+        if (queryType !== null) validateLicenseType(queryType);
+      } catch {
+        sendJson(res, 400, { error: "Invalid license type" });
+        return;
+      }
+      const licenseType = queryType || "pe";
+      try {
+        const count = await (req.method === "GET"
+          ? (licenseType === "pe" ? store.getCount() : store.getCount(licenseType))
+          : (licenseType === "pe" ? store.incrementCount() : store.incrementCount(licenseType)));
         sendJson(res, 200, { count });
       } catch {
         sendJson(res, 503, { error: "Counter unavailable" });
@@ -295,21 +359,39 @@ function createAppServer({ store } = {}) {
         sendJson(res, 405, { error: "Method not allowed" }, { Allow: "GET, POST" });
         return;
       }
-      let stateCode;
-      if (req.method === "POST") {
-        try {
-          stateCode = await readStateCode(req);
-        } catch {
-          sendJson(res, 400, { error: "Invalid stateCode or JSON" });
+      let queryType = null;
+      try {
+        queryType = new URL(rawUrl, "http://localhost").searchParams.get("type");
+      } catch {
+        sendJson(res, 400, { error: "Invalid stateCode or JSON" });
+        return;
+      }
+      if (req.method === "GET") {
+        if (queryType !== null && !LICENSE_TYPE_SET.has(queryType)) {
+          sendJson(res, 400, { error: "Invalid license type" });
           return;
         }
+        const licenseType = queryType || "pe";
+        try {
+          const counts = await (licenseType === "pe" ? store.getStateCounts() : store.getStateCounts(licenseType));
+          sendJson(res, 200, { counts });
+        } catch {
+          sendJson(res, 503, { error: "Counter unavailable" });
+        }
+        return;
+      }
+      let payload;
+      try {
+        payload = await readStatePayload(req, queryType);
+      } catch {
+        sendJson(res, 400, { error: "Invalid stateCode or JSON" });
+        return;
       }
       try {
-        if (req.method === "GET") {
-          sendJson(res, 200, { counts: await store.getStateCounts() });
-        } else {
-          sendJson(res, 200, { stateCode, count: await store.incrementStateCount(stateCode) });
-        }
+        const count = await (payload.licenseType === "pe"
+          ? store.incrementStateCount(payload.stateCode)
+          : store.incrementStateCount(payload.stateCode, payload.licenseType));
+        sendJson(res, 200, { stateCode: payload.stateCode, count });
       } catch {
         sendJson(res, 503, { error: "Counter unavailable" });
       }
@@ -387,4 +469,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createAppServer, createFirestoreStore, createMemoryStore };
+module.exports = { createAppServer, createFirestoreStore, createMemoryStore, LICENSE_TYPES };
