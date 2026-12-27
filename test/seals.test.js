@@ -536,7 +536,7 @@ test("WA/OR landscape architecture use the distinct board illustrations and requ
   saveSample("WA_LA");
 
   app.applyState("OR");
-  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "998"});
+  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "998", autoUppercase: false});
   assert.match(app.exportIssue(), /original registration date/);
   assert.ok(!el.registrationWrap.classList.contains("hidden"));
   assert.ok(!el.expWrap.classList.contains("hidden"));
@@ -574,4 +574,111 @@ test("WA/OR landscape architecture use the distinct board illustrations and requ
   assert.equal(app.getExportDimensions().logicalHeight, 1115);
   assert.doesNotMatch(textOf(app.generateSvgString()), /SIGNATURE/);
   saveSample("OR_PE");
+});
+
+test("WA/OR architects and surveyors follow separate official layouts and physical dimensions", () => {
+  const app = loadApp();
+  const {state, el} = app;
+  const textOf = svg => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  const preview = (id) => {
+    const dims = app.getExportDimensions();
+    const canvas = createCanvas(1,1);
+    app.drawStampToCanvas(canvas, {...dims, transparentBg: true});
+    const bounds = visibleBounds(canvas);
+    assert.ok(bounds[0] >= dims.width * 0.9 && bounds[0] <= dims.width, id + " visible width");
+    assert.ok(bounds[1] >= dims.height * 0.8 && bounds[1] <= dims.height, id + " visible height");
+    const svg = app.generateSvgString();
+    assert.doesNotMatch(svg, /<image|data:image|undefined|NaN|Infinity/, id);
+    assert.match(svg, new RegExp('width="' + dims.inchesW + 'in"'));
+    assert.match(svg, new RegExp('height="' + dims.inchesH + 'in"'));
+    if (process.env.SEAL_TEST_DIR) {
+      app.drawStampToCanvas(canvas, {...dims, transparentBg: false});
+      fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, id + ".png"), canvas.toBuffer("image/png"));
+      fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR, id + ".svg"), svg);
+    }
+    return svg;
+  };
+  app.applyLicenseType("architect");
+  app.applyState("WA");
+  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "1234", autoUppercase: false});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  assert.equal(app.getSpec().layout, "washington_architect");
+  assert.equal(app.getExportDimensions().inchesW, 2);
+  assert.equal(app.getExportDimensions().logicalHeight, 740);
+  assert.match(el.artLink.href, /308-12-081&pdf=true/);
+  assert.ok(el.showSigLine.disabled);
+  const waArchitect = preview("WA_ARCH");
+  assert.match(textOf(waArchitect), /1234REGISTEREDARCHITECTJane Q\. SampleSTATE OF WASHINGTON/);
+  assert.doesNotMatch(textOf(waArchitect), /ENGINEER|LAND SURVEYOR|\(signature\)/);
+
+  app.applyState("OR");
+  state.name = "Jane Q. Sample";
+  assert.match(app.exportIssue(), /city and two-letter state/);
+  Object.assign(state, {city: "Salem", region: "OR"});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  assert.match(el.licenseNumberLabel.textContent, /optional/);
+  assert.match(el.cityLabel.textContent, /Principal office/);
+  assert.match(el.regionLabel.textContent, /Principal office/);
+  assert.ok(!el.cityWrap.classList.contains("hidden") && !el.regionWrap.classList.contains("hidden"));
+  assert.ok(el.expWrap.classList.contains("hidden") && el.showSigLine.disabled);
+  assert.match(el.boardSourceLink.href, /professional-stamp/i);
+  const blank = app.generateSvgString();
+  assert.match(textOf(blank), /REGISTERED ARCHITECTSTATE OF OREGONJane Q\. SampleSALEM, OR/);
+  assert.doesNotMatch(textOf(blank), /Lic\. #|—/);
+  state.licenseNumber = "ABC";
+  assert.match(app.exportIssue(), /leave it blank/);
+  state.licenseNumber = "1234";
+  assert.equal(app.exportIssue(), "");
+  const orArch = preview("OR_ARCH");
+  assert.match(textOf(orArch), /Lic\. # 1234/);
+  assert.doesNotMatch(textOf(orArch), /PROFESSIONAL ENGINEER|EXPIRES/);
+
+  app.applyLicenseType("land_surveyor");
+  app.applyState("WA");
+  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "84219"});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  assert.equal(app.getSpec().layout, "washington_surveyor");
+  assert.ok(el.showSigLine.disabled);
+  assert.ok(el.emblemWrap.classList.contains("hidden"));
+  assert.match(el.artLink.href, /196-23-010&pdf=true/);
+  const waSurveyor = preview("WA_LS");
+  const waText = textOf(waSurveyor);
+  assert.match(waText, /PROFESSIONAL LAND SURVEYOR/);
+  assert.match(waText, /STATE OF WASHINGTON/);
+  assert.match(waText, /84219REGISTERED/);
+  // Square rope hatch is vector quadratic segments, unlike a PE gear rim.
+  assert.match(waSurveyor, /Q[\d.-]+ /);
+  assert.doesNotMatch(waText, /ENGINEER/);
+
+  app.applyState("OR");
+  Object.assign(state, {name: "Jane Q. Sample", licenseNumber: "84219"});
+  assert.match(app.exportIssue(), /original registration date/);
+  assert.ok(el.showSigLine.disabled);
+  assert.ok(!el.registrationWrap.classList.contains("hidden") && !el.expWrap.classList.contains("hidden"));
+  assert.ok(!el.orOptionsWrap.classList.contains("hidden"));
+  assert.ok(el.orStructuralWrap.classList.contains("hidden"));
+  assert.match(el.boardBadge.textContent, /Ex\. 1C/);
+  Object.assign(state, {registration: "2017-03-10", expDate: "2028-06-30"});
+  app.renderPreview();
+  assert.equal(app.exportIssue(), "");
+  assert.deepEqual(Array.from(app.activeSizes()), [2]);
+  const dims = app.getExportDimensions();
+  assert.equal(dims.inchesW, 2);
+  assert.equal(dims.logicalHeight, 1055);
+  assert.equal(dims.width, 1200);
+  assert.equal(dims.height, 1266);
+  const orSurveyor = preview("OR_LS");
+  assert.match(textOf(orSurveyor), /REGISTEREDPROFESSIONALLAND SURVEYOROREGONMARCH 10, 2017Jane Q\. Sample84219EXPIRES: 06\/30\/2028/);
+  assert.match(orSurveyor, /Q[\d.-]+ /);
+  assert.doesNotMatch(textOf(orSurveyor), /ENGINEER|STRUCTURAL/);
+  el.orExpLabel.fire("change","RENEWS");
+  assert.match(textOf(app.generateSvgString()), /RENEWS: 06\/30\/2028/);
+  // State/profession change clears prior data and restores number requirement.
+  app.applyLicenseType("pe");
+  app.applyState("WA");
+  assert.match(app.exportIssue(), /license number/);
+  assert.doesNotMatch(el.licenseNumberLabel.textContent, /optional/);
 });
