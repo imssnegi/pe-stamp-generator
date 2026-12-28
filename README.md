@@ -53,3 +53,11 @@ The draft ChatGPT plugin package is in `plugin/`, with a downloadable ZIP in
 `plugin/README.md`. CivilXR is the intended publisher; identity, actual
 retention settings, review recording, domain verification and review approval
 must be confirmed before public ChatGPT plugin publication.
+
+### eNotary (read-only preview)
+
+Open `/enotary` for state-specific preliminary research, an educational self-check, and proposed pricing estimates. The 13 initial jurisdictions are **not approved for issuance**. Missouri manufacturer registration is pending, and the other states require further launch review. The preview intentionally renders only an unmistakable non-seal specimen, does not request names, commission IDs, identity documents, or payment details, and has no purchase or download flow. No existing seal counters or MCP tools are changed.
+
+The read-only catalog at `GET /api/enotary/catalog` includes source links, review date, jurisdiction workflow status, and illustrative pricing. `GET /api/enotary/quote?plan=individual&units=1` computes server-side illustrative totals in integer cents. All mutations and unimplemented eNotary resources fail closed. There is no billing integration, entitlement, account, upload, payment session, or actual issuance. Pricing is provisional, not a purchasable offer.
+
+Before enabling any issuance: review current statutory and board examples, obtain any required vendor/provider approval, confirm identity/commission eligibility, implement state-specific evidence storage and reporting where required, secure access and audit logs, and separate seal imagery from compliant tamper-evident electronic notarization. Update the privacy notice before collecting any personal data. Do not enable checkout until a legally compliant issuance path and user-approved pricing and payment integration exist.

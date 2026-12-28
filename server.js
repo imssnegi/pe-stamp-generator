@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { serveDiscovery } = require("./discovery");
 const { serveMcp } = require("./mcp");
+const { serveEnotary } = require("./enotary");
 
 const PORT = parseInt(process.env.PORT || "8080", 10);
 const HOST = process.env.K_SERVICE ? "0.0.0.0" : "127.0.0.1";
@@ -327,6 +328,7 @@ function createAppServer({ store } = {}) {
     const urlPath = rawUrl.split("?")[0];
 
     if (urlPath === "/mcp") { await serveMcp(req, res); return; }
+    if (serveEnotary(req, res, urlPath, rawUrl)) return;
     if (serveDiscovery(req, res, urlPath)) return;
 
     if (urlPath === "/api/downloads") {

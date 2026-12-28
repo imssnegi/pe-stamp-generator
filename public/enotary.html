@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>eNotary preview | Stamper by CivilXR</title>
+<meta name="description" content="Explore state-specific notary seal requirements and proposed pricing. Preview only; no notarization, seal issuance, download, or purchase is available.">
+<link rel="stylesheet" href="/enotary.css">
+<script defer src="/enotary-preview.js"></script>
+</head>
+<body>
+<main class="container">
+  <nav><a href="/">← Stamper</a><a href="/privacy">Privacy</a><a href="/support">Support</a></nav>
+  <header>
+    <span class="tag">Preview · not available for issuance</span>
+    <h1>eNotary Seal Studio</h1>
+    <p class="lead">Understand the requirements for your jurisdiction before requesting an electronic notary seal.</p>
+  </header>
+  <aside class="notice" role="note"><strong>Not yet available for official use.</strong> This prototype does not manufacture official seals, authenticate a commission, perform a notarization, collect documents, or accept payments. State approval and verification requirements must be satisfied first. A graphic alone is not a digitally authenticated notarization.</aside>
+  <p id="load-error" class="notice" role="alert" hidden>State guidance could not be loaded. No issuance or purchases are available.</p>
+  <section class="card">
+    <div class="section-heading"><div><h2>Choose a jurisdiction</h2><p>Review current research and the steps planned for launch.</p></div><span id="review-date" class="muted"></span></div>
+    <label for="jurisdiction">Commission jurisdiction</label>
+    <select id="jurisdiction" disabled aria-describedby="jurisdiction-help"><option>Loading jurisdictions…</option></select>
+    <p id="jurisdiction-help" class="muted">Other states will be added after source and authorization review.</p>
+    <div id="guidance" aria-live="polite" hidden>
+      <div class="section-heading"><h3 id="jurisdiction-name"></h3><span id="phase" class="tag"></span></div>
+      <p id="vendor"></p>
+      <div class="preview-grid">
+        <div class="specimen" aria-label="Illustration of an unavailable sample, not a seal">
+          <span class="specimen-label">SPECIMEN — NOT VALID</span>
+          <strong id="specimen-state">Sample jurisdiction</strong>
+          <span>Identity verified before issuance</span>
+          <span>Commission • expiration</span>
+          <span class="specimen-label">ILLUSTRATION ONLY</span>
+        </div>
+        <div><h3>Design review</h3><p id="design"></p><h3>Official references</h3><ul id="sources"></ul></div>
+      </div>
+      <h3>Planned readiness checks</h3>
+      <p class="muted">Mark the steps you understand. This is a local educational checklist, not identity or commission verification. No personal details are requested.</p>
+      <div id="requirements"></div>
+      <p id="readiness" role="status" aria-live="polite"></p>
+      <button disabled type="button" class="disabled wide">Official seal issuance unavailable</button>
+    </div>
+  </section>
+  <section class="card">
+    <div class="section-heading"><div><h2>Proposed pricing</h2><p>Illustrative concepts only. No plans are for sale.</p></div><span class="tag">Coming later</span></div>
+    <div id="plans" class="pricing"></div>
+    <h3>Estimate future pricing</h3>
+    <div class="quote-grid"><div><label for="plan">Plan</label><select id="plan" disabled><option>Loading…</option></select></div>
+    <div><label for="units">Quantity</label><input type="number" id="units" min="1" max="20" step="1" value="1" disabled inputmode="numeric"></div></div>
+    <p id="estimate" class="estimate" role="status" aria-live="polite">Pricing estimates are unavailable until the catalog loads.</p>
+    <p class="muted">Estimated totals are not checkout offers, charges, reservations or entitlements. Team packs are for distinct eligible notaries, not multiple copies or multiple official acts on one commission.</p>
+    <button type="button" class="disabled wide" disabled>Purchases disabled</button>
+  </section>
+  <footer><strong>Privacy:</strong> The preview requests public guidance and illustrative pricing only. Checklist selections are not transmitted or stored; no account, commission document, identity proof, seal image, payment or bank details are requested. No preview activity updates existing download counters.<br><a href="/">Return to engineering and design seals</a> · <a href="/privacy">Privacy notice</a> · <a href="/terms">Terms</a></footer>
+</main>
+</body>
+</html>
