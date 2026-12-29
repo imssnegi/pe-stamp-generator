@@ -871,8 +871,6 @@
     </header>
     <div id="resetStatus" role="status" aria-live="polite" aria-hidden="true" class="toast"></div>
 
-    <a class="card" href="/enotary" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:12px 16px;text-decoration:none"><span><strong>eNotary preview</strong><br><small style="color:var(--muted)">State requirements and planned pricing · no issuance or purchases</small></span><span aria-hidden="true">→</span></a>
-
     <!-- Up-top Compliance Notice -->
     <div role="note" aria-label="Compliance notice" class="compliance-banner">
       <strong id="complianceLead">For licensed engineers only.</strong> Use your own seal for work under your responsible charge. Check the design and size against your board’s current example. These files contain artwork only. Signing, dating and digital authentication are separate steps.
@@ -1165,6 +1163,8 @@
         <a href="https://www.bpelsg.ca.gov/laws/boardrules.pdf" target="_blank" rel="noopener noreferrer">California BPELSG &#8599;</a>
       </div>
     </footer>
+
+    <a class="card" href="/enotary" style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:12px 16px;text-decoration:none"><span><strong>eNotary preview</strong><br><small style="color:var(--muted)">State requirements and planned pricing · no issuance or purchases</small></span><span aria-hidden="true">→</span></a>
   </div>
 
 
@@ -1689,6 +1689,7 @@
         architect: {
           CA: { label: "16 CCR § 136 (CAB)", scope: "CAB seal rule", reviewed: "Dec 26, 2026", url: "https://www.cab.ca.gov/" },
           NV: { label: "NAC 623.750 (NSBAIDRD)", scope: "Architect seal rule", reviewed: "Dec 26, 2026", url: "https://nsbaidrd.org/" },
+          PA: { label: "49 Pa. Code §§ 9.141, 9.141a", scope: "Architects Board seal specimen / digital authentication", reviewed: "Dec 28, 2026", url: "https://www.pacodeandbulletin.gov/secure/pacode/data/049/chapter9/s9.141a.html", art: "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/department-and-offices/bpoa/architects/Seal-Info.pdf" },
           OR: { label: "ORS 671.020 / OAR 806-010-0045", scope: "OSBAE professional stamp example", reviewed: "Dec 26, 2026", url: "https://www.oregon.gov/osbae/pages/professional-stamp.aspx", art: "https://www.oregon.gov/osbae/PublishingImages/stamp.jpg" },
           TX: { label: "22 TAC § 1.102 (TBAEW)", scope: "TBAEW seal design", reviewed: "Dec 26, 2026", url: "https://www.tbae.texas.gov/" },
           WA: { label: "WAC 308-12-081", scope: "Board-authorized outline stamp", reviewed: "Dec 26, 2026", url: "https://app.leg.wa.gov/WAC/default.aspx?cite=308-12-081", art: "https://app.leg.wa.gov/WAC/default.aspx?cite=308-12-081&pdf=true" }
@@ -1701,6 +1702,7 @@
           WA: { label: "WAC 308-13-055", scope: "Board-authorized tree seal illustration", reviewed: "Dec 26, 2026", url: "https://app.leg.wa.gov/WAC/default.aspx?cite=308-13-055", art: "https://app.leg.wa.gov/WAC/default.aspx?cite=308-13-055&pdf=true" }
         },
         land_surveyor: {
+          NH: { label: "Lan 305.03(b)", scope: "Land surveyor seal, Figure 306-1", reviewed: "Dec 28, 2026", url: "https://www.gc.nh.gov/rules/state_agencies/lan100-500.html" },
           OR: { label: "OAR 820-025-0005", scope: "OSBEELS Exhibit 1C", reviewed: "Dec 26, 2026", url: "https://www.oregon.gov/osbeels/maintaining/Pages/Seals-and-Signatures.aspx", art: "https://www.oregon.gov/osbeels/maintaining/Documents/Exhibit1-Seals.pdf" },
           WA: { label: "WAC 196-23-010", scope: "Board-authorized surveyor illustration", reviewed: "Dec 26, 2026", url: "https://app.leg.wa.gov/WAC/default.aspx?cite=196-23-010", art: "https://app.leg.wa.gov/WAC/default.aspx?cite=196-23-010&pdf=true" }
         }
@@ -1728,7 +1730,7 @@
           NC: { rule: "21 NCAC 02 .0206", innerTop: "REGISTERED", innerBottom: "ARCHITECT", centerLines: ["SEAL", "{NUMBER}"] },
           OH: { rule: "Ohio Admin. Code 4703-3-01", centerLines: ["{NAME}", "ARC.{NUMBER}"] },
           OR: { rule: "ORS 671.020 / OAR 806-010-0045", dia: "1.75", sizes: [1.5, 1.75, 2], layout: "oregon_architect", usesCity: true, optionalNumber: true, usesExp: false, noBuiltInEmblem: true, note: "Oregon (ORS 671.020 / OAR 806-010-0045): Open circular lettering REGISTERED ARCHITECT and STATE OF OREGON with two dots. Enter your name and the city and state of your principal office; registration number is optional. Sign technical submissions under your responsible control; firm name, when required, belongs on the submission separately." },
-          PA: { rule: "49 Pa. Code § 9.141", dia: "1.75", layout: "standard", outerBorder: "hatched_rope", innerRing: "solid", innerRatio: 0.66, sideMark: "star", outerTop: "COMMONWEALTH OF PENNSYLVANIA", outerBottom: "REGISTERED ARCHITECT", centerLines: ["{NAME}", "NO. {NUMBER}"], note: "Pennsylvania (49 Pa. Code § 9.141): Circular Commonwealth of Pennsylvania Registered Architect seal with Name and registration number." },
+          PA: { rule: "49 Pa. Code §§ 9.141, 9.141a", dia: "1.75", layout: "pennsylvania_architect", note: "Pennsylvania: Board specimen has REGISTERED ARCHITECT above PENNSYLVANIA, a central emblem and dotted inner border; name and license number belong inside the seal. The architect rule and specimen do not specify a diameter; confirm the physical size with your Board. This graphic alone is not an authenticated digital seal: § 9.141a requires licensee-specific, verifiable authentication under the licensee’s sole control that invalidates the seal when document data changes. Sign near or across the seal without covering the license number; date the issuance." },
           RI: { rule: "430-RICR-00-00-1", layout: "rhode_island", usesDiscipline: false, roleTitle: "REGISTERED ARCHITECT", note: "Rhode Island (430-RICR-00-00-1): Square double-border anchor seal with Name, No. [number], STATE OF RHODE ISLAND, and REGISTERED ARCHITECT." },
           TN: { rule: "T.C.A. § 62-2-306 · Rule 0120-02-.08", innerTop: "REGISTERED ARCHITECT" },
           TX: { rule: "22 TAC § 1.102 (TBAEW)", layout: "texas", roleTitle: "REGISTERED ARCHITECT", credentialWord: "REGISTERED", note: "Texas (22 TAC § 1.102): 1-1/2\" to 2\" circular Lone Star seal with STATE OF TEXAS top, REGISTERED ARCHITECT bottom, Name in horizontal dotted band, and registration number." },
@@ -1780,6 +1782,7 @@
           MO: { rule: "20 CSR 2030-3.060", centerLines: ["{NAME}", "PLS-{NUMBER}"] },
           NE: { rule: "234 NAC Ch. 7", layout: "nebraska", usesDiscipline: false, topArcTitle: "REGISTERED LAND SURVEYOR", numPrefix: "LS-", note: "Nebraska (234 NAC Ch. 7): Twisted rope outer border, beaded inner circle, REGISTERED LAND SURVEYOR top, STATE OF NEBRASKA bottom, Name, and LS-[number]." },
           NV: { rule: "NAC 625.610 (NVBPELS)", layout: "nevada", usesDiscipline: false, usesExp: true, outerArcTitle: "PROFESSIONAL LAND SURVEYOR-STATE OF NEVADA", bottomLabel: "LAND SURVEYOR", note: "Nevada (NAC 625.610): Approximately 1.7\" NVBPELS seal with PROFESSIONAL LAND SURVEYOR-STATE OF NEVADA, No. [number], Name, Exp: line, and LAND SURVEYOR." },
+          NH: { rule: "Lan 305.03(b) · Figure 306-1", dia: "1.5625", sizes: [1.5625], layout: "new_hampshire_surveyor", outerBorder: "new_hampshire_surveyor", artHeight: 1000, noBuiltInEmblem: true, note: "New Hampshire (Lan 305.03): 1-9/16 inch outer square and 1-1/2 inch inner square, transit with STATE OF NEW HAMPSHIRE on the left and LICENSED LAND SURVEYOR on the right, full licensed name and number horizontally inside, and signature line at the bottom. Sign final survey plans and reports; use only while licensed." },
           NJ: { rule: "N.J.A.C. 13:40-8.1", layout: "new_jersey", roleTitle: "PROFESSIONAL LAND SURVEYOR", note: "New Jersey (N.J.A.C. 13:40-8.1): 1.5\" double dotted circular seal with STATE OF NEW JERSEY, PROFESSIONAL LAND SURVEYOR, Name, LICENSED, and No. [number]." },
           NM: { rule: "NMAC 16.39.5.8", layout: "new_mexico", roleTitle: "PROFESSIONAL SURVEYOR", note: "New Mexico (NMAC 16.39.5.8): Three concentric solid circles (1-1/2\", 1\", 1/2\"), Name & PROFESSIONAL SURVEYOR in outer ring, NEW MEXICO in middle ring, and license number centered." },
           NY: { rule: "8 NYCRR § 68.13", outerBottom: "LICENSED LAND SURVEYOR", note: "New York (8 NYCRR § 68.13): Double solid outer ring, solid inner circle, raised side stars, NYSED Coat of Arms, Name above, LICENSED LAND SURVEYOR below, and bare license number." },
@@ -2185,7 +2188,7 @@
 
       function signatureBelowAllowed(spec = getSpec()) {
         return !(state.licenseType === "pe" && ["WA", "OR"].includes(state.stateCode)) &&
-          !["oregon_landscape", "oregon_architect", "washington_architect", "oregon_surveyor", "washington_surveyor"].includes(spec.layout);
+          !["oregon_landscape", "oregon_architect", "washington_architect", "oregon_surveyor", "washington_surveyor", "new_hampshire_surveyor"].includes(spec.layout);
       }
       function getExportDimensions() {
         const spec = getSpec();
@@ -2209,11 +2212,11 @@
         milled: 464, hatched_rope: 464 + 2.1, solid_double: 460 + 4.75,
         rope: 478.46, gear: 466 * Math.cos(Math.PI / 96) + 2.5, double_dotted: 456 + 8,
         nevada: 466 + 2.1, texas: 469 + 9.5, alaska: 478.46, oregon: 460 + 3.25,
-        florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1,
+        florida: 466, arkansas: 464 + 2.1, pennsylvania: 464 + 2.1, pennsylvania_architect: 464,
         arizona: 462 + 3, virginia: 448 + 16 + 1.75,
         washington: 468 * Math.cos(0.16 * 2 * Math.PI / 52), washington_landscape: 468 + 5, washington_surveyor: 500, washington_architect: 500, oregon_landscape: 465, oregon_architect: 465, oregon_surveyor: 500, louisiana: 464,
         new_mexico: 460 + 3.5, nebraska: 478.46, new_jersey: 456 + 8.2,
-        rhode_island: 452 + 4.5
+        rhode_island: 452 + 4.5, new_hampshire_surveyor: 500
       };
       function rimRadius(spec) {
         return RIM[spec.outerBorder || spec.layout];
@@ -3079,6 +3082,76 @@
         ctx.restore();
       }
 
+      // NH Lan 305.03(b), Figure 306-1: square seal with transit above tripod,
+      // diagonal legends beside each leg, number and name inside the tripod.
+      function drawNewHampshireSurveyorSeal(ctx, cx, cy, ink) {
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+        ctx.lineJoin = "miter";
+        ctx.lineCap = "butt";
+        // Include stroke width in exact 1000:960 external square dimensions.
+        ctx.lineWidth = 10;
+        ctx.strokeRect(5, 5, 990, 990);
+        ctx.lineWidth = 8;
+        ctx.strokeRect(24, 24, 952, 952);
+        // Transit telescope and central axis.
+        ctx.lineWidth = 8;
+        ctx.strokeRect(352, 102, 296, 35);
+        ctx.fillRect(337, 111, 19, 17);
+        ctx.strokeRect(382, 92, 64, 55);
+        ctx.strokeRect(535, 88, 78, 62);
+        ctx.strokeRect(615, 84, 34, 70);
+        ctx.beginPath();
+        ctx.moveTo(446, 96); ctx.lineTo(463, 81); ctx.lineTo(528, 81);
+        ctx.lineTo(546, 98); ctx.lineTo(546, 144); ctx.lineTo(528, 160);
+        ctx.lineTo(463, 160); ctx.lineTo(446, 144); ctx.closePath();
+        // Hollow housing is rendered with a stroke only.
+        ctx.stroke();
+        ctx.fillStyle = ink;
+        ctx.beginPath(); ctx.moveTo(466, 160); ctx.lineTo(422, 234);
+        ctx.lineTo(578, 234); ctx.lineTo(534, 160); ctx.stroke();
+        ctx.strokeRect(416, 234, 168, 22);
+        // Two visible tripod legs flank the horizontal name and number.
+        for (const [startX, endX, direction] of [[445, 105, 1], [555, 895, -1]]) {
+          ctx.beginPath();
+          ctx.moveTo(startX, 256); ctx.lineTo(startX + direction * 27, 256);
+          ctx.lineTo(endX, 790); ctx.closePath(); ctx.stroke();
+        }
+        for (const [x, angle, lines] of [
+          [250, -Math.PI * 0.305, ["STATE OF", "NEW HAMPSHIRE"]],
+          [750, Math.PI * 0.305, ["LICENSED", "LAND SURVEYOR"]]
+        ]) {
+          ctx.save(); ctx.translate(x, 475); ctx.rotate(angle);
+          const y1 = -77;
+          const y2 = -30;
+          drawCenteredText(ctx, lines[0], 0, y1, 475, 49, 35, "700", ink, 0.82);
+          drawCenteredText(ctx, lines[1], 0, y2, 490, 49, 35, "700", ink, 0.82);
+          ctx.restore();
+        }
+        drawCenteredText(ctx, "No.", cx, 370, 122, 60, 35, "700", ink);
+        drawCenteredText(ctx, fmt(state.licenseNumber) || "—", cx, 454, 245, 65, 32, "700", ink);
+        const name = fmt(state.name) || placeholderName();
+        const words = name.split(/\s+/);
+        const lines = [];
+        // Keep the whole licensed name, dividing horizontally at word boundaries
+        // to fit the expanding tripod; do not truncate or discard initials.
+        while (words.length && lines.length < 2) {
+          let line = words.shift();
+          while (words.length && line.length + words[0].length < 13) line += " " + words.shift();
+          lines.push(line);
+        }
+        if (words.length) lines.push(words.join(" "));
+        lines.forEach((line, i) => drawCenteredText(ctx, line, cx, 535 + i * 88,
+          300 + i * 105, 65, 28, "700", ink, 0.9, FONT_SANS, true));
+        // Reserve the bottom signing space; the legend sits just above the
+        // inner border as in the board figure.
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(125, 922); ctx.lineTo(875, 922); ctx.stroke();
+        drawCenteredText(ctx, "SIGNATURE", cx, 951, 410, 42, 25, "700", ink);
+        ctx.restore();
+      }
+
       // Oregon Exhibit 1C. Width is 2 inches; the drawing retains the board's
       // rectangular proportions, rounded outer corners, and full signature gap.
       function drawOregonSurveyorSeal(ctx, cx, cy, ink) {
@@ -3185,6 +3258,46 @@
       // ================================================================
       // 5. PENNSYLVANIA (Official 49 Pa. Code § 37.58 Design A / B — Keystone)
       // ================================================================
+      // Architects Board July 24, 2018 sole approved specimen: central
+      // emblem isolated from the official monochrome image; paths are rendered
+      // in the selected ink, not as external or embedded raster images.
+      const PA_ARCHITECT_EMBLEM = { w: 316, h: 282, b64: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAfAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAf/wAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAA//gAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4AAAAA/+AAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8AAAAD/8AAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4AAAAD/4AAf8AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//8AAAAH/wAA/wAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//8AAAAf/gAD/gAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAAAP/AAH/AD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//+AAAAf/AAP8AP4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//8wAAA/8AA/4A/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///gAAA/8AD/gD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//+AAAB/4AH+AP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//8AAAD/wAf4A/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//+AAAH/gB/gD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//+AAAP/AB+AP4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAAP/AH8A/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAf8APwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//8AAA/4AfAfwAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//4AAB/wA8A+AB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//+AAD/AD4D4APgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///AAH+AHgPgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//8AAf+AfA8AH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AA/4B8DwAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//+AAP4D/fAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/8AA/wPw/APADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/8AA/x+AY98AeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AB//AAB/AH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//4AD/4DgD8AfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/wAH+H/8HwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/4Afw//4HAPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/4B8H//4EB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4Pg///8MeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADf/8P///w3wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//D////geAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/4f///+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/h///x+HAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8P///D8MAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAPh/v/8HwAAP8AAAAAAAAAAAAAAAAAAAAAAAH7i//p/wAAADAAGAAA+H4f/wPgAD/4AAAAAAAAAAAAAAAAAAAAAAB/////////////5/gAD4fB//A+AAf/gAAAAAAAAAAAAAAAAAAAAAAP////////////////h/j8H/4D8ID/8AAAAAAAAAAAAAAAAAAAAAAB//////////////////+Pwf/gPwh//AAAAAAAAAAAAAAAAAAAAAAAH//////////////////w8B//A/D//4AAAAAAAAAAAAAAAAAAAAAAAf//////////////////HwP/8A8P/AAAAAAAAAAAAAAAAAAAAAAAAB///////////////uPf8fA//4Bw4EAAAAAAAAAAAAAAAAAAAAAAAAD///////+LgMf+IYAAHg4H//gPDAAAAAAAAAAAAAAAAAAAAAAAAAAD/+H+BQAAAAAAAAAAAPHgf/+A8MAAAAAAAAAAAAAAAAAAAAAAAAAAH8AGwAAAAAAAAAAAAA8fB//8HwwAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAADh8H//wPDAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAOHwf//g8OAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAf/AA8PB//+Hw//v/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAB/+ADw8H//4fD////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/4AAf//APzwf//B4P////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gBA//+B/Ph//4HA/////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//AeAeAcP8f///g8C5////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//8D8BgA5/x///8HgYAD//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//4fwAAB//D///w+DAAA//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///j/gAAP/8H///n4+AAB+8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//+P//BB//4f////D8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////x////4f4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////////+B/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHn///////////9//wH/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeP///////////B/+A+f8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4f//0Dg4A///wH/wGA/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw//+AAAAB//8AfkB4A/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPA//gAAAAD//AD4AfgB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+ADwAAAAAB/wAfAD/AA//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAD8P/+AD//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgAAAAAAAAAAA//+H8AB//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAD//wP4AD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf+AAAAAAAAAAAf//AfwAH//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAH/8AAAAAAAAAAD+B+A/wAH//8AAAAAAAAAAAAAAAAAAAAAAAAAAAD//+AAAAAAAAAB/wH8B/AAP//4AAAAAAAAAAAAAAAAAAAAAAAAAAD///wAAAAAAAAAP4AfwD+AAf//wAAAAAAAAAAAAAAAAAAAAAAAAAA////wAAAAAAAAD/AA/AP8AAP//AAAAAAAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAB/4AD+AfwAAf/+AAAAAAAAAAAAAAAAAAAAAAAAA///kB/8AAAAAAAP/AAP4A/gAAf/4AAAAAAAAAAAAAAAAAAAAAAAAP//wAH/4AAAAAAB/8AAfwB/AAA//wAAAAAAAAAAAAAAAAAAAAAAAH//8AAH//AAAABB/+AAB/AH+AAB//AAAAAAAAAAAAAAAAAAAAAAAA//+AAAf//IAAAO//4AAH8AP+AAD/8AAAAAAAAAAAfAAAAAAAAAAAf//4AAAf//wAAf//8AAAPwAf8AAH/wAAAAAAAAgAD+AAAAAAAAAB///8AAAA////8///+AAAA/gA/4AAP/AAAAAAAACAAP+AAAAAAAAAP//+AAAAB////////AAAAD+AB/gAAH8AAAAAAAAIAB/8AAAAAAAAD///4AAAAH///////4AAAAP8AD+AAATgAAAAAAAAgAH/4AAAAAAAH///wAAAAAf///////AAAAA/4AH8AAAAAAAAAAAACAA//gAAAAAAD///+AAAAAB///////+AAAAB/wAf8AAAAAAAAAAAAAAD//AAAAAAA////wAAAAAP///////+AAAAH/AB/4AAAAAAAAAAAAAAf/+AAAAAA////wAAAAAB////////4AAAAP8AD/wAAAAAAAAAAAAAA//4AAAAAH///+AAAAv+//gL/////4AAAA/4AP/gAAAAAAAAAAAAAD+/gAAAAP///+wAAAf///4AAZ7+D/4AAAB/gAP+AAAAAAAAAAAAAAPg/AAAAD///+gAAAH////gAAAAAF/wAAAH8AA/8AAAAAAAAAAAAAA+D8AAAB////gAAAA////+AAAAAAH/hgAAP4AD/4AAAAAAAAAAAAAD4HwAAAP///8AAAAH/////wAAAAB///wAA/gAP/wAAAAAAAA4AAAAPgfgAAB////AAAAAeP////5ABAA/////AD/AAf/AAAAAAAAP4AAAA+B+AAAP///QAAAAB4B/9/9/R/gf/////AH8AA/+AAAAAAAB/wAAAB4H8AAA//4AAAAAAHAAQAAAAH+H/////+Af4AB/+AAAAAAAP/wAAAHAPgAAH//AAAAAAAcAAAAAAAAAP/////4B/gAD/4AAAAAAB//AAAAeA+AAAf/wAAAAAABwAAAAAAAAAI/////4D/AAD/wAAAAAAP/8AAAB4D8AAB/+AAAAAAAPwAAAAAAAAAAw/v//4P+AAH/gAAAAAA//wAAAHgPwAAH/gAAAAAAA/vAAAAAAAAAAAAQCAgf4AAf/AAAAAAD//gAAAeE/AAAP8AAAAAAAD//89AAAAAAAAAAAADB/gAB/+AAAAAAfP+AAAP478AAA4AAAAAAAAP/////7AAAgAAAAAAMH+AAB/+AAAAAB4f4AAB/j/wAAAAAAAAAAAA//////////AAAAAAAwf4AAD/8AAAAAPg/gAAP/P+AAAAAAAAAAAAD//////////xIAAAAHA/wAAP/wAAAAB8D8AAAf+/4AAAAAAAAAAAAP///////////+PlvgcB/AAAf/wAAAAHwPgAAD///gAAAAAAAAAAAA//5/////////////jwH+AAA//gAAAA+A+AAAP//+AAAAAAAAAAAAD/6Af/////////////Af8AAD/+AAAADwD4AAA9//4AAAAAAAAAAAAP/AAM+YH/////////4A/4AAH/4AAAAPAPAAADx//gAAAAAAAAAAAA/+YAAAAD/fmAYz///gD/gAAP/wAAAAcA+AAAeD//gAAAAAAAAAAAAf/+8AAAfsAAAAF//+AP+AAAf/AAAAD4P/gAB4D//gAAAAAAAAAAAB///////9+AAAAH//4Af4AAB/+AAAAPP//AAHgP//AAAAAAAAAAAAH/////////ADGAPn/gD/gAAD/8AAAA8///AAeAf/8AAAAAAAAAAAAf///////////8B//+AH/AAAP/4AAAH///4AA8B//4AAAAAAAAAAAB////////////////4Af+AAAf/wAAH////wAHwH//gAAAAAAAAAAAD////////////////gA/4AAA//gAA//v8/AA/j//+AAAAAAAAAAAAP///////////////8AD/gAAB/+AAD/+/x8AP+f//4AAAAAAAAAAAA//////////H/x///wAP/AAAD/4AAf/74HwB/9///wAAAAAAAAAAAB/////////4f/Ag/+AAf8AAAH/wAB///AfAH/3/+fAAAAAAAAAAAAH/////////z/+iD/4AB/wAAAf/AAH//4D8Af///x8AAAAAAAAAAAAf9//+f///////+//AAD/AAAA/4AAf/+APwB///+HwAAAAAAAAAAAB/jMfw//////////4AAH+AAAB/gAD8fwB+AH///4fAAAAAAAAAAAAH//8+AA//PP/////gAAf4AAAB+AAPg/APwAeP//D+AAAAAAAAAAAAf///////QF/////+AAB/wAAAH4AA+B8x+AB4P/8P4AAAAAAAAAAAB////////9///8f/4AAD/AAAAHAAD4H/PwAHgf/x/gAAAAAAAAAAAH////////////8//AAAP+AAAAcAAPgP//AAeA///+AAAAAAAAAAAAf/wz///////////4AAA/8AAAAAAA+A//4AB8A///wAAAAAAAAAAAB/AABP//////////gAAD/wAAAAAAD4D//gAHwB///AAAAAAAAAAAAP8AAAAB/7//////+AAAP/AAAAAAAPwP//AAfAH//+AAAAAAAAAAAA/wAAAAACABv////4AAA/+AAAAAAA/w//+AA8Af//4AAAAAAAAAAAB/AAAAAAAAAB8O//gAAA/4AAAAAAD/D//4AD4P///gAAAAAAAAAAAP8EAAAAAAAACADf+AAAH/wAAAAAAP8f//gAHg////AAAAAAAAAAAAf34CAAAAAAAAAA/4AAAf/gAAAAAA/5//+AAfD///8AAAAAAAAAAAB//h/AQDAAAAAAD/AAAA/+AAAAAAf/v8P4AB+P///4AAAAAAAAAAAH/+H8H4/gfgAAAH8AAAD/4AAAAAD///gfAAD4f///gAAAAAAAAAAAf/4f4//+H+BAAAPwAAAH/gAAAAAf//8B8AAP4////AAAAAAAAAAAB+/x/j//4f8f4fg/AAAAf+AAAAAB///g/wAB/7///8AAAAAAAAAAAP7/H+P//h/x/h/D8AAAA/4AAAAAH//8D/AAH////PwAAAAAAAAAAA/v8f4///H/H/P+PwAAAD/wAAAAA///gf4AAf///8/gAAAAAAAAAAD+/x/j//+f8f9/w/AAAAH/AAAAAB///B/AAB///+D+AAAAAAAAAAAP/+P+P//x/x/3/j8AAAAf8AAAAAH//+P4AAH///4HwAAAAAAAAAAA//4/4///v/H//+PwAAAA/wAAAAAff/9/AAAIf//g/AAAAAAAAAAAD//j/j//+/8/9/4/AAAAD/gAAAAB8f//8AAAgP//j+AAAAAAAAAAAP/+P+P//7/z/3/D8AAAAP+AAAAADg///wAACAP/+H5wAAAAAAAAAB//4/4///v/P+f8fwAAAAf8AAAAAOB///wAAIAf/8f/AAAAAAAAAAH//j/j//8/8/5/x/AAAAB/wAAAAB4H///gAAwA//7/+AAAAAAAAAAf/+P+f9/z/z/n+D8AAAAH/gAAAADgf//+AADAB////4AAAAAAAAAA//4/5/n/P/f+f8PwAAAAP+AAAAAOB///4AAEAH////gAAAAAAAAAH//j/n/f8///5/x/AAAAA/4AAAAB4H/9/gAAcBv///+AAAAAAAAAAf/+P+f//z///n/P4AAAAD/wAAAD/gf/h+AAB8G////8AAAAAAAAAD//4/////P//+f8/wAAAAH/AAAAf+B/4DwAAHwf////gAAAAAAAAAH//j////8///7/z/AAAAAf+AAAD/4H/AfAAAPD////+AAAAAAAAAAf/+f////z/v/v/P4AAAAA/8AAAP/n/wD8AAA+P////8AAAAAAAAAD//5//////+f+/9/gAAAAD/wAAB/+f+APwAAD////+/wAAAAAAAAAP//H////+/7/7/n+AAAAAP/AAAH///8B+AAAH////x/AAAAAAAAAA/z8f//////n/v+f4AAAAAf+AAAf///wP4AAAf///+D8AAAAAAAAAD/Px//////+f+/8/gAAAAB/4AAD+P//C+AAAA////4PgAAAAAAAAAf8/P//////5/7/z+AAAAAH/gAAf4//8f4AAAD////B/gAAAAAAAAB/j8///////n/P/P4AAAAAf/AAB/D//z/AAAAP///8H/AAAAAAAAAH+Pz/////P+f8/8/gAAAAA/8AAH8H//f4AAAAeT//w//AAAAAAAAAP4/P//+/8/5/z/z+AAAAAD/gAAfwf///AAAAB4H//P/8AAAAAAAAA/j8///7/z/n/f/P4AAAAAP+AAA+B///4AAAAHwH////4AAAAAAAAD8Pz///v+P+f9/4/AAAAAAf4AAH4H///gAAAAPAH////gAAAAAAAAP4+P+/8/4/z/z/j8AAAAAA/gAA/gf//+AAAAA+AP///+AAAAAAAAA/h4/7/z/n/v/P+P4AAAAAB8AAD+A///4AAAAB+A////4AAAAAAAAD8AB/H/P+f8/8/w/gAAAAAHwAB/wD///gAAAAH4H////gAAAAAAAAP4AEYH8fw/x/j/D+AAAAAAGAAP/Af//+AAAAAfwf///+AAAAAAAAB/gAAAAAfD8D+P8PwAAAAAAAAA/8B///wAAAAA/D////4AAAAAAAAH+AAAAAAADgP4fg/AAAAAAAAAD/wH/z/AAAAAD/P////gAAAAAAAAf8AAAAAAAAAHA8D8AAAAAAAAAP+Af5H4AAAAAH//////AAAAAAAAD/wAAAAAAAAAAAAPwAAAAAAAAB/9z/AfAAAAAAP//////AAAAAAAA//+AwAAAAAAAAAA/AAAAAAAAAH///wB8AAAAAA////+f/gAAAAAAH//+f834AGAAAAAD8AAAAAAAAA///+AHgAAAAAD////h/+AAAAAAAf//5////+/+AAAAPgAAAAAAAAD///6A+AAAAAAH///8D/8AAAAAAD//GH///////4Axh+AAAAAAAAAf///8HwAAAAAAf///wf/4AAAAAA//wAf/////////n/8AAAAAAAAA////w/AAAAAAB/3//P//wAAAAAH/4AB/A///////+//4AAAAAAAAH8P/+H4AAAAAAH8H/////AAAAA///gbP5BOADD/9/7//wAAAAAAAAPw//4fAAAAAAAfgB////+AAAAP///////+4CAH8D+H//AAAAAAAAB+B//3gAAAAAAA/gD////4AAAA/////////wMAf+/wAf+AAAAAAAB/wH//+AAAAAAAD/AH////gAAAH/////////vwH//+AB/4AAAAAAAH/A///wAAAAAAAH8Af////AAAA////////////////CH/gAAAAAAA/8D///gAAAAAAAP4B///n8AAAP////////////////8f+AAAAAAAH/wP//+AAAAAAAAf4P//4PwAAD/4B////////////////8AAAAAAAf/n///wAAAAAAAA/////g/AAAf/AD/z//////////////8AAAAAAD//////AAAAAAAAB////8D8AAB/8AP+An//gf/////////8AAAAAAP/////4AAAAAAAAH////w/8AAP/wB/8AH/8AP4M///////4AAAAAA//////AAAAAAAAAH////n/+AA//AH/4AP/gAfgAv//////wAAAAAD5///84AAAAAAAAAP//////8AD/8Af/gB/+AD/AAf7ZhP//gAAAAAPD//+DAAAAAAAAAA///////4AP/wB/+AH/8Af+AD/gAAH//AAAAAB8P//4IAAAAAAAAAD///////gB//AH/4Af/wD/4Af+AAAAf8AAAAD/gf//DAAAAAAAAAAf//////+AH/8Af/gB//AP/wD/8AeAB/4AAAAP+B//8MAAAAAAAAAB/+f////4Af/wB/8AH/8A//AP/wH/AD/4AAAB/4H//xgAAAAAAAAAD/AP////gB//AD/gAf/wD/8B//A//AP/gAAAP/gf/+MAAAAAAAAAAH8AD///+AH/8AD8AA/+AP/wH/8D/8Af/AAHA/+B///gAAAAAAAAAAP4AP///4Af/wAAAAB/4A//Af/wP/wD/+AA+X/4P//8AAAAAAAAAAA/wA////wB/+AAAAAD/AD/8B//A//Af/4AH///4///gAAAAAAAAAAB/gH//8fAH/8AAAAAHwAH/gH/8D/+A//gA////3//8AAAAAAAAAAAD/A///x+Af/8QAAAAwAAP8AP/wH/4D/+AD//j////gAAAAAAAAAAAH+B//+D4B///4AAgDgAAIAA//Af/AP/4Af/8P///+AAAAAAAAAAAAf8P//4Pvv//////9/gAAAID/4B/8Af/gB//wf///wAAAAAAAAAAAA/////gf////////////+P/H/AH/AB//AH/+D///+AAAAAAAAAAAAB////+B///////////////+/8AD8AH/4A//4P///wAAAAAAAAAAAAB////4H/////////////////4APgA//gD4/g//++AAAAAAAAAAAAAH////gP//////////////////84AH/8Afh+H//5wAAAAAAAAAAAAAH///+A////4C//////////////0A//wD+H4P//2AAAAAAAAAAAAAAP///8H////8AP/////////////////APwPwf//4AAAAAAAAAAAAAB/+P/w/////4A/xf+/////////////8A/A/D///AAAAAAAAAAAAAAH/AX/v/////4D+ASBf////////////gD8D+P//4AAAAAAAAAAAAAAP4AD////f//wf4AAAEAA9x///////+B/gP5///AAAAAAAAAAAAAAAfAAH//95/////AAAAAAAAAAH/AH//4P+A/v//4AAAAAAAAAAAAAAA+AB///n/+f//8AAAAAAAAAAPwAf//g/4D///+AAAAAAAAAAAAAAAD+AP//+f/9///wAAAAAAAAAA/AD//8H/4P///wAAAAAAAAAAAAAAAH+A///5//wf//gAAAAAAAAAD+AP//g//x///+AAAAAAAAAAAAAAAAP/3//////g//8AAAAAAAAAAP4H//8D//P/4AgAAAAAAAAAAAAAAAAf///////+B//wAAAAAAAAAA/g//9v////+AAAAAAAAAAAAAAAAAAA////////8D/+AAAAAAAAAAB+P//j/////4AAAAAAAAAAAAAAAAAAB//////+P+f/4AAAAAAAAAAH///Af/////gAAAAAAAAAAAAAAAAAAAf/////wf///gAAAAAAAAAAf//4D//f//+AAAAAAAAAAAAAAAAAAAA/////+B///+H/gAAAAAAAB//+AP/5///8AAAAAAAAAAAAAAAAAAAAf8Af/4H///z//4AAAAAAAP//AB//H///wAAAAAAAAAAAAAAAAAAAA/gA//wf//w///8AAAAAAAf/wAP/wP///gAAAAAAAAAAAAAAAAAAAH8AD//n//4D///4AAAAAAB/+AB//A///+AAAAAAAAAAAAAAAAAAAAfwAf/////Af///4AAAAAAH/wAHx8H///wAAAAAAAAAAAAAAAAAAAA/wD/////4B////gAAAAAAP/AE+Hwf//+AAAAAAAAAAAAAAAAAAAAD/4P/////gP///+AAAGAAA/4B/4eB//7wAAAAAAAAAAAAAAAAAAAAB/w//////B////4AAA/j/wfgf/B4H/8AAAAAAAAAAAAAAAAAAAAAAD///////8P////wAAH///g8D/8Hgf/gAAAAAAAAAAAAAAAAAAAAAAD///////4/////AAAf///AAf/weH/+AAAAAAAAAAAAAAAAAAAAAAAD//////fH////4AAD///+AB//Bw//wAAAAAAAAAAAAAAAAAAAAAAAD//j//x+f////gAAf///4Af/8HP//AAAAAAAAAAAAAAAAAAAAAAAAD/4H//P5+H//8AAB////wD+/w////AAAAAAAAAAAAAAAAAAAAAAAAH/Af///34fz/wAAH/8//Afx/H/w/4AAAAAAAAAAAAAAAAAAAAAAAAfwA////fw+P/AAA//7/8B+H8/+A+AAAAAAAAAAAAAAAAAAAAAAAAB+AD///8/B4f8AAD9///wHwf3/8AAAAAAAAAAAAAAAAAAAAAAAAAAH4AH///z+Hj/xgAPn///A+B/f/4AAAAAAAAAAAAAAAAAAAAAAAAAA/wAf///v8P///wA8P//8D4H///AAAAAAAAAAAAAAAAAAAAAAAAAAB/+B/////8////kHw///wfAf//8AAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////D///D+B///AAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////4f//+P8P///wAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////////A/////w///8AAAAAAAAAAAAAAAAAAAAAAAAAAAD/////////////8D/////H///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////w////gP/////+ADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////B///4Af/////4AOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH///////P///4A//////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////////8D//////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////////////9//////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////////4wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////v////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//4f+P////f///////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHw/h/4////4/////4/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/H//////h////4B+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+//////+P////gPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////D//f8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////////+B///AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////8A//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////////4A/+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////wAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AP////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAGB//////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/+AR//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/wAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" };
+      let paArchitectEmblem;
+      function drawPennsylvaniaArchitectSeal(ctx, cx, cy, ink) {
+        ctx.save();
+        ctx.strokeStyle = ink;
+        ctx.lineCap = "round";
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        for (let i = 0; i < 106; i++) {
+          const a = i * Math.PI * 2 / 106;
+          ctx.moveTo(cx + 416 * Math.cos(a), cy + 416 * Math.sin(a));
+          ctx.lineTo(cx + 455 * Math.cos(a), cy + 455 * Math.sin(a));
+        }
+        ctx.stroke();
+        ctx.restore();
+        drawDottedCircle(ctx, cx, cy, 310, 80, 10, ink);
+        drawArcText(ctx, "REGISTERED ARCHITECT", cx, cy, 373, {
+          maxFontSize: 58, minFontSize: 32, maxSpanDeg: 154,
+          trackingRatio: 0.04, fontWeight: "700", condenseX: 0.90
+        });
+        drawArcText(ctx, "PENNSYLVANIA", cx, cy, 266, {
+          maxFontSize: 50, minFontSize: 28, maxSpanDeg: 128,
+          trackingRatio: 0.04, fontWeight: "700", condenseX: 0.89
+        });
+        paArchitectEmblem ||= decodeBitmapRuns(PA_ARCHITECT_EMBLEM.w, PA_ARCHITECT_EMBLEM.h, PA_ARCHITECT_EMBLEM.b64);
+        drawMonochromeRuns(ctx, paArchitectEmblem, cx, cy + 46, 548, 489, ink);
+        // Use the blank lower annulus for the two required licensee identifiers.
+        drawArcText(ctx, fmt(state.name) || placeholderName(), cx, cy, 380, {
+          isBottom: true, maxFontSize: 39, minFontSize: 22, maxSpanDeg: 146,
+          trackingRatio: 0.035, fontWeight: "700", condenseX: 0.90, nameFit: true
+        });
+        drawArcText(ctx, "NO. " + (fmt(state.licenseNumber) || "—"), cx, cy, 343, {
+          isBottom: true, maxFontSize: 30, minFontSize: 18, maxSpanDeg: 120,
+          trackingRatio: 0.03, fontWeight: "700", condenseX: 0.90
+        });
+      }
+
       function drawPennsylvaniaSeal(ctx, cx, cy, ink, transparentBg) {
         const spec = getSpec();
         drawHatchedRopeRing(ctx, cx, cy, 464, 428, 76, ink);
@@ -4297,8 +4410,10 @@
           case "oregon_landscape": drawOregonLandscapeSeal(ctx, cx, cy, ink); break;
           case "oregon_architect": drawOregonArchitectSeal(ctx, cx, cy, ink); break;
           case "oregon_surveyor": drawOregonSurveyorSeal(ctx, cx, cy, ink); break;
+          case "new_hampshire_surveyor": drawNewHampshireSurveyorSeal(ctx, cx, cy, ink); break;
           case "florida":      drawFloridaSeal(ctx, cx, cy, ink); break;
           case "pennsylvania": drawPennsylvaniaSeal(ctx, cx, cy, ink, transparentBg); break;
+          case "pennsylvania_architect": drawPennsylvaniaArchitectSeal(ctx, cx, cy, ink); break;
           case "alaska":       drawAlaskaSeal(ctx, cx, cy, ink, transparentBg); break;
           case "arkansas":     drawArkansasSeal(ctx, cx, cy, ink); break;
           case "arizona":      drawArizonaSeal(ctx, cx, cy, ink); break;

@@ -682,3 +682,71 @@ test("WA/OR architects and surveyors follow separate official layouts and physic
   assert.match(app.exportIssue(), /license number/);
   assert.doesNotMatch(el.licenseNumberLabel.textContent, /optional/);
 });
+
+test("NH land surveyor uses the Lan 305.03 square transit seal without changing NH PE", () => {
+  const app = loadApp();
+  fill(app, "NH");
+  const peSvg = app.generateSvgString();
+  assert.equal(app.getSpec().layout, "standard");
+  app.applyLicenseType("land_surveyor");
+  fill(app, "NH");
+  app.state.name = "JOHN A DOE";
+  app.state.licenseNumber = "00084219";
+  app.renderPreview();
+  const spec = app.getSpec();
+  assert.equal(spec.layout, "new_hampshire_surveyor");
+  assert.equal(app.getExportDimensions().inchesW, 1.5625);
+  assert.equal(app.getExportDimensions().inchesH, 1.5625);
+  assert.equal(app.activeSizes().length, 1);
+  assert.ok(app.el.showSigLine.disabled);
+  assert.match(app.el.boardBadge.textContent, /Lan 305.03/);
+  const svg = app.generateSvgString();
+  assert.match(svg, /<rect x="5" y="5" width="990" height="990"/);
+  assert.match(svg, /<rect x="24" y="24" width="952" height="952"/);
+  for (const label of ["STATE OF","NEW HAMPSHIRE","LICENSED","LAND SURVEYOR","No.","00084219","JOHN A DOE","SIGNATURE"]) {
+    assert.ok(svg.includes(">" + label + "</text>"), label);
+  }
+  assert.match(svg, /<path d="M125 922L875 922"/);
+  assert.doesNotMatch(svg, /PROFESSIONAL ENGINEER|<image|NaN|undefined/);
+  const canvas = createCanvas(1,1);
+  app.drawStampToCanvas(canvas, {...app.getExportDimensions(), transparentBg:true});
+  assert.deepEqual(visibleBounds(canvas), [938, 938]);
+  if (process.env.SEAL_TEST_DIR) {
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR,"NH-LS.png"),canvas.toBuffer("image/png"));
+    fs.writeFileSync(path.join(process.env.SEAL_TEST_DIR,"NH-LS.svg"),svg);
+  }
+  app.applyLicenseType("pe");
+  fill(app, "NH");
+  assert.equal(app.generateSvgString(), peSvg);
+});
+
+test("Pennsylvania architect seal follows the architects board specimen and explains digital authentication", () => {
+  const app = loadApp();
+  app.applyLicenseType("architect");
+  fill(app, "PA");
+  Object.assign(app.state, { name: "JANE ALEXANDRA SAMPLE", licenseNumber: "RA12345" });
+  app.renderPreview();
+  assert.equal(app.getSpec().layout, "pennsylvania_architect");
+  assert.equal(app.exportIssue(), "");
+  assert.match(app.el.stateNote.textContent, /graphic alone is not an authenticated digital seal/);
+  assert.match(app.el.stateNote.textContent, /verifiable authentication/);
+  assert.match(app.el.artLink.href, /architects\/Seal-Info\.pdf/);
+  assert.match(app.el.boardSourceLink.href, /s9\.141a\.html/);
+  const svg = app.generateSvgString();
+  const text = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join("");
+  assert.match(text, /REGISTERED ARCHITECT/);
+  assert.match(text, /PENNSYLVANIA/);
+  assert.match(text, /JANE ALEXANDRA SAMPLE/);
+  assert.match(text, /RA12345/);
+  assert.doesNotMatch(text, /ENGINEER|COMMONWEALTH OF/);
+  assert.doesNotMatch(svg, /<image|data:image|NaN|Infinity/);
+  const canvas = createCanvas(1, 1);
+  app.drawStampToCanvas(canvas, {...app.getExportDimensions(), transparentBg:true});
+  if (process.env.PA_ARCH_TEST_DIR) fs.writeFileSync(path.join(process.env.PA_ARCH_TEST_DIR,"pa-architect.png"),canvas.toBuffer("image/png"));
+  app.applyLicenseType("pe");
+  fill(app,"PA");
+  assert.equal(app.getSpec().layout,"pennsylvania");
+  app.applyLicenseType("land_surveyor");
+  fill(app,"PA");
+  assert.equal(app.getSpec().layout,"pennsylvania");
+});

@@ -39,7 +39,9 @@ test("eNotary page and APIs remain non-issuing, non-collecting, no checkout or e
     assert.match(html,/SPECIMEN — NOT VALID/);
     assert.match(html,/disabled>Purchases disabled/);
     assert.doesNotMatch(html,/<a[^>]+download\b|<form|<input[^>]+type="(?:file|email|password)"/i);
-    assert.match(await (await fetch(base)).text(),/href="\/enotary"/);
+    const home=await (await fetch(base)).text();
+    assert.equal((home.match(/href="\/enotary"/g)||[]).length,1);
+    assert.match(home,/<\/footer>\s*<a class="card" href="\/enotary"[^>]*>[\s\S]*?<\/a>\s*<\/div>/);
     assert.equal((await fetch(base+"/enotary/download")).status,404);
     const catalog=await fetch(base+"/api/enotary/catalog");
     assert.equal(catalog.headers.get("cache-control"),"no-store");
